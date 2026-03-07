@@ -1,5 +1,6 @@
 from typing import TypedDict, List, Optional
 from langgraph.graph import StateGraph, START, END
+from node_get_context import get_context
 
 # ==========================================
 # 1. State Definition
@@ -37,17 +38,17 @@ class PipelineState(TypedDict):
 # 2. Node Definitions (Skeletons)
 # ==========================================
 
-def get_context(state: PipelineState) -> dict:
-    """
-    Deep Research to fetch data from the internet about the position, company, 
-    and industry in the context of the portfolio of Poli Júnior.
-    """
-    print(f"-> [get_context] Executing for {state['org_name']}...")
+# def get_context(state: PipelineState) -> dict:
+    # """
+    # Deep Research to fetch data from the internet about the position, company, 
+    # and industry in the context of the portfolio of Poli Júnior.
+    # """
+    # print(f"-> [get_context] Executing for {state['org_name']}...")
     
-    # TODO: Implement pydantic_ai Agent workflow here.
-    out_context = "Mocked Context Summary: The company operates in tech..."
+    # # TODO: Implement pydantic_ai Agent workflow here.
+    # out_context = "Mocked Context Summary: The company operates in tech..."
     
-    return {"company_context": out_context}
+    # return {"company_context": out_context}
 
 
 def process_media_at_drive(state: PipelineState) -> dict:
@@ -163,24 +164,53 @@ def build_graph():
 # ==========================================
 # Execution Example
 # ==========================================
-if __name__ == "__main__":
+# if __name__ == "__main__":
+#     app = build_graph()
+    
+#     # Mocking a payload from the frontend
+#     initial_payload = {
+#         "org_name": "Tech Corp",
+#         "org_setor": "Information Technology",
+#         "person_name": "John Doe",
+#         "owner_name": "Sales Rep A",
+#         "person_position": "CTO",
+#         "drive_link": "https://drive.google.com/...",
+#         "briefing": "Looking for complete rewrite of their system.",
+#         "notes": ["Mentioned budget constraints initially."],
+#         "uploaded_file_name": "briefing_audio.mp3",
+#         "extracted_text": "We want to scale."
+#     }
+
+#     print("--- Starting Pipeline ---")
+#     final_state = app.invoke(initial_payload)
+#     print("\n--- Pipeline Finished. Final State (Partial Check) ---")
+#     print(final_state["final_response"])
+
+import asyncio
+
+async def main():
     app = build_graph()
     
     # Mocking a payload from the frontend
     initial_payload = {
-        "org_name": "Tech Corp",
-        "org_setor": "Information Technology",
-        "person_name": "John Doe",
-        "owner_name": "Sales Rep A",
-        "person_position": "CTO",
+        "org_name": "Loggi",
+        "org_setor": "Logística e Entrega de Encomendas",
+        "person_name": "João Silva",
+        "owner_name": "Vendedor da Poli",
+        "person_position": "Diretor de Operações (COO)",
         "drive_link": "https://drive.google.com/...",
-        "briefing": "Looking for complete rewrite of their system.",
-        "notes": ["Mentioned budget constraints initially."],
+        "briefing": "O cliente precisa de ajuda com otimização de rotas.",
+        "notes": ["O João reclamou do sistema legado na última call."],
         "uploaded_file_name": "briefing_audio.mp3",
-        "extracted_text": "We want to scale."
+        "extracted_text": "Queremos escalar para a Black Friday mas as planilhas estão travando."
     }
 
     print("--- Starting Pipeline ---")
-    final_state = app.invoke(initial_payload)
+    # Aqui está o segredo: usar ainvoke para suportar o seu nó assíncrono
+    final_state = await app.ainvoke(initial_payload) 
+    
     print("\n--- Pipeline Finished. Final State (Partial Check) ---")
     print(final_state["final_response"])
+
+if __name__ == "__main__":
+    asyncio.run(main())
