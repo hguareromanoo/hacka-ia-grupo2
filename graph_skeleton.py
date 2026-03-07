@@ -1,6 +1,10 @@
 from typing import TypedDict, List, Optional
 from langgraph.graph import StateGraph, START, END
+from dotenv import load_dotenv
+
+load_dotenv()
 from node_get_context import get_context
+from node_process_media_at_drive import process_media_at_drive
 
 # ==========================================
 # 1. State Definition
@@ -51,16 +55,7 @@ class PipelineState(TypedDict):
     # return {"company_context": out_context}
 
 
-def process_media_at_drive(state: PipelineState) -> dict:
-    """
-    Process all media inside the drive link (video, text, pdf).
-    """
-    print(f"-> [process_media_at_drive] Querying drive link {state['drive_link']}...")
-    
-    # TODO: Implement Google Drive listing + AssemblyAI/Docling extraction.
-    mocked_transcriptions = ["Mocked Drive file 1 transcript..."]
-    
-    return {"drive_transcriptions": mocked_transcriptions}
+
 
 
 def enrich_notes(state: PipelineState) -> dict:
@@ -198,7 +193,7 @@ async def main():
         "person_name": "João Silva",
         "owner_name": "Vendedor da Poli",
         "person_position": "Diretor de Operações (COO)",
-        "drive_link": "https://drive.google.com/...",
+        "drive_link": "https://drive.google.com/drive/folders/1vycVHSpOhbHvcxWuWesHeCG4ablmmV0n?usp=sharing",
         "briefing": "O cliente precisa de ajuda com otimização de rotas.",
         "notes": ["O João reclamou do sistema legado na última call."],
         "uploaded_file_name": "briefing_audio.mp3",

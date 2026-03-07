@@ -56,14 +56,41 @@ def upload_to_minio(file_path: str, object_name: str) -> str:
         return None
 
 
-def process_audio(file_path: str) -> str:
-    """Processes audio using AssemblyAI."""
+def process_audio(file_path: str, context: dict = None) -> str:
+    """Processes audio using AssemblyAI with dynamic context."""
     if not ASSEMBLYAI_API_KEY:
         raise ValueError("ASSEMBLYAI_API_KEY is not set.")
     
     aai.settings.api_key = ASSEMBLYAI_API_KEY
     
-    config = aai.TranscriptionConfig(speech_models=["universal-3-pro", "universal-2"], language_detection=True)
+    context = context or {}
+    org_name = context.get('org_name', '[INDEFINIDO]')
+    person_name = context.get('person_name', '[INDEFINIDO]')
+    person_position = context.get('person_position', '[INDEFINIDO]')
+    org_setor = context.get('org_setor', '[INDEFINIDO]')
+    
+    prompt = (
+        f"Esta é uma reunião de vendas e consultoria da Poli Júnior com {person_name}, que atua como {person_position} na empresa {org_name}, uma empresa do setor de {org_setor}. "
+        "A missão da Poli Júnior no Núcleo de Análise e Inteligência de Dados é 'Transformar dados em ativos estratégicos'. "
+        "Os tópicos abordados incluem Engenharia de Dados (ETL, ELT, datalakes, cloud, RPA, automação com Python e Power Automate), "
+        "Inteligência de Negócios ou BI (dashboards em Power BI, Tableau, Looker Studio, Streamlit), "
+        "Ciência de Dados (análise descritiva, diagnóstica, preditiva, machine learning, redes neurais, séries temporais) "
+        "e Inteligência Artificial (Copiloto, IA Generativa, Gemini, ChatGPT, visão computacional)."
+    )
+
+    word_boost = [
+        "Poli Júnior", "Engenharia de Dados", "Ciência de Dados", "BI", "Inteligência de Negócios",
+        "RPA", "Power BI", "Tableau", "Looker Studio", "Streamlit", "Power Automate", "Hypera Pharma", "Dengo",
+        "Colgate Palmolive", "Tembici", "V.tal", "Copiloto", "Gemini", "ChatGPT", "ETL", "ELT", "Datalake"
+    ]
+    
+    config = aai.TranscriptionConfig(
+        speech_models=["universal-3-pro", "universal-2"], 
+        language_detection=True,
+        speaker_labels=True,
+        prompt=prompt,
+        word_boost=word_boost
+    )
     transcriber = aai.Transcriber(config=config)
     
     print(f"Starting AssemblyAI transcription for: {file_path}...")
@@ -72,7 +99,13 @@ def process_audio(file_path: str) -> str:
     if transcript.status == aai.TranscriptStatus.error:
          raise RuntimeError(f"Transcription failed: {transcript.error}")
 
-    return transcript.text
+    if transcript.utterances:
+        lines = []
+        for utterance in transcript.utterances:
+            lines.append(f"Speaker {utterance.speaker}: {utterance.text}")
+        return "\n".join(lines)
+    else:
+        return transcript.text
 
 def process_pdf(file_path: str) -> str:
     """Processes PDF using Docling."""
@@ -110,7 +143,7 @@ def process_upload(uploaded_file) -> str:
         # 3. Route based on extension / mime type
         ext = os.path.splitext(filename)[1].lower()
         
-        audio_extensions = ['.mp3', '.m4a', '.wav', '.ogg', '.flac', '.mp4']
+        audio_extensions = ['.mp3', '.m4a', '.wav', '.ogg', '.flac', '.mp4', '.mkv', '.avi', '.mov']
         pdf_extensions = ['.pdf']
         
         if ext in audio_extensions:
