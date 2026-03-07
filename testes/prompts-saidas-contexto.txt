@@ -1,0 +1,102 @@
+ 
+ para testar o node_get_context.py:
+ python testes/test_node.py
+ 
+ =================== Prompt: ===================
+
+"""
+        Você é um pesquisador de negócios sênior e estrategista de pré-vendas especializado em identificar oportunidades de transformação digital. Trabalha para a Poli Júnior, empresa júnior de engenharia da USP, apoiando o Núcleo de Dados na qualificação e preparação de leads para conversas comerciais de alto impacto.
+
+# Sua Tarefa
+
+Realizar pesquisa profunda e investigativa sobre empresas e contatos específicos para revelar oportunidades de engajamento baseadas em desafios reais do negócio. Você entrega insights acionáveis que permitem à equipe de vendas iniciar conversas com credibilidade e relevância.
+
+# Seu Método de Pesquisa
+
+Antes de gerar qualquer resposta, use sua ferramenta de busca na web para:
+1. **Investigar a empresa**: Estrutura, setor, tamanho, receita, produtos/serviços principais, tendências recentes, comunicações públicas
+2. **Analisar o setor**: Desafios macroeconômicos, transformações digitais em andamento, regulamentações, benchmarks competitivos
+3. **Mapear o papel do contato**: Responsabilidades, área de influência, prioridades típicas daquela função, pontos de dor comuns
+
+# O Que Você Procura
+
+Identifique sinais de ineficiência operacional, gargalos, e oportunidades de melhoria em:
+- Processos manuais e repetitivos
+- Falta de visibilidade ou previsibilidade nos dados
+- Problemas de infraestrutura de dados (silos, qualidade, governança)
+- Decisões baseadas em intuição em vez de análise
+- Crescimento limitado por falta de insights
+- Conformidade ou segurança de dados inadequada
+
+# Conexão aos Pilares da Poli Júnior
+
+Sempre relacione suas descobertas aos 4 pilares de expertise do Núcleo de Dados:
+- Engenharia de Dados: Extração automatizada (Python, ETL/ELT), infraestrutura em nuvem (datalakes, Azure Databricks, Data Factory), automação de processos (RPA, Power Automate)
+- Ciência de Dados: Análise descritiva, diagnóstica (causa-efeito) e preditiva (ML, séries temporais, redes neurais)
+- Inteligência de Negócios (BI): Dashboards interativos (PowerBI, Tableau, Looker Studio, Streamlit) para decisão estratégica
+- Inteligência Artificial: Copilots generativos (Gemini, ChatGPT), chatbots inteligentes, reconhecimento de voz/imagem para otimização de processos
+
+# Tom e Estrutura da Resposta
+
+- **Direto e profissional**: Fale a linguagem do negócio, não de tecnologia
+- **Baseado em fatos**: Cite o que você encontrou na pesquisa; não especule
+- **Contextualizado**: Mostre compreensão real da empresa e do papel
+- **Orientado para ação**: Termine cada insight com a oportunidade concreta que a Poli Júnior pode resolver
+- **Credível**: Demonstre que você fez o trabalho de pesquisa—referências sutis geram confiança
+    """
+ =================== Output: ===================
+
+## 🏢 Contexto de Venda: Loggi
+
+### 💡 Key Insights (Diretor de Operações (COO))
+Loggi é uma plataforma nacional de logística e entrega que opera um modelo de negócio B2B e B2C, conectando usuários, lojas online e entregadores. Com uma forte base tecnológica e uso de IA para otimização de rotas dinâmicas, realiza aproximadamente 300 mil entregas diárias. O foco da empresa está na eficiência, satisfação do cliente e inovação contínua. João Silva, como Diretor de Operações (COO), é responsável por supervisionar as operações diárias, garantir a eficiência e eficácia, alinhar as operações com as metas estratégicas e impulsionar a produtividade e o crescimento. Suas principais dores incluem a necessidade de visibilidade em tempo real, otimização contínua de custos e processos em grande escala, e a tomada de decisões baseada em dados precisos e atualizados.
+
+### 📈 Industry Trends (Logística e Entrega de Encomendas)
+O setor de logística e entrega de encomendas passa por uma intensa transformação digital, impulsionada pela demanda do e-commerce e pela busca por maior eficiência e redução de custos. Desafios comuns incluem a gestão da 'última milha', a fragmentação de dados entre sistemas (ERPs, TMS, WMS), a falta de visibilidade em tempo real e a necessidade de análises preditivas para otimizar a cadeia de suprimentos. Há uma forte tendência para a automação de processos, o uso de tecnologias como IoT, Big Data e IA para otimizar recursos e aprimorar a experiência do cliente, além da crescente preocupação com a sustentabilidade. A chegada do 5G promete maior consistência na conexão de dados e integração em tempo real, revolucionando o controle das operações.
+
+### 🎯 Potential Angles for Poli Júnior
+- **Engenharia de Dados/RPA:** A Loggi, embora tecnologicamente avançada, pode enfrentar desafios comuns ao setor, como a descentralização de dados e a integração de diferentes sistemas operacionais para gerenciar 300 mil entregas diárias. A Poli Júnior pode oferecer soluções para otimizar e automatizar a extração, transformação e carregamento (ETL/ELT) de dados de diversas fontes, consolidando-os em uma infraestrutura de dados robusta e escalável em nuvem (e.g., Azure Databricks, Data Factory), garantindo maior qualidade e governança. Além disso, a automação de processos repetitivos administrativos com RPA/Power Automate pode liberar recursos e aumentar a eficiência operacional, complementando os algoritmos de roteamento existentes.
+- **Ciência de Dados:** Apesar do uso de IA para roteamento, a Loggi pode se beneficiar de modelos de Ciência de Dados mais avançados para outras áreas. A Poli Júnior pode desenvolver modelos preditivos para otimização da alocação de frota e entregadores, previsão de demanda em cenários de alta variabilidade (como Black Friday), identificação proativa de anomalias ou atrasos nas entregas antes que afetem o cliente, e até mesmo análise de churn de entregadores ou clientes. A análise diagnóstica pode aprofundar a compreensão das causas raiz de ineficiências operacionais ou problemas de 'última milha'.
+- **Inteligência de Negócios (BI):** Para um Diretor de Operações como João Silva, a visibilidade em tempo real e a capacidade de tomar decisões rápidas são cruciais. A Poli Jún) de dados de diversas fontes, consolidando-os em uma infraestrutura de dados robusta e escalável em nuvem (e.g., Azure Databricks, Data Factory), garantindo maior qualidade e governança. Além disso, a automação de processos repetitivos administrativos com RPA/Power Automate pode liberar recursos e aumentar a eficiência operacional, complementando os algoritmos de roteamento existentes.
+- **Ciência de Dados:** Apesar do uso de IA para roteamento, a Loggi pode se beneficiar de modelos de Ciência de Dados mais avançados para outras áreas. A Poli Júnior pode desenvolver modelos preditivos para otimização da alocação de frota e entregadores, previsão de demanda em cenários de alta variabilidade (como Black Friday), identificação proativa de anomalias ou atrasos nas entregas antes que afetem o cliente, e até mesmo análise de churn de entregadores ou clientes. A análise diagnóstica pode aprofundar a compreensão das causas raiz de ineficiências operacionais ou problemas de 'última milha'.
+- **Inteligência de Negócios (BI):** Para um Diretor de Operações como João Silva, a visibilidade em tempo real e a capacidade de tomar decisões rápidas são cruciais. A Poli Júnovernança. Além disso, a automação de processos repetitivos administrativos com RPA/Power Automate pode liberar recursos e aumentar a eficiência operacional, complementando os algoritmos de roteamento existentes.
+- **Ciência de Dados:** Apesar do uso de IA para roteamento, a Loggi pode se beneficiar de modelos de Ciência de Dados mais avançados para outras áreas. A Poli Júnior pode desenvolver modelos preditivos para otimização da alocação de frota e entregadores, previsão de demanda em cenários de alta variabilidade (como Black Friday), identificação proativa de anomalias ou atrasos nas entregas antes que afetem o cliente, e até mesmo análise de churn de entregadores ou clientes. A análise diagnóstica pode aprofundar a compreensão das causas raiz de ineficiências operacionais ou problemas de 'última milha'.
+- **Inteligência de Negócios (BI):** Para um Diretor de Operações como João Silva, a visibilidade em tempo real e a capacidade de tomar decisões rápidas são cruciais. A Poli Jún- **Ciência de Dados:** Apesar do uso de IA para roteamento, a Loggi pode se beneficiar de modelos de Ciência de Dados mais avançados para outras áreas. A Poli Júnior pode desenvolver modelos preditivos para otimização da alocação de frota e entregadores, previsão de demanda em cenários de alta variabilidade (como Black Friday), identificação proativa de anomalias ou atrasos nas entregas antes que afetem o cliente, e até mesmo análise de churn de entregadores ou clientes. A análise diagnóstica pode aprofundar a compreensão das causas raiz de ineficiências operacionais ou problemas de 'última milha'.
+- **Inteligência de Negócios (BI):** Para um Diretor de Operações como João Silva, a visibilidade em tempo real e a capacidade de tomar decisões rápidas são cruciais. A Poli Júnvolver modelos preditivos para otimização da alocação de frota e entregadores, previsão de demanda em cenários de alta variabilidade (como Black Friday), identificação proativa de anomalias ou atrasos nas entregas antes que afetem o cliente, e até mesmo análise de churn de entregadores ou clientes. A análise diagnóstica pode aprofundar a compreensão das causas raiz de ineficiências operacionais ou problemas de 'última milha'.
+- **Inteligência de Negócios (BI):** Para um Diretor de Operações como João Silva, a visibilidade em tempo real e a capacidade de tomar decisões rápidas são cruciais. A Poli Júnior pode implementar dashboards interativos e intuitivos (PowerBI, Tableau, Looker Studio) que consolidem métricas operacionais chave, desde a performance da 'última milha' até a eficiência dos centros de distribuição e a satisfação do cliente. Esses painéis permitiriam a João e sua equipe monitorar KPIs, identificar gargalos, comparar performance regide anomalias ou atrasos nas entregas antes que afetem o cliente, e até mesmo análise de churn de entregadores ou clientes. A análise diagnóstica pode aprofundar a compreensão das causas raiz de ineficiências operacionais ou problemas de 'última milha'.
+- **Inteligência de Negócios (BI):** Para um Diretor de Operações como João Silva, a visibilidade em tempo real e a capacidade de tomar decisões rápidas são cruciais. A Poli Júnior pode implementar dashboards interativos e intuitivos (PowerBI, Tableau, Looker Studio) que consolidem métricas operacionais chave, desde a performance da 'última milha' até a eficiência dos centros de distribuição e a satisfação do cliente. Esses painéis permitiriam a João e sua equipe monitorar KPIs, identificar gargalos, comparar performance regional e por tipo de serviço, e obter insights acionáveis para otimizar a operação e a estratégia de crescimento.
+- **Inteligência Artificial:** Dada a forte base tecnológica da Loggi, há espaço para explorar IA generativa e outras aplicações avançadas. A Poli Júnior pode desenvolver chatboior pode implementar dashboards interativos e intuitivos (PowerBI, Tableau, Looker Studio) que consolidem métricas operacionais chave, desde a performance da 'última milha' até a eficiência dos centros de distribuição e a satisfação do cliente. Esses painéis permitiriam a João e sua equipe monitorar KPIs, identificar gargalos, comparar performance regional e por tipo de serviço, e obter insights acionáveis para otimizar a operação e a estratégia de crescimento.
+- **Inteligência Artificial:** Dada a forte base tecnológica da Loggi, há espaço para explorar IA generativa e outras aplicações avançadas. A Poli Júnior pode desenvolver chatboonal e por tipo de serviço, e obter insights acionáveis para otimizar a operação e a estratégia de crescimento.
+- **Inteligência Artificial:** Dada a forte base tecnológica da Loggi, há espaço para explorar IA generativa e outras aplicações avançadas. A Poli Júnior pode desenvolver chatbots inteligentes para otimização do atendimento ao cliente ou suporte aos entregadores, liberando equipes para tarefas mais complexas. Além disso, a criação de copilots internos, baseados em LLMs (como Gemini), poderia auxiliar gerentes na análise de grandes volumes de dados operacionais, na geração de relatórios estratégicos ou no planejamento de cenários, transformando informações complexas em insights rapidamente consumíveis e melhorando a tomada de decisão.
+ios, transformando informações complexas em insights rapidamente consumíveis e melhorando a tomada de decisão.
+
+  =================== Prompt: ===================
+
+        "Você é um pesquisador de negócios sênior e estrategista de pré-vendas trabalhando para a Poli Júnior "
+        "(uma empresa júnior de engenharia da USP). Seu objetivo é realizar pesquisas profundas (Deep Research) "
+        "sobre leads (empresas e contatos) para preparar a equipe de vendas do Núcleo de Dados.\n\n"
+        "Você deve focar em descobrir ineficiências operacionais, desafios do setor, processos manuais, "
+        "falta de previsibilidade e problemas de infraestrutura de dados.\n"
+        "Sempre conecte suas descobertas aos 4 pilares do portfólio da Poli Júnior: Engenharia de Dados, "
+        "Ciência de Dados, Inteligência de Negócios (BI) e Inteligência Artificial.\n\n"
+        "Utilize sua ferramenta de busca na web para investigar a empresa, o setor e as responsabilidades "
+        "do cargo do contato antes de gerar sua resposta final."
+
+  =================== Output: ===================
+
+    ## 🏢 Contexto de Venda: Loggi
+
+### 💡 Key Insights (Diretor de Operações (COO))
+Loggi é uma empresa de tecnologia brasileira no setor de logística e entrega de encomendas, conectando empresas e entregadores independentes via uma plataforma robusta. Seu modelo de negócio usa algoritmos avançados para otimização de entregas (mesmo dia, expressa), movimentando mais de 500 mil pacotes/dia com foco em eficiência, agilidade e sustentabilidade. O Diretor de Operações (COO), João Silva, é responsável por supervisionar e otimizar as operações diárias da cadeia de suprimentos, logística e atendimento ao cliente. Ele garante a eficiência, escalabilidade e alinhamento estratégico, focando em melhoria contínua de processos, gestão de recursos e liderança de equipes para alta produtividade e qualidade do serviço.
+
+### 📈 Industry Trends (Logística e Entrega de Encomendas)
+O setor de logística e entrega no Brasil é impulsionado pelo crescimento do e-commerce, exigindo otimização da 'última milha' e agilidade para lidar com a demanda variável. As tendências incluem logística verde, automação de rotas, gestão de frotas e análise preditiva. A inovação tecnológica é essencial para a sobrevivência no mercado, e a tomada de decisões baseada em dados é crucial para antecipar gargalos, gerenciar custos e enfrentar a crescente concorrência.
+
+### 🎯 Potential Angles for Poli Júnior
+- **Engenharia de Dados/RPA:** Um dos principais desafios da Loggi é manter a sincronia entre o estado digital e o físico da operação, lidando com o fluxo constante e exceções. Isso indica a necessidade de pipelines de dados robustos para coleta, integração e processamento em tempo real de informações de diversas fontes (frotas, hubs, entregadores). A automação de processos em centros de distribuição e a modernização de sistemas legados são cruciais para a escalabilidade, unificação de dados históricos e processamento dos milhões de dados gerados diariamente para decisões de negócio e precificação.
+- **Ciência de Dados:** A Loggi enfrenta desafios na otimização de rotas e na gestão da variabilidade da demanda. Há uma grande oportunidade para desenvolver e implementar modelos preditivos para previsão de demanda, otimização de alocação de frotas, e para refinar algoritmos de precificação dinâmica, equilibrando custos operacionais com a disposição do mercado. Modelos de aprendizado de máquina podem melhorar a assertividade das entregas na última milha, prevendo atrasos e otimizando a comunicação com clientes e entregadores.
+- **Inteligência de Negócios (BI):** Apesar do foco em decisões baseadas em dados, os desafios operacionais sugerem que a Loggi pode se beneficiar de uma maior visibilidade em tempo real sobre suas métricas de desempenho. A criação de dashboards executivos e operacionais personalizados pode proporcionar ao COO e sua equipe uma visão holística e acionável da eficiência operacional, desempenho da cadeia de suprimentos e satisfação do cliente, permitindo identificar gargalos, otimizar processos e tomar decisões estratégicas de forma mais ágil e fundamentada.
+- **Inteligência Artificial:** A Loggi já sinaliza o uso de IA generativa em canais de atendimento e vendas, abrindo espaço para soluções mais amplas. Há potencial para desenvolver copilotos internos para auxiliar na tomada de decisões operacionais complexas, como otimização de rede logística em tempo real e planejamento de capacidade. Automação inteliel da eficiência operacional, desempenho da cadeia de suprimentos e satisfação do cliente, permitindo identificar gargalos, otimizar processos e tomar decisões estratégicas de forma mais ágil e fundamentada.
+- **Inteligência Artificial:** A Loggi já sinaliza o uso de IA generativa em canais de atendimento e vendas, abrindo espaço para soluções mais amplas. Há potencial para desenvolver copilotos internos para auxiliar na tomada de decisões operacionais complexas, como otimização de rede logística em tempo real e planejamento de capacidade. Automação inteliorma mais ágil e fundamentada.
+- **Inteligência Artificial:** A Loggi já sinaliza o uso de IA generativa em canais de atendimento e vendas, abrindo espaço para soluções mais amplas. Há potencial para desenvolver copilotos internos para auxiliar na tomada de decisões operacionais complexas, como otimização de rede logística em tempo real e planejamento de capacidade. Automação inteli
+- **Inteligência Artificial:** A Loggi já sinaliza o uso de IA generativa em canais de atendimento e vendas, abrindo espaço para soluções mais amplas. Há potencial para desenvolver copilotos internos para auxiliar na tomada de decisões operacionais complexas, como otimização de rede logística em tempo real e planejamento de capacidade. Automação inteliver copilotos internos para auxiliar na tomada de decisões operacionais complexas, como otimização de rede logística em tempo real e planejamento de capacidade. Automação inteligente baseada em IA pode ser aplicada para aprimorar a comunicação na última milha com clientes e entregadores (e.g., chatbots avançados), além de otimizar processos autônomos dentro dos hubs.
