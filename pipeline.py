@@ -1,0 +1,129 @@
+import os
+import atexit
+from minio import Minio
+import assemblyai as aai
+from docling.document_converter import DocumentConverter
+
+# Ensure these are set in .env or system environment manually/via dotenv.
+MINIO_ENDPOINT = os.getenv("MINIO_ENDPOINT", "localhost:9000")
+MINIO_ACCESS_KEY = os.getenv("MINIO_ACCESS_KEY", "admin")
+MINIO_SECRET_KEY = os.getenv("MINIO_SECRET_KEY", "password123")
+MINIO_SECURE = os.getenv("MINIO_SECURE", "False").lower() in ('true', '1', 't')
+ASSEMBLYAI_API_KEY = os.getenv("ASSEMBLYAI_API_KEY", "")
+
+# Initialize MinIO Client
+minio_client = Minio(
+    MINIO_ENDPOINT,
+    access_key=MINIO_ACCESS_KEY,
+    secret_key=MINIO_SECRET_KEY,
+    secure=MINIO_SECURE
+)
+BUCKET_NAME = "temp-uploads"
+
+# Check if bucket exists locally just in case
+if not minio_client.bucket_exists(BUCKET_NAME):
+    minio_client.make_bucket(BUCKET_NAME)
+
+# Basic Cleanup Logic (Optional but good for temp-files)
+def cleanup_local_file(filepath):
+    """Safely removes the local file after processing."""
+    try:
+        if filepath and os.path.exists(filepath):
+            os.remove(filepath)
+    except Exception as e:
+        print(f"Error removing {filepath}: {e}")
+
+def upload_to_minio(file_path: str, object_name: str) -> str:
+    """
+    Uploads a file to MinIO and returns the presigned URL for processing (like AssemblyAI).
+    Note: AssemblyAI needs a publicly accessible URL or a local file path. Since Minio might be local,
+    we'll upload it just to have it in the storage, but we might pass the local path to AssemblyAI if local URL doesn't resolve.
+    """
+    try:
+        minio_client.fput_object(
+            BUCKET_NAME,
+            object_name,
+            file_path,
+        )
+        print(f"File {object_name} uploaded successfully to MinIO.")
+        
+        # We can return the URL if the bucket is public, or a presigned URL
+        # For public buckets (like our temp-uploads setup via mc policy):
+        url = f"http://{MINIO_ENDPOINT}/{BUCKET_NAME}/{object_name}"
+        return url
+    except Exception as err:
+        print(f"Failed to upload {object_name} to Minio: {err}")
+        return None
+
+
+def process_audio(file_path: str) -> str:
+    """Processes audio using AssemblyAI."""
+    if not ASSEMBLYAI_API_KEY:
+        raise ValueError("ASSEMBLYAI_API_KEY is not set.")
+    
+    aai.settings.api_key = ASSEMBLYAI_API_KEY
+    
+    config = aai.TranscriptionConfig(speech_models=["universal-3-pro", "universal-2"], language_detection=True)
+    transcriber = aai.Transcriber(config=config)
+    
+    print(f"Starting AssemblyAI transcription for: {file_path}...")
+    transcript = transcriber.transcribe(file_path)
+
+    if transcript.status == aai.TranscriptStatus.error:
+         raise RuntimeError(f"Transcription failed: {transcript.error}")
+
+    return transcript.text
+
+def process_pdf(file_path: str) -> str:
+    """Processes PDF using Docling."""
+    print(f"Starting Docling extraction for: {file_path}...")
+    converter = DocumentConverter()
+    result = converter.convert(file_path)
+    document = result.document
+    markdown_output = document.export_to_markdown()
+    return markdown_output
+
+def process_upload(uploaded_file) -> str:
+    """
+    Main router function. takes a streamlit UploadedFile.
+    1. Saves locally temporarily.
+    2. Uploads to MinIO.
+    3. Branches to AssemblyAI or Docling depending on file type.
+    4. Returns extracted text/markdown.
+    """
+    if uploaded_file is None:
+        return ""
+    
+    # 1. Save locally
+    filename = uploaded_file.name
+    temp_local_path = f"./{filename}"
+    
+    with open(temp_local_path, "wb") as f:
+        f.write(uploaded_file.getbuffer())
+        
+    extracted_text = ""
+    
+    try:
+        # 2. Upload to Minio (for storage/tracking)
+        minio_url = upload_to_minio(temp_local_path, filename)
+        
+        # 3. Route based on extension / mime type
+        ext = os.path.splitext(filename)[1].lower()
+        
+        audio_extensions = ['.mp3', '.m4a', '.wav', '.ogg', '.flac', '.mp4']
+        pdf_extensions = ['.pdf']
+        
+        if ext in audio_extensions:
+            # AssemblyAI can process local files directly, which avoids MinIO localhost networking issues.
+            extracted_text = process_audio(temp_local_path)
+        elif ext in pdf_extensions:
+            extracted_text = process_pdf(temp_local_path)
+        else:
+            extracted_text = f"Unsupported file type: {ext}. Upload PDF or Audio."
+            
+    finally:
+        # 4. Cleanup local file to prevent clutter
+        cleanup_local_file(temp_local_path)
+        
+    return extracted_text
+
