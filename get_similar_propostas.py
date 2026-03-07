@@ -18,6 +18,8 @@ from pathlib import Path
 from docling.document_converter import DocumentConverter
 from google import genai
 
+from dotenv import load_dotenv
+load_dotenv()
 
 # ================================
 # CONFIG
