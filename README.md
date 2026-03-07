@@ -1,82 +1,79 @@
-# Ferramenta de Enrquecimento de Atas e Mapeamento
+# Ferramenta de Enriquecimento de Atas e Mapeamento
 
 Este README foi estruturado como um guia técnico para orientar o desenvolvimento, focando na integração de inteligência artificial e na arquitetura de dados para atender ao desafio do **Hackathon do NDados 2026.1** da **Poli Júnior**.
 
 ---
 
-# 🤖 Guia Técnico: Enriquecedor de Atas com RAG e Deep Research
+## 🤖 Guia Técnico: Enriquecedor de Atas Multimodal
 
-Este documento detalha a implementação técnica da solução voltada a automatizar a geração de atas estruturadas e o mapeamento de escopo para a equipe comercial.
+Este documento detalha a implementação técnica da solução voltada a automatizar a geração de atas estruturadas e o mapeamento de escopo para a equipe comercial, utilizando processamento de mídia em nuvem e RAG.
 
-## 🏗️ Arquitetura do Sistema
+### 🏗️ Arquitetura do Sistema
 
-A solução utiliza uma abordagem de **Pipeline de IA Multimodal** para processar transcrições e enriquecer dados com contexto externo e histórico.
+A solução utiliza uma abordagem de **Pipeline de IA Multimodal** para processar transcrições (áudio/vídeo/documentos) e enriquecer os dados do CRM (Pipedrive) com contexto externo e histórico.
 
-### 🧱 Stack Tecnológica
-
-* 
-**Interface:** Streamlit (Requisito obrigatório).
-
-
-* **Storage:** * **MinIO:** Bucket para armazenamento de arquivos brutos (áudios e vídeos .mov/.mp4).
-* **PostgreSQL:** Persistência de metadados dos cards do Pipedrive e atas geradas.
-* **Qdrant:** Banco vetorial para busca semântica (RAG) de propostas anteriores.
-
-
-* **Orquestração de IA:** LangChain ou CrewAI para gestão de agentes e prompts.
+#### 🧱 Stack Tecnológica
+* **Interface:** `Streamlit` (Aplicação interativa para o vendedor).
+* **Storage Raw (Bucket):** `MinIO` operado via Docker (`docker-compose`) para receber arquivos de mídia temporários antes do processamento.
+* **Processamento de Pipeline:** 
+  * `AssemblyAI`: API robusta para transcrição fonética de áudios (usando modelos *universal-3-pro*).
+  * `Docling`: Extração de contexto de PDFs/Documentos locais e em nuvem para conversão em Markdown estruturado.
+* **Orquestração de IA:** `LangGraph` + `Pydantic_AI` (Gerenciamento de ramificações, agentes independentes e state tracking).
+* **Persistência / Busca:** PostgreSQL + Pipedrive API (Mapeamento de cards) + Qdrant (Banco vetorial para RAG).
 
 ---
 
-## 🛠️ Implementação do Processamento de IA
+## 🚀 Como Executar o Projeto Localmente
 
-### 1. Deep Research (`get_context`)
+### 1. Pré-requisitos
+- Python 3.12+ (recomendado gerenciar via `venv`).
+- Docker Desktop (Para rodar o MinIO e serviços futuros).
+- Git.
 
-**Objetivo:** Obter contexto de mercado sobre o cliente e o cargo do interlocutor.
+### 2. Configurando o Ambiente
+Faça o clone do repositório, instale as dependências e inicie o ambiente virtual:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
-* **Técnica:** Utilização de ferramentas de busca (como Tavily ou DuckDuckGo Search API) integradas a um LLM.
-* **Prompting:** O modelo deve identificar tendências do setor da empresa e desafios comuns do cargo (ex: Gerente de Dados) para antecipar dores que podem surgir na ata.
+Crie o arquivo `.env` baseado no arquivo de exemplo e insira suas credenciais:
+```bash
+cp .env.example .env
+```
+*(Preencha variáveis cruciais como `PIPEDRIVE_API_KEY`, `ASSEMBLYAI_API_KEY`, e senhas do `MinIO`)*.
 
-### 2. Transcrição e Enriquecimento (`enrich_notes`)
+### 3. Rodando o MinIO via Docker
+Inicie o contêiner do armazenamento de mídias brutas. O script já cria automaticamente o bucket local `temp-uploads`.
+```bash
+docker compose up -d
+```
 
-**Objetivo:** Transformar vídeo/áudio em uma ata técnica estruturada no padrão Poli Júnior.
+### 4. Rodando a Interface
+Com os serviços rodando e as chaves no lugar, inicie o Streamlit:
+```bash
+streamlit run app.py
+```
+Acesse a URL (geralmente `http://localhost:8501`) no seu navegador.
 
-* **Transcrição:** Uso do modelo **Whisper** (OpenAI) ou **Gemini 1.5 Pro/Flash** (que suporta vídeo nativamente).
-* **Enriquecimento:** O LLM processa a transcrição + briefing do vendedor + resultados do *Deep Research*.
-* 
-**Foco Técnico:** O prompt deve instruir a IA a detalhar especificamente pontos de **Ciência de Dados e IA**, alinhando o diagnóstico ao portfólio da Poli Júnior.
+---
 
+## 🛠️ Orquestração LangGraph (Pipeline IA)
 
+O arquivo central `graph_skeleton.py` dita a orquestração do pipeline multi-agente construído sob a biblioteca LangGraph. As especificações de cada nó estão detalhadas em relatórios Markdown dentro do diretório `docs/nodes/`. A arquitetura foi dividida no grupo para paralelizar o desenvolvimento:
 
-### 3. Mapeamento de Escopo
-
-**Objetivo:** Verificação de conformidade e identificação de lacunas.
-
-* **Lógica:** Comparar a ata gerada contra uma **Checklist de Qualificação** (lista de requisitos por solução).
-* 
-**Extração de Entidades:** Identificar o que já foi mapeado (Setores, Tech Stack, Budget) e o que está ausente (pontos de atenção), gerando o feedback para a equipe de projetos.
-
-
-
-### 4. RAG de Propostas (Recuperação de Histórico)
-
-**Objetivo:** Sugerir referências reais para facilitar o dimensionamento da proposta.
-
-* **Processo:** 1. Vetorização das propostas antigas no **Qdrant**.
-2. Conversão da ata atual em um *embedding* de consulta.
-3. Recuperação das 3 propostas com maior similaridade de cosseno.
+1. **`get_context`**: *Deep Research* da empresa e do cargo usando `pydantic_ai`. Busca referências do mercado alinhadas ao portfólio da Poli Jr.
+2. **`process_media_at_drive`**: Resgata o link do repositório/Drive do card do Pipedrive e processa qualquer mídia anexa, orquestrando AssemblyAI (áudio/vídeo) e Docling (PDFs).
+3. **`enrich_notes`**: Um Agente Sintetizador (Gemini/Outro LLM) mescla as anotações do Pipedrive, o resultado da transcrição local (`pipeline.py`), e a pesquisa de mercado numa **Ata Enriquecida**.
+4. **`mapeamento`**: Cruza a transcrição final contra uma Checklist de Qualificação técnica e identifica quais serviços da Poli Júnior suprem a dor relatada.
+5. **`get_similar_propostas`**: Pipile de RAG baseada no `enriched_ata` final gerado para buscar as propostas mais valiosas de meses/anos anteriores no banco Vetorial.
 
 ---
 
 ## 🔄 Fluxo de Dados na Interface (Streamlit)
 
-1. **Input:** O usuário busca o card via API do Pipedrive. O sistema recupera os metadados e o link do Drive.
-
-
-2. **Contexto Adicional:** Campo de texto/áudio para o vendedor adicionar "nuances" que não estão na gravação principal.
-3. **Processamento:** Disparo do pipeline (Transcrição -> Pesquisa -> RAG).
-4. 
-**Output:** Visualização lado a lado da **Ata Enriquecida**, dos pontos faltantes de mapeamento e das **Propostas Similares**, com opção de exportar de volta para o Pipedrive.
-
-
-
----
+1. **Input:** O usuário busca o card via API do Pipedrive. O sistema recupera os metadados dinamicamente na página principal.
+2. **Contexto Adicional:** Campo de texto para o vendedor adicionar *nuances* + upload direto de midia ou resgate pelo Pipedrive.
+3. **Processamento:** O clique em *"Enriquecer Ata"* dispara o `pipeline.py` (upload temporário para MinIO e extração AssemblyAI/Docling) e engatilha o LangGraph payload.
+4. **Output:** Visualização lado a lado da **Ata Enriquecida**, sugestões de portfólio Técnico e do RAG de **Propostas Similares**.
