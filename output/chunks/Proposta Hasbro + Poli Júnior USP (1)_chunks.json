@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Hasbro atualmente depende de extrações manuais do SAP e TMS, com tratamento intensivo em Excel, para consolidar dados operacionais de carteira de pedidos, faturamento e status logístico. Esse processo é diário, envolve múltiplas pessoas, demanda entre 2 e 3 horas/dia por colaborador (incluindo limpeza, aplicação de regras condicionais e concatenação), e é propenso a erros. Apesar dos dashboards de BI existirem, a base que os alimenta ainda é gerada manualmente, resultando em ineficiência operacional, alto consumo de horas com baixo valor estratégico e riscos de inconsistência nos dados."
+  },
+  {
+    "section": "solucao",
+    "text": "Propõe-se a criação de um motor único de automação operacional, que atuará externamente ao SAP (sem integração direta inicial), centralizando, tratando e consolidando todas as bases extraídas manualmente. A solução receberá dados de Customer Service, Faturamento e Tracking Logístico (TMS + Transportadora), aplicará automaticamente regras condicionais, realizará concatenações por chave (ex: nota fiscal), padronizará status e atualizará os dashboards existentes. O retorno esperado inclui redução expressiva de horas operacionais, aumento da confiabilidade dos dados e melhoria na velocidade de tomada de decisão comercial."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto será dividido em módulos, sendo o primeiro focado em Customer Service e Faturamento, e o segundo em Tracking Logístico. \n\n**Módulo 1 - Customer Service:**\n- **Motor de Tratamento e Padronização da Base de CS:** Desenvolvimento de rotina automatizada para ingestão de dados do SAP, aplicação de regras de negócio (IFs condicionais), limpeza, padronização de colunas (5-8 principais), e geração de base estruturada para consumo analítico. Incluirá parametrização para variações de volume.\n- **Consolidação Automatizada CS + Faturamento:** Implementação de lógica de consolidação entre carteira de pedidos e base de faturamento (SAP), garantindo cruzamento estruturado e atualização automática da base para o BI existente.\n\n**Etapas (Módulo 1):**\n1.  **Imersão no Contexto:** Levantamento detalhado da estrutura do SAP, liberação de acessos, alinhamento de expectativas e requisitos.\n2.  **Scripts de Tratamento Automático:** Desenvolvimento do motor de ingestão e implementação das regras condicionais, com testes e validação.\n3.  **Criação da Interface de Input e Conexão com Dashboard:** Desenvolvimento de interface simples para upload de dados do SAP e integração com a base automatizada, conectando-a ao BI existente.\n4.  **Validação e Documentação Final:** Validação conjunta de resultados, ajustes, documentação técnica/funcional e transferência de conhecimento.\n\n**Módulo 2 - Tracking Logístico:** O texto da proposta foi cortado antes de detalhar o escopo completo deste módulo, mas será semelhante ao Módulo 1 em termos de automação de tratamento de dados."
+  },
+  {
+    "section": "tecnologias",
+    "text": "Embora a proposta não especifique as linguagens de programação ou ferramentas exatas, ela implica o uso de:\n- **Linguagens de Scripting:** Para o desenvolvimento do 'motor de automação' e dos 'scripts de tratamento automático' (ex: Python).\n- **Sistemas de Integração/ETL Customizados:** Para a ingestão, transformação e carga dos dados.\n- **Interface de Usuário:** Uma 'interface simples para upload' da base extraída do SAP.\n- **Fontes de Dados:** SAP e TMS (extração manual).\n- **Destino dos Dados:** Dashboards de BI existentes (Power BI, Tableau, etc.).\n- O projeto atua 'externamente ao SAP', sem necessidade de integração direta com o sistema de origem neste momento."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma detalhado para o **Módulo 1 - Customer Service** é:\n- **Etapa 1 - Imersão no Contexto:** 1 Semana\n- **Etapa 2 - Scripts de Tratamento Automático:** 2 Semanas\n- **Etapa 3 - Criação da Interface de Input e Conexão com a Dashboard:** 1 Semana\n- **Etapa 4 - Validação e Documentação Final:** 1/2 Semana\n**Total para o Módulo 1:** 4,5 Semanas de dedicação de 1 Consultor de Dados, com o apoio de 1 Validador Técnico (representante de Customer Success). \n\nO cronograma para o Módulo 2 - Tracking Logístico não foi detalhado na proposta fornecida."
+  },
+  {
+    "section": "orcamento",
+    "text": "A proposta não apresenta o custo de contratação dos serviços da Poli Júnior, mas detalha o **impacto financeiro positivo (economia) para a Hasbro**.\n\n**Estimativa de Economia Anual:** R$ 118.800 em horas operacionais diretas.\n\n**Detalhes do Cálculo:**\n- **Customer Service + Faturamento:**\n  - 3 colaboradores × 2,5 horas/dia × 22 dias úteis/mês = 165 horas/mês\n  - Custo: 165 horas/mês × R$ 50/hora = R$ 8.250/mês\n  - Impacto anual: R$ 8.250/mês × 12 meses = R$ 99.000/ano\n- **Tracking Logístico:**\n  - 1,5 horas/dia × 22 dias úteis/mês = 33 horas/mês\n  - Custo: 33 horas/mês × R$ 50/hora = R$ 1.650/mês\n  - Impacto anual: R$ 1.650/mês × 12 meses = R$ 19.800/ano"
+  }
+]

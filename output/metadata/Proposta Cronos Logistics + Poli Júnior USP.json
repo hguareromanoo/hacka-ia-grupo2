@@ -1,0 +1,33 @@
+{
+  "cliente": "Cronos Logistics",
+  "setor": "Comércio Exterior",
+  "tipo_projeto": "Automação de Recrutamento com IA e Análise de Dados",
+  "servicos": [
+    "Estruturação de base de dados de candidatos",
+    "Limpeza e tratamento de dados",
+    "Análise exploratória de dados de recrutamento",
+    "Desenvolvimento de modelo de classificação de candidatos",
+    "Geração automática de relatórios por vaga",
+    "Integração com plataformas de RH existentes",
+    "Desenvolvimento de dashboard analítico de recrutamento",
+    "Criação de interface para input de requisitos de vaga",
+    "Documentação técnica e funcional",
+    "Treinamento da equipe de RH"
+  ],
+  "tecnologias": [
+    "Análise de Dados",
+    "Machine Learning (para classificação de perfis)",
+    "Banco de Dados (estruturação)",
+    "Business Intelligence (para dashboards)",
+    "Desenvolvimento de Interface (para input de vagas)"
+  ],
+  "resumo": "Proposta de parceria para automatizar e qualificar o processo de triagem e análise de candidatos para a Cronos Logistics, empresa de Comércio Exterior. O projeto envolve a estruturação de uma base de dados de candidatos, o desenvolvimento de um modelo de classificação inteligente e a geração automática de relatórios por vaga, com integração às plataformas de RH e criação de um dashboard analítico, visando otimizar a velocidade e a inteligência na captação de talentos.",
+  "secoes": {
+    "problema": "A Cronos Logistics opera em um mercado de comércio exterior nichado, com escassez de profissionais qualificados e alta concorrência. O processo de triagem e análise de candidatos é majoritariamente manual, resultando em alto tempo de triagem, risco de perda de bons candidatos e sobrecarga operacional do RH, que não consegue atuar estrategicamente. As informações existentes, embora estruturadas, não são consolidadas nem analisadas de forma automatizada, limitando a agilidade e a inteligência no uso dos dados.",
+    "solucao": "A proposta é estruturar uma solução de dados para o recrutamento da Cronos Logistics, transformando perfis analisados manualmente em inteligência acionável. Será criada uma base de dados organizada e padronizada. Sobre esta base, serão desenvolvidas camadas de análise para identificar padrões de perfil e critérios de aderência às vagas. A inteligência será disponibilizada através de um dashboard analítico gerencial e relatórios automáticos por vaga. Adicionalmente, será criada uma interface simples para o RH registrar os requisitos de novas oportunidades, permitindo que o sistema realize a análise automática e entregue uma priorização estruturada dos candidatos mais aderentes.",
+    "escopo": "O projeto será dividido em 6 etapas: 1) Imersão no Contexto (entendimento do processo de RH e mapeamento de dados). 2) Limpeza e Tratamento das Bases (padronização, tratamento de duplicidades e organização dos dados). 3) Análise Exploratória (estudo de perfis de candidatos e identificação de padrões). 4) Desenvolvimento da Dashboard (criação de painéis interativos com indicadores e visões analíticas). 5) Criação da Interface para Input de Dados (desenvolvimento de interface para cadastro de vagas e acionamento da análise automática). 6) Validação e Documentação Final (revisão, ajustes, documentação técnica/funcional e treinamento da equipe). As entregas principais incluem uma Plataforma Analítica de Candidatos (Base Estruturada + Dashboard Gerencial), Relatórios de Classificação e Priorização Automática por Vaga, e uma Interface de Input para o RH.",
+    "tecnologias": "O projeto utilizará tecnologias de Análise de Dados e Machine Learning para desenvolver o modelo de classificação de perfis. A estruturação da base de dados implicará o uso de sistemas de Banco de Dados. A visualização da inteligência gerencial será feita por meio de ferramentas de Business Intelligence (para o dashboard), e a interação do RH será viabilizada por meio do Desenvolvimento de Interface para o input de vagas.",
+    "cronograma": "O cronograma total previsto para o projeto é de 11 semanas, distribuídas da seguinte forma: Etapa 1 - Imersão no Contexto (1 Semana); Etapa 2 - Limpeza e Tratamento das Bases (1 Semana); Etapa 3 - Análise Exploratória (3 Semanas); Etapa 4 - Desenvolvimento da Dashboard (3 Semanas); Etapa 5 - Criação da Interface para Input de Dados (2 Semanas); Etapa 6 - Validação e Documentação Final (1 Semana).",
+    "orcamento": "Não especificado na proposta fornecida."
+  }
+}

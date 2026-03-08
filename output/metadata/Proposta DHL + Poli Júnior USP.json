@@ -1,0 +1,35 @@
+{
+  "cliente": "DHL Brasil",
+  "setor": "Logística",
+  "tipo_projeto": "Otimização Estratégica de Malha Logística e Regionalização de Entregas",
+  "servicos": [
+    "Otimização de Malha Logística",
+    "Análise de Dados",
+    "Previsão de Demanda",
+    "Desenvolvimento de Plataforma Analítica",
+    "Visualização de Dados",
+    "Planejamento Estratégico (Expansão de Rede)",
+    "Integração e Tratamento de Dados",
+    "Modelagem Preditiva",
+    "Otimização de Regionalização",
+    "Desenvolvimento de Dashboards",
+    "Consultoria em Logística Data-Driven"
+  ],
+  "tecnologias": [
+    "Análise de Dados",
+    "Machine Learning (para previsão e otimização)",
+    "Business Intelligence (BI)",
+    "Análise Geoespacial",
+    "Dashboards Interativos",
+    "Otimização Algorítmica"
+  ],
+  "resumo": "A proposta visa otimizar a malha logística e a regionalização de entregas da DHL Brasil, que atualmente opera com uma estrutura histórica e potencialmente ineficiente, gerando custos elevados e subutilização de capacidade. Será desenvolvida uma plataforma analítica integrada, capaz de prever demanda, otimizar a alocação de entregas por filiais e parceiros, e apoiar decisões estratégicas de longo prazo, como abertura ou redimensionamento de unidades. O projeto busca reduzir custos, melhorar o planejamento de capacidade e fundamentar decisões com dados para uma operação mais eficiente e rentável.",
+  "secoes": {
+    "problema": "A DHL Brasil opera com uma malha logística nacional composta por 17 filiais, um hub central e parceiros regionais. A regionalização atual, que direciona todo o fluxo operacional, foi construída ao longo do tempo e não reflete o menor custo logístico, o melhor equilíbrio de capacidade entre filiais ou a maior eficiência no uso de parceiros. Isso gera custos logísticos superiores ao necessário e utilização ineficiente da estrutura. Os pontos críticos incluem: regionalização possivelmente subótima (cidades alocadas a filiais de maior custo), restrições operacionais não modeladas analiticamente e falta de visão preditiva da malha (decisões baseadas no histórico, sem antecipar picos ou sazonalidades).",
+    "solucao": "A solução proposta é o desenvolvimento de uma plataforma analítica integrada para otimização da malha logística. Essa plataforma será capaz de classificar entregas, prever demanda futura e recomendar ajustes estratégicos. \n\nNo curto prazo: Definirá quais entregas devem ser atendidas por cada filial, redirecionadas ou terceirizadas, considerando custos, volumetria e rentabilidade. Gerará mapas de calor e visualizações estratégicas.\n\nNo médio prazo: Incluirá um modelo de previsão de demanda retroalimentado para antecipar novos volumes, preços e destinos, ajustando a operação continuamente.\n\nNo médio e longo prazo: Expandirá a base analítica com clusterização geoespacial e planejamento de expansão, indicando onde novas filiais devem ser abertas/redimensionadas e qual a malha logística ideal do Brasil, integrando custos, projeções de demanda e rentabilidade para decisões de investimento.",
+    "escopo": "O projeto será dividido em 4 fases principais, precedidas por uma etapa de busca conjunta de dados:\n\n**Etapa 0 - Busca Conjunta das Bases (Duração: ~8 Semanas):** Apoio à DHL na identificação, localização e disponibilização de informações críticas, garantindo a organização e entendimento dos dados. Não há cobrança para esta etapa.\n\n**Fase 1 - Fundação Analítica da Malha Logística:** Construção da base analítica, integração e tratamento de dados operacionais, logísticos e financeiros. Análise exploratória para identificar padrões de volume, custo, sazonalidade, densidade logística e ineficiências na regionalização atual.\n\n**Fase 2 - Previsão Ideal para Entregas com Base na Malha Atual:** Desenvolvimento de um modelo preditivo para indicar a melhor filial para atender cada entrega no futuro próximo, utilizando previsões de demanda, custos históricos e capacidade operacional. Gerará recomendações dinâmicas de alocação de entregas.\n\n**Fase 3 - Cenário Ideal de Regionalização para a Estruturação das Entregas:** Construção de um modelo estratégico de regionalização ideal, projetando a distribuição de entregas para maximizar eficiência e rentabilidade. Considerará custos de transporte, densidade de demanda, restrições operacionais e projeções futuras, orientando decisões táticas e estruturais.\n\n**Fase 4 - Plataforma Analítica de Apoio à Decisão Logística em Tempo Real:** Desenvolvimento de um dashboard executivo integrado aos modelos anteriores. Permitirá visualizar, simular e monitorar decisões de alocação de entregas, terceirização e expansão da malha, com atualização automática de dados.",
+    "tecnologias": "A proposta menciona o uso de uma 'plataforma analítica integrada', 'modelo preditivo' e 'modelo de previsão de demanda retroalimentado', 'clusterização geoespacial' e 'dashboard executivo'. Isso implica o uso de tecnologias de Análise de Dados, Machine Learning (para previsão e otimização algorítmica), Business Intelligence para visualização e acompanhamento (dashboards em tempo real) e Análise Geoespacial para a otimização da malha e planejamento de expansão.",
+    "cronograma": "O cronograma detalhado para cada fase do projeto não é especificado, mas há uma 'Etapa 0 - Busca Conjunta das Bases' com duração de ~8 Semanas. O projeto é dividido em 4 fases principais ('Fase 1 - Fundação Analítica', 'Fase 2 - Previsão Ideal', 'Fase 3 - Cenário Ideal de Regionalização' e 'Fase 4 - Plataforma Analítica em Tempo Real') que seguirão a etapa preparatória.",
+    "orcamento": "O orçamento total do projeto não é especificado no texto fornecido. No entanto, é explicitamente mencionado que 'Não haverá cobrança quanto a esta etapa' (referindo-se à Etapa 0 - Busca Conjunta das Bases)."
+  }
+}

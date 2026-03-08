@@ -1,0 +1,29 @@
+{
+  "cliente": "Vale",
+  "setor": "Mineração",
+  "tipo_projeto": "Engenharia de Dados e Qualidade de Dados",
+  "servicos": [
+    "Mapeamento de Processos Operacionais",
+    "Identificação de Gargalos em Processos e Uso de Dados",
+    "Mapeamento de Volumetria de Dados",
+    "Seleção Prioritária de Dados Críticos",
+    "Identificação de Dados Duplicados, Desatualizados ou Irrelevantes",
+    "Diagnóstico de Bases de Dados (inconsistências)",
+    "Tratamento e Consolidação de Bases de Dados",
+    "Organização de Variáveis e Criação de Novas",
+    "Preparação de Dados",
+    "Validação de Resultados",
+    "Documentação de Processos e Códigos",
+    "Apresentação Final do Projeto"
+  ],
+  "tecnologias": [],
+  "resumo": "A Poli Júnior propõe à Vale um projeto de engenharia de dados para consolidar uma cultura 'Data Driven'. O objetivo é aprofundar o conhecimento dos processos operacionais da empresa, mapear e tratar suas bases de dados para garantir precisão e confiabilidade, e prepará-las para inteligência analítica e futuras aplicações de Machine Learning e IA. O projeto será executado em quatro etapas principais: Imersão, Mapeamento, Tratamento e Validação, com duração de 9 semanas e investimento de R$ 45.000,00.",
+  "secoes": {
+    "problema": "A Vale, apesar de ser uma referência global em mineração, busca consolidar uma cultura Data Driven para que suas decisões sejam integralmente baseadas em dados. Para alcançar esse nível, a empresa precisa aprofundar o conhecimento de seus processos operacionais e estabelecer uma base de dados rigorosamente tratada, garantindo a precisão e a confiabilidade necessárias para a inteligência analítica.",
+    "solucao": "A solução proposta consiste em um projeto de engenharia de dados estruturado em quatro etapas: 1) Imersão no Contexto, para alinhamentos iniciais e definição do escopo; 2) Mapeamento dos Dados e Definição de Prioridades, para identificar a volumetria, arquivos críticos e inconsistências; 3) Tratamento e Consolidação das Bases, para diagnosticar problemas, aplicar critérios de tratamento e organizar os dados; e 4) Validação e Documentação Final, para ajustes, entrega e validação dos resultados com a equipe da Vale.",
+    "escopo": "O escopo do projeto abrange desde o kick-off e recebimento de acessos e informações da Vale, passando pela elaboração de Canvas de Escopo, até a identificação de dados não tratados, duplicados, desatualizados ou irrelevantes. Inclui o diagnóstico, tratamento e consolidação de bases de dados, organização e criação de variáveis, preparação de dados e, por fim, a validação dos outputs, documentação do processo realizado, e entrega dos códigos e bases tratadas. O objetivo é robustecer os dados para próximos projetos de Machine Learning e IA e impulsionar o gerenciamento do ciclo de vida dos dados.",
+    "tecnologias": "Não foram especificadas tecnologias ou ferramentas específicas a serem utilizadas no projeto. O foco é na metodologia e nos processos de engenharia e tratamento de dados, preparando-os para serem utilizados em tecnologias como Machine Learning e IA futuramente.",
+    "cronograma": "O projeto terá uma duração total de 9 semanas. As semanas 1 a 4 serão dedicadas à Imersão no Contexto (Etapa 1) e ao Mapeamento de Dados e Definição de Prioridades (Etapa 2). As semanas 5 a 9 serão destinadas ao Tratamento e Consolidação de Dados (Etapa 3) e à Validação e Documentação Final (Etapa 4).",
+    "orcamento": "O investimento total para o projeto é de R$ 45.000,00, a ser pago em 4 parcelas de R$ 11.250,00. As condições comerciais incluem aprovação verbal até 15/01/2026 e assinatura até 15/02/2026."
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Ajinomoto em Limeira opera com elevada complexidade de múltiplos trocadores de calor com instrumentação parcial. As intervenções são reativas ou baseadas em tempo/janelas programadas, sem um modelo estruturado para monitoramento contínuo da eficiência térmica, consumo energético ou saturação operacional. Isso resulta em consumo excessivo de vapor (devido a incrustações ou perda de eficiência não identificadas), operação com válvulas saturadas sem atingir a temperatura alvo, e manutenções ineficientes não baseadas na condição real do equipamento. Há uma ausência de visibilidade contínua da performance dos trocadores de calor, gerando ineficiências e limitando a tomada de decisão baseada em dados."
+  },
+  {
+    "section": "solucao",
+    "text": "Implementação de gêmeos digitais baseados em modelagem híbrida (físico-matemática + dados históricos) para os ~10 trocadores de calor prioritários. Os modelos serão capazes de: estimar eficiência térmica real em tempo quase real, calcular consumo ideal vs. consumo real de vapor, detectar degradação progressiva de performance e simular cenários de otimização (aumento de placas, reaproveitamento energético e integração térmica). Os modelos serão parametrizados e integráveis ao sistema de controle ou utilizáveis via ferramenta analítica periódica, com uma abordagem pragmática focada em valor operacional real e sem dependência obrigatória de IA generativa complexa."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto foca no desenvolvimento e implementação de gêmeos digitais para aproximadamente 10 trocadores de calor prioritários na unidade da Ajinomoto em Limeira. Inclui a construção de modelos térmicos, análise de eficiência, cálculo de consumo energético e uma ferramenta de apoio à decisão. A abordagem engloba a imersão no contexto operacional, estruturação de pipeline de dados via AWS IoT Core, modelagem de ativos no AWS IoT SiteWise, armazenamento em Amazon Timestream e AWS S3, criação das entidades digitais no AWS IoT TwinMaker, tratamento e análise exploratória dos dados, teste e tuning dos modelos, e desenvolvimento de um dashboard de acompanhamento. O escopo é controlado e focado em gerar valor operacional direto."
+  },
+  {
+    "section": "tecnologias",
+    "text": "A solução proposta utiliza uma abordagem de modelagem híbrida (físico-matemática combinada com dados históricos). A infraestrutura de dados e gêmeos digitais será construída utilizando os serviços da Amazon Web Services (AWS): AWS IoT Core para ingestão de dados, AWS IoT SiteWise para modelagem de ativos industriais, Amazon Timestream para armazenamento de séries temporais, AWS S3 para armazenamento de dados brutos e estruturados, e AWS IoT TwinMaker para a criação e gestão dos gêmeos digitais."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma é dividido em etapas, com a duração das primeiras etapas detalhada:\n- Etapa 1 - Imersão no Contexto: 1 Semana\n- Etapa 2 - Conexão dos Dados: 3 Semanas\n- Etapa 3 - Gêmeos Digitais (TwinMaker): 3 Semanas\n- Etapa 4 - Tratamento dos Dados: 2 Semanas\n- Etapa 5 - Análise Exploratória: 3 Semanas\n(O restante do cronograma é apresentado graficamente, mas as durações das etapas 6 a 9 não são explícitas no texto fornecido.)"
+  },
+  {
+    "section": "orcamento",
+    "text": "O orçamento do projeto não é especificado diretamente no texto fornecido. No entanto, a proposta detalha os benefícios financeiros esperados para justificar o investimento:\n- **Redução de Consumo de Vapor:** Estimativa de 3% a 8% de redução, o que pode representar de R$ 60.000 a R$ 160.000 por ano por trocador. Com 10 trocadores, um cenário moderado estima R$ 1.000.000 de economia anual.\n- **Otimização de Capacidade Produtiva:** Ganho de 1%-2% de capacidade efetiva em etapas críticas (ex: cristalização), que pode gerar centenas de milhares de reais/ano em aumento de throughput.\n- **Melhor Decisão de Investimentos (CAPEX):** Identificação de sobredimensionamento, oportunidades de integração térmica e necessidade real de retrofit, evitando CAPEX mal direcionado (potencial economia de R$ 200k-R$ 500k)."
+  }
+]

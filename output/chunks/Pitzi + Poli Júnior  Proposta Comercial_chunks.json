@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Pitzi atualmente utiliza uma tabela interna de valores para celulares baseada em uma regra fixa e linear de depreciação. Este modelo não captura as variações reais de depreciação entre marcas, configurações e ciclos de lançamento, resultando em avaliações imprecisas dos aparelhos. Isso causa distorções na precificação do seguro (preços muito conservadores ou agressivos), impactando a margem, a competitividade e gerando perdas financeiras (milhares de reais). Além disso, o modelo atual demanda retrabalho e dificulta decisões rápidas de pricing."
+  },
+  {
+    "section": "solucao",
+    "text": "A Poli Júnior propõe o desenvolvimento de um modelo estatístico de depreciação de celulares, utilizando uma abordagem orientada por dados para substituir a regra fixa atual. A solução se baseará na análise de dados históricos para identificar os principais drivers de preço (ex: marca, linha, memória, conectividade, especificações técnicas, efeitos de lançamento) e calibrar curvas de depreciação mais realistas por segmento. Isso proporcionará à Pitzi uma tabela de valores dinâmica, rastreável e com premissas claras, capaz de sustentar uma precificação de seguro mais precisa e consistente. Os benefícios incluem otimização da precificação do seguro e aprimoramento da governança e tomada de decisão."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto será dividido em 6 fases, com duração total de 9 semanas (ou 11 semanas com a fase opcional de deploy):\n1.  **Fase 1 - Entendimento do negócio e contexto (1 Semana):** Alinhamentos iniciais, elaboração de cronograma, obtenção de acesso a dados.\n2.  **Fase 2 - Estudo estatístico dos dados (3 Semanas):** Análise de qualidade dos dados, validação de hipóteses de negócio, análises exploratórias e estatísticas.\n3.  **Fase 3 - Tratamento e seleção de variáveis (2 Semanas):** Padronização e enriquecimento de variáveis, codificação e preparação para ML, definição do dataset final.\n4.  **Fase 4 - Confecção do modelo (2 Semanas):** Teste de diferentes modelos de Machine Learning, calibração e ajuste fino, geração das curvas de depreciação.\n5.  **Fase 5 - Deploy do modelo (Opcional - 2 Semanas):** Definição da cloud, versionamento do modelo, definição da interface e formato de uso.\n6.  **Fase 6 - Validação e documentação final (1 Semana):** Validação com a equipe da Pitzi, documentação técnica do sistema, apresentação final do projeto."
+  },
+  {
+    "section": "tecnologias",
+    "text": "O core da solução reside no desenvolvimento e aplicação de **Modelos de Machine Learning (ML)** para estimar o valor e a depreciação dos aparelhos. Serão realizadas extensas **análises estatísticas** e **exploratórias** para compreender o comportamento dos dados históricos e identificar os fatores mais relevantes. A etapa de tratamento e seleção de variáveis envolverá técnicas de preparação de dados para ML. Caso a fase opcional de 'Deploy do modelo' seja implementada, haverá a utilização de **plataformas Cloud** para hospedar e disponibilizar o modelo preditivo, garantindo seu uso contínuo no sistema interno da Pitzi."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma total do projeto é de 9 semanas, com uma opção para estender para 11 semanas caso a fase de deploy seja implementada:\n- Fase 1 (Entendimento do negócio e contexto): 1 Semana\n- Fase 2 (Estudo estatístico dos dados): 3 Semanas\n- Fase 3 (Tratamento e seleção de variáveis): 2 Semanas\n- Fase 4 (Confecção do modelo): 2 Semanas\n- Fase 5 (Deploy do modelo - Opcional): 2 Semanas\n- Fase 6 (Validação e documentação final): 1 Semana"
+  },
+  {
+    "section": "orcamento",
+    "text": "As condições comerciais e o orçamento específico para esta proposta não foram detalhados no texto fornecido."
+  }
+]

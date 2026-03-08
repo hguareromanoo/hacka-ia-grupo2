@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Givaudan, líder no setor de fragrâncias, depende de relatórios anuais brutos da Worldpanel/Kantar, que exigem tratamento manual extenso (limpeza, padronização, cruzamentos) antes das análises estratégicas. Esse processo consome tempo relevante de profissionais estratégicos, gera retrabalho anual, dificulta a escalabilidade entre categorias/usuários e possui limitações técnicas para cálculos avançados (CAGR, comparações robustas), atrasando a tomada de decisão."
+  },
+  {
+    "section": "solucao",
+    "text": "A proposta contempla o desenvolvimento de uma estrutura automatizada de dados e dashboards interativos. Isso inclui a engenharia e tratamento de dados para padronização e integração das sete bases anuais com tabelas auxiliares internas, uma análise exploratória estruturada para mapear padrões e validar indicadores estratégicos, e o desenvolvimento de dashboards interativos e escaláveis no Power BI, com filtros dinâmicos e cálculos automáticos de crescimento e outras métricas, permitindo atualização anual com mínimo esforço manual."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto abrange 5 etapas: 1) Imersão no Contexto (mapeamento de processos, bases internas e indicadores estratégicos); 2) Limpeza, Tratamento e Unificação das Bases (criação de regras automatizadas, tratamento de dados, unificação de 7 bases e integração com classificações internas); 3) Análise Exploratória e Estatística (construção de análises descritivas, cálculo de CAGR e crescimento, análises cruzadas); 4) Desenvolvimento da Dashboard (definição da arquitetura, visualizações estratégicas, filtros dinâmicos, automação de consumo de dados via API e interface de input em Power Apps); 5) Validação e Documentação Final (testes, ajustes, elaboração de documentação e treinamento dos usuários-chave)."
+  },
+  {
+    "section": "tecnologias",
+    "text": "A solução proposta utilizará Power BI para o desenvolvimento dos dashboards interativos e escaláveis, Power Apps para a criação de uma interface de input para atualização das bases e APIs para a automação do processo de consumo e integração direta dos dados da Worldpanel."
+  },
+  {
+    "section": "cronograma",
+    "text": "O projeto tem uma duração total estimada de 8 semanas, divididas nas seguintes etapas: Imersão no Contexto (1 Semana), Limpeza, Tratamento e Unificação das Bases (2 Semanas), Análise Exploratória e Estatística (2 Semanas), Desenvolvimento da Dashboard (2 Semanas) e Validação e Documentação Final (1 Semana)."
+  },
+  {
+    "section": "orcamento",
+    "text": "As condições comerciais e o orçamento específico não foram detalhados no texto fornecido, sendo apenas mencionados como uma seção a ser discutida ('Condições Comerciais')."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "Atualmente, a Aeris não possui uma plataforma corporativa centralizada para apoiar a gestão de projetos e recursos da operação, dependendo de controles distribuídos e consolidações manuais. Isso resulta em baixa visibilidade do andamento das frentes, dificuldade em decisões rápidas, problemas no acompanhamento de status de projetos e alocação de equipes em campo, e limitação na padronização do registro de informações. A falta de apontamentos estruturados por atividade e período dificulta o controle de 'planejado versus realizado', elevando o risco de desvio de custo e esforço, atrasos e uma gestão reativa."
+  },
+  {
+    "section": "solucao",
+    "text": "A Poli Júnior propõe o desenvolvimento de uma plataforma corporativa única para gestão de projetos e recursos, centralizando os registros operacionais em um sistema aderente à rotina da Aeris. Essa solução permitirá acompanhar, em um só lugar, projetos, equipes, técnicos, apontamentos e a evolução das atividades, padronizando inputs e garantindo consistência das informações. Para robustez e escalabilidade, a plataforma será apoiada por um Data Lake estruturado, responsável por armazenar e organizar todos os dados gerados, fornecendo uma base única e rastreável para relatórios e análises. A Aeris poderá acompanhar a operação em tempo real e planejar e alocar recursos com previsibilidade."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto consiste em duas grandes frentes: 1) Centralizar a gestão operacional em uma plataforma corporativa, desenvolvendo um sistema único para registrar e acompanhar projetos, equipes, técnicos e apontamentos; 2) Garantir robustez e escalabilidade com uma base de dados estruturada, implementando um Data Lake para armazenar e organizar os dados. As fases detalhadas incluem: Imersão no contexto (entendimento de processos, elaboração de cronograma, acesso a dados); Criação de Ambiente em Cloud (infraestrutura de datalake, definição de storage, camadas de dados, pipelines ETL/ELT); Desenvolvimento da interface (aplicação interativa em Streamlit com módulos de gestão de projetos, equipes, alocação e indicadores); Definição do output e exportação (desenvolvimento de botões/rotas para CSV's); e Validação e Documentação Final (validação com a equipe Aeris e documentação técnica do sistema)."
+  },
+  {
+    "section": "tecnologias",
+    "text": "A plataforma utilizará um Data Lake para armazenamento e organização de dados. A infraestrutura será criada em ambiente Cloud, e a interface de usuário será desenvolvida com Streamlit. Serão implementados pipelines de ingestão e transformação de dados utilizando metodologias ETL/ELT."
+  },
+  {
+    "section": "cronograma",
+    "text": "O projeto terá uma duração total de 9 semanas, dividido em 5 fases: Fase 1 - Imersão no contexto (1 semana); Fase 2 - Criar Ambiente em Cloud (2 semanas); Fase 3 - Desenvolvimento da interface (4 semanas); Fase 4 - Definição do output e exportação (1 semana); Fase 5 - Validação e Documentação Final (1 semana). A proposta é datada de 14 de janeiro de 2025."
+  },
+  {
+    "section": "orcamento",
+    "text": "Não especificado na proposta fornecida."
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "cliente": "Lifetime Investimentos",
+  "setor": "Financeiro",
+  "tipo_projeto": "Desenvolvimento de Modelo Preditivo de Churn",
+  "servicos": [
+    "Imersão no Contexto",
+    "Análise Exploratória",
+    "Determinação dos Modelos e Métricas de Avaliação",
+    "Seleção e Tratamento de Variáveis",
+    "Teste de Modelos e Tuning de Algoritmos",
+    "Deploy do Modelo",
+    "Validação e Documentação"
+  ],
+  "tecnologias": [
+    "Azure",
+    "Machine Learning"
+  ],
+  "resumo": "Proposta para a Lifetime Investimentos, no setor financeiro, para desenvolver um modelo de Machine Learning capaz de prever o risco de churn de clientes. O objetivo é permitir que a empresa identifique proativamente clientes em risco de evasão e implemente ações de reengajamento personalizadas, otimizando a retenção de clientes de alto valor.",
+  "secoes": {
+    "problema": "A Lifetime Investimentos, apesar de ser referência no setor financeiro, não aproveita seu potencial analítico devido à falta de mão de obra suficiente para atividades valiosas. Isso compromete sua visão estratégica, dificultando um entendimento aprofundado dos clientes e impulsionando métricas negativas como o churn. O problema é amplificado pelo perfil de clientes com patrimônios milionários, onde cada cliente tem alto valor para a companhia.",
+    "solucao": "Desenvolvimento de um modelo de Machine Learning para calcular a probabilidade de churn de cada cliente, utilizando dados históricos. Isso permitirá à Lifetime identificar clientes propensos à evasão com antecedência e antecipar ações de reengajamento personalizadas, com campanhas e comunicações direcionadas para aumentar a retenção de clientes.",
+    "escopo": "O projeto abrange sete etapas principais: 1) Imersão no contexto (kick-off, setup de ambiente, acesso a dados, elaboração de escopo e cronograma). 2) Análise exploratória (tratamento de dados, análise de causas-raízes e correlações, diagnóstico da base histórica). 3) Determinação de modelos e métricas de avaliação. 4) Seleção e tratamento de variáveis. 5) Teste de modelos e tuning de algoritmos. 6) Deploy do modelo. 7) Validação e documentação. O modelo será capaz de prever o risco de churn e subsidiar ações de reengajamento personalizadas.",
+    "tecnologias": "A infraestrutura de nuvem, especificamente Azure, será utilizada para acesso a dados e para o deploy do modelo. A solução principal envolve a aplicação de Machine Learning para a criação do modelo preditivo de churn.",
+    "cronograma": "O cronograma será definido na primeira etapa do projeto (Imersão no Contexto), com a elaboração de um Canvas de Escopo e cronograma. O projeto é estruturado em sete etapas sequenciais, com reuniões semanais de acompanhamento e definição de metas.",
+    "orcamento": "A proposta não detalha informações sobre orçamento ou custos do projeto."
+  }
+}

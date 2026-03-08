@@ -1,0 +1,32 @@
+{
+  "cliente": "Shopping Cidade Center Norte",
+  "setor": "Varejo",
+  "tipo_projeto": "Agente de IA para Mapeamento Estruturado de Dores e Oportunidades de Inovação",
+  "servicos": [
+    "Desenvolvimento de Agente de IA conversacional",
+    "Integração com ecossistema Microsoft (Azure, Power Platform)",
+    "Mapeamento e estruturação automática de dores e oportunidades",
+    "Geração de documentos padronizados para funil de inovação",
+    "Engenharia de Prompt e Fine-Tuning de modelos de IA",
+    "Implementação de camada de retenção de memória (banco de dados)",
+    "Desenvolvimento de sistema de geração automática de relatórios",
+    "Criação de interface de usuário e dashboard"
+  ],
+  "tecnologias": [
+    "Microsoft Azure",
+    "Power Platform",
+    "Azure AI Studio",
+    "PostgreSQL",
+    "Python",
+    "Azure Functions"
+  ],
+  "resumo": "Desenvolvimento e implantação de um agente de IA conversacional interno, integrado ao ambiente Microsoft do Shopping Cidade Center Norte, capaz de entrevistar colaboradores, estruturar automaticamente dores e oportunidades e gerar documentos padronizados para alimentação do funil de inovação.",
+  "secoes": {
+    "problema": "O Shopping Cidade Center Norte, embora avançando em inovação e IA, possui uma área de inovação com estrutura enxuta e processos majoritariamente manuais para identificar, qualificar e priorizar desafios internos. O mapeamento de dores e oportunidades depende de múltiplas reuniões e retrabalhos, consumindo tempo significativo, limitando a escalabilidade, causando perda de oportunidades por falta de aprofundamento e direcionando um foco excessivo para a estruturação do problema em vez da execução de soluções.",
+    "solucao": "A solução consiste no desenvolvimento de um Agente de IA conversacional, integrado ao ecossistema Microsoft existente (Azure, Power Platform). Este agente permitirá que qualquer colaborador relate um problema, dor ou oportunidade através de uma interface simples. O agente conduzirá uma conversa estruturada, baseada nas metodologias internas do shopping, aprofundando o tema com perguntas e solicitando exemplos/estimativas. Ao final, o sistema organizará automaticamente as informações e gerará um documento estruturado do desafio (contexto, problema, hipóteses, impacto, indicadores, etc.), que será enviado para a área de inovação, reduzindo o esforço manual.",
+    "escopo": "O projeto será dividido em 8 etapas principais: (1) Imersão no Contexto para entender o funil de inovação e metodologias atuais, resultando em um Documento de Requisitos Funcionais e Metodológicos. (2) Construção dos Agentes (conversacional e estruturador) no Azure AI Studio. (3) Engenharia de Prompt e Fine-Tuning para refinar a qualidade das respostas e treinar o agente para cenários reais. (4) Implementação de Camada de Retenção de Memória, integrando agentes com PostgreSQL para armazenar e versionar os desafios. (5) Desenvolvimento do Relatório, automatizando a geração de documentos PDF estruturados. (6) Criação da Interface com Dashboard para garantir adoção em escala. As etapas subsequentes, mencionadas mas não detalhadas, incluem Orquestração e Integração e Documentação e Validação Final.",
+    "tecnologias": "O agente será desenvolvido e integrado ao ecossistema Microsoft existente do cliente, utilizando **Azure** como plataforma base. A **Power Platform** será utilizada para integração com as ferramentas corporativas. O desenvolvimento dos Agentes de IA conversacional e estruturador será realizado no **Azure AI Studio**. Para a camada de retenção de memória, será utilizado o banco de dados **PostgreSQL**. A geração automática de relatórios utilizará **Python** para estruturação do conteúdo e **Azure Functions** para automatizar o processo de criação de PDFs.",
+    "cronograma": "A abordagem proposta é sequencial e compreende as seguintes etapas: 1. Imersão no Contexto; 2. Construção dos Agentes; 3. Engenharia de Prompt e Fine-Tuning; 4. Camada Retenção de Memória; 5. Desenvolvimento do Relatório; 6. Criação da Interface e da Dashboard; 7. Orquestração e Integração; 8. Documentação e Validação Final. A proposta não detalha as durações específicas de cada etapa, apenas a sequência e as atividades principais.",
+    "orcamento": "Não detalhado na proposta fornecida."
+  }
+}

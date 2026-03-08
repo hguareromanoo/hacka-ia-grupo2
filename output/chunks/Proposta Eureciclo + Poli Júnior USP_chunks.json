@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Eureciclo opera com múltiplas bases de dados (Databricks, HubSpot, ClickSign, sistemas financeiros, plataformas internas) que não estão centralizadas nem conectadas consistentemente. Isso resulta em processos de extração e visualização não padronizados, afetando a confiabilidade e a frequência de atualização dos dados. Há acesso limitado a uma visão unificada e ausência de análises estatísticas estruturadas para entender padrões, correlações e tendências. A falta de uma arquitetura integrada e padronização prejudica a eficiência operacional, dificulta análises históricas e limita a visão de desempenho. A dependência de atualizações manuais no Power BI e Excel cria inconsistências e atrasos na tomada de decisão, impactando o planejamento de demanda, consumo e oferta e reduzindo a produtividade."
+  },
+  {
+    "section": "solucao",
+    "text": "A solução consiste em estruturar um fluxo completo de extração (coordenada com TI e compliance), limpeza, padronização e unificação das quatro bases principais no Databricks, consolidando-as em um único dataset robusto e confiável. A partir desta base, será conduzida uma análise exploratória e estatística para mapear padrões, entender relações entre variáveis e avaliar o comportamento histórico. Em paralelo, serão desenvolvidos painéis estruturados para visualização objetiva dos dados tratados e visualizações avançadas com correlações e análises temporais. O retorno esperado é maior eficiência operacional, ganho de previsibilidade estratégica, padronização dos processos analíticos e a construção de uma fundação de dados sólida, expansível para estudos preditivos e automações futuras."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto será dividido em 5 etapas principais:\n1.  **Imersão no Contexto (1 Semana)**: Reunião com stakeholders, identificação das bases e acessos, levantamento de indicadores críticos, definição de critérios de sucesso e escopo final. Entregável: Documento de contexto consolidado.\n2.  **Limpeza, Tratamento e Unificação das Bases (3 Semanas)**: Padronização de campos, tratamento de duplicidades e inconsistências, criação de variáveis analíticas, unificação em um dataset master. Entregável: Dataset final unificado, tratado e documentado.\n3.  **Análise Exploratória (2 Semanas)**: Estudo estatístico aprofundado, identificação de padrões, detecção de anomalias/sazonalidades, seleção de variáveis-chave. Entregável: Relatório exploratório com achados e recomendações de indicadores.\n4.  **Desenvolvimento da Dashboard (2 Semanas)**: Estruturação do layout, construção de gráficos/KPIs/comparativos, implementação de filtros, ajustes de performance. Entregável: Conjunto de dashboards finalizados, navegáveis e didáticos.\n5.  **Validação e Documentação Final (1 Semana)**: Documentação completa (dados, lógicas, visualizações), validação conjunta de indicadores e cálculos, testes finais, ajustes de refinamento. Entregável: Pacote final com documentação detalhada e versão final dos painéis.\nAs entregas principais incluem a consolidação de uma base única tratada e documentada, e a análise exploratória completa com o desenvolvimento de dashboards."
+  },
+  {
+    "section": "tecnologias",
+    "text": "As tecnologias mencionadas incluem o Databricks como plataforma central para unificação e análise dos dados. As fontes de dados atuais são Databricks (existente), HubSpot, ClickSign, sistemas financeiros e plataformas internas. O ambiente final para o projeto será em nuvem. As ferramentas Power BI e Excel são citadas como métodos atuais de atualização manual que a solução visa otimizar e substituir por processos padronizados e automatizados."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma total previsto para o projeto é de 9 semanas, dividido da seguinte forma:\n-   Etapa 1 (Imersão no Contexto): 1 Semana\n-   Etapa 2 (Limpeza, Tratamento e Unificação das Bases): 3 Semanas\n-   Etapa 3 (Análise Exploratória): 2 Semanas\n-   Etapa 4 (Desenvolvimento da Dashboard): 2 Semanas\n-   Etapa 5 (Validação e Documentação Final): 1 Semana"
+  },
+  {
+    "section": "orcamento",
+    "text": "Não especificado na proposta."
+  }
+]

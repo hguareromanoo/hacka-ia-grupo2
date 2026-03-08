@@ -1,0 +1,31 @@
+{
+  "cliente": "Stoque",
+  "setor": "Gestão Financeira e Análise de Dados",
+  "tipo_projeto": "Automação e Padronização do Processo de Fechamento Financeiro com BI",
+  "servicos": [
+    "Mapeamento e Estruturação de Processos Financeiros",
+    "Integração de Bases de Dados (ERP e planilhas)",
+    "Desenvolvimento de Scripts de Extração e Transformação de Dados (ETL)",
+    "Implementação de Regras de Negócio",
+    "Modelagem de Dados para BI",
+    "Desenvolvimento de Dashboards Gerenciais (Business Intelligence)",
+    "Documentação Técnica e de Processos",
+    "Validação e Conciliação de Dados"
+  ],
+  "tecnologias": [
+    "ERP Sankhya",
+    "Python",
+    "ETL",
+    "Microsoft Power BI",
+    "DAX"
+  ],
+  "resumo": "A Poli Júnior propõe para a Stoque a estruturação e padronização do processo de fechamento financeiro, através da integração e automação das fontes de dados (incluindo o ERP Sankhya) e da implementação de regras de negócio. O objetivo é reduzir retrabalho, aumentar a confiabilidade dos números e gerar reportes executivos automatizados via dashboard Power BI, apoiando a tomada de decisão da diretoria e aumentando a previsibilidade.",
+  "secoes": {
+    "problema": "O financeiro da Stoque opera com informações descentralizadas e pouco padronizadas, utilizando múltiplas planilhas e templates, o que gera dados inconsistentes e retrabalho intensivo nos primeiros dias do mês. Os relatórios para a diretoria são montados manualmente (em Excel e apresentações), resultando em baixa previsibilidade, risco de atrasos e inconsistências. Isso torna a tomada de decisão vulnerável e consome horas valiosas da equipe financeira em conferências e correções, impedindo um acompanhamento contínuo ao longo do mês.",
+    "solucao": "A Poli Júnior propõe estruturar e padronizar o processo de fechamento financeiro da Stoque, consolidando as informações hoje dispersas em um fluxo único e consistente. Isso inclui a definição de regras de lançamento, organização de fontes e responsabilidades, e automação da consolidação recorrente. O objetivo é permitir que a Stoque realize o fechamento e gere reportes de forma muito mais simples e rápida, através de um painel interativo (dashboard), reduzindo o trabalho operacional e aumentando significativamente a confiabilidade das informações para a diretoria. A solução permitirá gerar reportes executivos de forma automática e padronizada, e acelerar o fechamento mensal para apenas validações finais e leitura gerencial.",
+    "escopo": "O projeto será conduzido em 5 fases: \n1. **Imersão no contexto (1 semana):** Entendimento profundo do financeiro da Stoque, alinhamentos e elaboração do cronograma, com obtenção de acesso ao ERP Sankhya e fontes de dados.\n2. **Scripts de extração do ERP (2 semanas):** Mapeamento técnico das fontes no ERP Sankhya e desenvolvimento de scripts (Python/ETL) para automatizar a extração padronizada de dados, garantindo cargas recorrentes e consistentes.\n3. **Implementar regras de negócio (3 semanas):** Levantamento e parametrização de regras de negócio, e sua implementação em script (Python/ETL) para transformar os dados brutos em uma base confiável e padronizada, com validação e conciliação automáticas.\n4. **Desenvolvimento da dashboard (3 semanas):** Construção de um dashboard gerencial no Microsoft Power BI, com modelagem de dados (DAX), criação de visuais e páginas (KPIs, budget vs realizado, desvios, rateio), e configuração de refresh e permissões.\n5. **Validação e Documentação Final (1 semana):** Validação da solução com a equipe da Stoque, documentação completa do processo e da solução técnica, e apresentação final do projeto.\nOs principais objetivos são padronizar e automatizar o fluxo de fechamento financeiro para garantir a confiabilidade dos números, e viabilizar reportes e direcionamentos executivos com poucos passos por meio de um dashboard interativo.",
+    "tecnologias": "O projeto utilizará o **ERP Sankhya** como principal fonte de dados para extração. A automação da extração e a implementação das regras de negócio serão realizadas com **Python**, empregando conceitos de **ETL (Extract, Transform, Load)**. Para a visualização e análise de dados, será desenvolvido um dashboard gerencial no **Microsoft Power BI**, utilizando a linguagem **DAX** para modelagem de medidas e cálculos.",
+    "cronograma": "O projeto terá uma duração total de 10 semanas, distribuídas nas seguintes fases:\n- Fase 1 - Imersão no contexto: 1 semana\n- Fase 2 - Scripts de extração do ERP: 2 semanas\n- Fase 3 - Implementar regras de negócio: 3 semanas\n- Fase 4 - Desenvolvimento da dashboard: 3 semanas\n- Fase 5 - Validação e Documentação Final: 1 semana\nA equipe dedicada inclui 1 Consultor de Dados por 10 semanas e 1 Validador Técnico (representante de Customer Success). Serão realizados reports semanais de 30 minutos e o projeto será iniciado mediante acesso aos dados e logins necessários.",
+    "orcamento": "As condições comerciais e o orçamento não foram especificados no texto fornecido da proposta, embora a seção 'Condições Comerciais' esteja listada na agenda do projeto."
+  }
+}

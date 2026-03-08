@@ -1,0 +1,35 @@
+{
+  "cliente": "Pitzi",
+  "setor": "Recursos Humanos (RH)",
+  "tipo_projeto": "Integração de Dados e Business Intelligence para RH",
+  "servicos": [
+    "Conexão e integração de fontes de dados de RH (DP, Hero, planilhas)",
+    "Padronização e consolidação de informações de RH",
+    "Automação do fluxo de atualização de indicadores",
+    "Estruturação de base de dados unificada e confiável",
+    "Limpeza, normalização e tratamento de dados",
+    "Mapeamento de campos essenciais e chaves de integração",
+    "Construção de rotinas de ingestão de dados (pipelines)",
+    "Desenvolvimento e implementação de dashboard de BI com KPIs principais e sub-KPIs",
+    "Definição de layout, UX e filtros analíticos para o BI",
+    "Desenvolvimento de executável para pipeline de atualização",
+    "Validação da solução com a equipe do cliente",
+    "Documentação técnica e de processo do projeto"
+  ],
+  "tecnologias": [
+    "DP (sistema para dados CLT)",
+    "Hero (sistema para dados PJ)",
+    "Planilhas (fontes de dados complementares)",
+    "Business Intelligence (BI) - ferramenta de dashboard (não especificada)",
+    "Pipelines de Ingestão de Dados (ferramenta/abordagem não especificada)"
+  ],
+  "resumo": "A Poli Júnior propõe uma parceria com a Pitzi para integrar as fontes de dados do RH (DP, Hero e planilhas), padronizar as informações e automatizar o processo de atualização de indicadores-chave de desempenho (KPIs). O objetivo é eliminar o esforço manual recorrente, reduzir inconsistências e alimentar um dashboard de BI com visão executiva e complementar, permitindo uma gestão proativa e confiável do RH.",
+  "secoes": {
+    "problema": "A área de RH da Pitzi depende de processos manuais e pouco automatizados para consolidar informações de pessoas e atualizar indicadores. Isso exige a replicação da mesma informação em múltiplas bases e planilhas, gerando retrabalho recorrente, aumentando o risco de inconsistências e reduzindo a confiabilidade dos dados. A gestão de pessoas torna-se reativa, os problemas são percebidos tardiamente e há um custo operacional invisível de tempo devido a tarefas repetitivas e checagens cruzadas.",
+    "solucao": "A Poli Júnior propõe estruturar um fluxo sustentável de dados de RH, conectando as principais fontes (DP para CLT, Hero para PJ e planilhas necessárias) para consolidar as informações em uma base confiável e automatizar a atualização dos indicadores. A solução inclui a implementação de um BI com uma visão executiva de KPIs principais (headcount, turnover, custos, contratação) e uma visão complementar de sub-KPIs, com atualização recorrente e regras claras de cálculo, permitindo rastreabilidade e eliminando a dependência de esforço manual.",
+    "escopo": "O projeto será dividido em 5 fases:\n1.  **Entendimento do Negócio e Contexto (1 Semana):** Compreensão profunda do processo e necessidades do RH, alinhamentos iniciais, elaboração de cronograma, obtenção de acesso às fontes de dados (DP, Hero) e entrega de roadmap do projeto.\n2.  **Extração e Conexão dos Dados (3 Semanas):** Levantamento técnico das fontes e acessos, mapeamento de campos essenciais, construção de rotinas iniciais de ingestão de dados para consolidar em repositório único e entrega de pipelines funcionando e mapa de dados documentado.\n3.  **Tratamento dos Dados (3 Semanas):** Limpeza e normalização de campos, tratamento de inconsistências, construção do modelo consolidado para análise (separando CLT/PJ, mas permitindo visão integrada) e entrega de base curada e padronizada com regras documentadas.\n4.  **Desenvolvimento da Dashboard (3 Semanas):** Definição de layout e UX do BI (KPIs principais e sub-KPIs), implementação de filtros analíticos, desenvolvimento de executável para o pipeline de atualização e entrega de dashboard interativa.\n5.  **Validação e Documentação Final (1 Semana):** Validação da solução com a equipe da Pitzi, documentação do processo de construção da Dashboard, apresentação final do projeto e entrega de documentação técnica.",
+    "tecnologias": "As tecnologias envolvidas na solução incluem a integração com os sistemas de gestão de RH existentes da Pitzi: DP (para dados de colaboradores CLT) e Hero (para dados de colaboradores PJ). Além disso, será realizada a conexão e tratamento de dados de planilhas complementares. A solução prevê a criação de 'pipelines de ingestão' para automação do fluxo de dados e o desenvolvimento de uma 'dashboard' de Business Intelligence (BI) para visualização e análise de indicadores, embora as ferramentas específicas de BI e de orquestração de dados não sejam nomeadas na proposta.",
+    "cronograma": "O projeto tem uma duração total estimada de 11 semanas, distribuídas da seguinte forma:\n-   Fase 1 (Entendimento do Negócio e Contexto): 1 Semana\n-   Fase 2 (Extração e Conexão dos Dados): 3 Semanas\n-   Fase 3 (Tratamento dos Dados): 3 Semanas\n-   Fase 4 (Desenvolvimento da Dashboard): 3 Semanas\n-   Fase 5 (Validação e Documentação Final): 1 Semana",
+    "orcamento": "Não especificado na proposta fornecida."
+  }
+}

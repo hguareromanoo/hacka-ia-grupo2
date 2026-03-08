@@ -1,0 +1,38 @@
+{
+  "cliente": "TOTVS",
+  "setor": "Tecnologia / Software Empresarial",
+  "tipo_projeto": "Consultoria Estratégica / Definição de Perfil de Cliente e Segmentação de Mercado",
+  "servicos": [
+    "Consultoria Estratégica",
+    "Pesquisa de Mercado",
+    "Elaboração e Aplicação de Questionários",
+    "Entrevistas Qualitativas (Focus Groups)",
+    "Análise de Benchmarking",
+    "Análise de Dados",
+    "Desenvolvimento de Dashboard",
+    "Elaboração de Planos de Ação",
+    "Recomendações Estratégicas",
+    "Análise SWOT",
+    "Definição de Must Win Battles (MWBs)",
+    "Documentação de Projeto"
+  ],
+  "tecnologias": [
+    "Economapas",
+    "Pesquisas em IA Generativa",
+    "Statista",
+    "Análise de RI's (Relatórios de Investidores)",
+    "Ferramentas de Data Visualization/BI (inferido pelo Dashboard)",
+    "Matriz SWOT (Metodologia)",
+    "Must Win Battles - MWBs (Metodologia)",
+    "Metodologias de Pesquisa de Mercado (Questionários, Entrevistas)"
+  ],
+  "resumo": "A Poli Júnior propõe à TOTVS um projeto de consultoria estratégica focado na definição e estruturação do Perfil Ideal de Cliente (PIC) e na melhoria da segmentação da base de clientes. O projeto envolve pesquisa de mercado abrangente, coleta de dados quantitativos e qualitativos (questionários, entrevistas), análise de dados com a criação de um dashboard, e a elaboração de planos de ação e recomendações estratégicas (incluindo SWOT e MWBs) para aumentar a assertividade das estratégias comerciais e de marketing da TOTVS.",
+  "secoes": {
+    "problema": "A TOTVS enfrenta desafios estruturais na definição do Perfil Ideal de Cliente (PIC) e no uso estratégico de dados para segmentação. Há ausência de uma base analítica robusta para identificar clusters de perfis, resultando em desconhecimento prático sobre a segmentação da base e informações dispersas. Isso leva a uma baixa clareza sobre o PIC, segmentação pouco acionável e menor eficiência nas estratégias comerciais e de marketing, com maior custo de aquisição e menor taxa de conversão.",
+    "solucao": "A solução proposta visa estruturar e consolidar o Perfil Ideal de Cliente (PIC) da TOTVS com base em dados, e aumentar a assertividade das estratégias comerciais e de marketing. As etapas incluem: imersão no contexto (consultoria e analytics), pesquisa mercadológica, elaboração e aplicação de questionários, condução de entrevistas qualitativas e análise de benchmarks. Posteriormente, haverá análise das respostas (incluindo dashboard), elaboração de planos de ação (Matriz SWOT, Must Win Battles) e recomendações estratégicas, culminando em validação e documentação.",
+    "escopo": "O escopo do projeto abrange uma imersão completa no contexto da TOTVS e seus objetivos. Inclui pesquisa mercadológica detalhada, com análise de setor, tendências e concorrentes, e a elaboração e aplicação de um questionário abrangente para a base de clientes (gerentes e diretores de corporações). Serão realizadas entrevistas qualitativas com 50 clientes atuais (25 recentes e 25 antigos) e 50 gestores/decisores de tecnologia de empresas não clientes. A análise dos dados coletados resultará na elaboração de um dashboard visual. O projeto culminará na criação de planos de ação, Matriz SWOT, definição de Must Win Battles e recomendações estratégicas, compiladas em um relatório final. A TOTVS será responsável por fornecer os contatos de clientes para a pesquisa e entrevistas.",
+    "tecnologias": "As ferramentas e metodologias incluem: Economapas, Pesquisas em IA Generativa, Statista, análise de Relatórios de Investidores (RI's), ferramentas de Data Visualization para o dashboard, Matriz SWOT e a metodologia de Must Win Battles (MWBs). Serão utilizadas também metodologias de pesquisa de mercado para elaboração e aplicação de questionários e roteiros de entrevista.",
+    "cronograma": "A proposta não detalha um cronograma específico com prazos ou datas para as etapas do projeto.",
+    "orcamento": "A proposta não apresenta informações sobre o orçamento ou o custo do projeto."
+  }
+}

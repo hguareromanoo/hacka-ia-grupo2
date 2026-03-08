@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Fami Capital atua em um ambiente altamente orientado a dados, no qual decisões estratégicas, operacionais e de risco dependem de informações precisas, seguras e disponíveis. Atualmente, os dados encontram-se distribuídos principalmente no S3 e no SharePoint, com baixa integração entre sistemas, dificultando a consolidação das informações e a visão única do negócio. Esse cenário consome tempo relevante dos profissionais de dados em atividades operacionais, desviando recursos qualificados de ações mais estratégicas. Além disso, a falta de padronização compromete a confiabilidade das informações, especialmente em análises históricas e complexas, aumentando divergências e retrabalho. Identifica-se também o uso pouco eficiente de ferramentas tecnológicas, como o AWS Glue para transformações de baixo volume, gerando custos desnecessários e evidenciando a necessidade de um olhar externo especializado para otimização de processos. As principais dores incluem: Ausência de Visão Única e Confiável dos Dados, Baixa Eficiência Operacional na Gestão de Dados, Decisões Impactadas por Informações Pouco Confiáveis e Custos Tecnológicos Desalinhados ao Valor Gerado."
+  },
+  {
+    "section": "solucao",
+    "text": "A solução proposta visa estruturar uma Arquitetura de Dados Escalável, Eficiente e Governada, através da definição e implementação de uma base de dados integrada, com processos automatizados, padronização e governança. Isso será capaz de sustentar o crescimento da Fami Capital, reduzir custos operacionais e garantir confiabilidade, segurança e compliance das informações. O projeto também busca redirecionar o foco dos times para atividades estratégicas de maior valor agregado, eliminando dependências excessivas de processos manuais e soluções ineficientes, liberando os profissionais para atuarem em análises estratégicas, gestão de risco, planejamento e geração de insights."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto de Engenharia de Dados inclui as seguintes áreas de atuação:\n-   **Extração**: Construção de coleta de dados automatizada de documentos, websites, APIs e bancos de dados (CRM, ERP). Desenvolvimento de pipelines de ETL/ELT em cloud para análises mais ágeis, reduzindo retrabalho e erro humano.\n-   **Infraestrutura e Cloud**: Construção de infraestrutura de dados em cloud (datalakes e pipelines). Integração automatizada de diferentes fontes de dados para maior eficiência operacional e garantia de dados atualizados. Modernização de ambientes cloud para redução de custos e habilitação de IA.\n-   **Automação**: Automação de tarefas e fluxos de trabalho manuais com ferramentas como Python e Power Automate, reduzindo tempo gasto, eliminando erros e aumentando a produtividade. Inclui automações de transformações e manipulações de dados em cloud.\n\nAs etapas técnicas recomendadas são:\n1.  **Imersão no Contexto**: Elaboração de Canvas de Escopo e cronograma, kick-off, alinhamentos, pedido de acessos (AWS, SharePoint), mapeamento da arquitetura atual e identificação de gargalos, riscos e oportunidades.\n2.  **Migração**: Definição da estratégia de migração, estruturação e organização dos dados no S3, consolidação e racionalização das informações no SharePoint, redução de dependências manuais e preparação da base para evolução futura da arquitetura.\n3.  **Recomendação, Validação e Documentação**: Recomendações de ferramentas e serviços, definição de boas práticas de governança, segurança e custos, validação técnica das soluções, testes de performance, confiabilidade e custos, e documentação da arquitetura anterior e atual, com registro das decisões técnicas."
+  },
+  {
+    "section": "tecnologias",
+    "text": "O projeto utilizará e otimizará tecnologias como AWS S3 e SharePoint para armazenamento de dados, com foco na integração e consolidação. Serão desenvolvidos pipelines de ETL/ELT em ambientes de cloud. Para automação, ferramentas como Python e Power Automate serão empregadas. O projeto também considera a modernização de ambientes cloud e a exploração de uso de IA. Fontes de dados incluem APIs, bancos de dados como CRM e ERP."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma total estimado para o projeto é de 12 semanas, distribuído da seguinte forma:\n-   **Etapa 1 - Imersão no Contexto**: 3 Semanas\n-   **Etapa 2 - Migração**: 7 Semanas\n-   **Etapa 3 - Recomendação, Validação e Documentação**: 2 Semanas"
+  },
+  {
+    "section": "orcamento",
+    "text": "Não há informações de orçamento explícitas fornecidas no texto."
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "cliente": "Valmet",
+  "setor": "Tecnologia",
+  "tipo_projeto": "Automação e Integração de Processos",
+  "servicos": [
+    "Análise de Processos",
+    "Diagnóstico de Oportunidades de Automação",
+    "Desenvolvimento de Automação de Processos (e-mail)",
+    "Integração de Sistemas (Salesforce)",
+    "Validação de Soluções",
+    "Documentação de Projetos"
+  ],
+  "tecnologias": [
+    "Salesforce",
+    "Outlook (acesso)",
+    "Triggers",
+    "Ferramentas de Automação de Processos"
+  ],
+  "resumo": "A Poli Júnior propõe à Valmet um projeto de automação de processos para solucionar a dependência de tarefas manuais de preenchimento de novas oportunidades no Salesforce, que consomem 21 horas mensais de um único funcionário. A solução visa automatizar a captação e consolidação de informações de e-mails para entrada no Salesforce, reduzindo retrabalho, inconsistências e liberando a equipe para atividades mais estratégicas. O projeto compreende imersão, construção da automação, integração com Salesforce e validação/documentação.",
+  "secoes": {
+    "problema": "A Valmet, embora referência no setor de tecnologia, enfrenta desafios com processos manuais e alta dependência de um único funcionário para o preenchimento de novas oportunidades, dedicando cerca de 21 horas mensais a esta atividade. Essa manualidade gera processos morosos, retrabalho, erros constantes e inconsistência na qualidade das informações no Salesforce, impedindo o aproveitamento do potencial da equipe em ações mais estratégicas.",
+    "solucao": "A solução proposta pela Poli Júnior consiste em um fluxo automatizado de preenchimento no Salesforce, dividido em quatro etapas principais: Imersão no Contexto, Construção da Automação, Integração com o Salesforce e Validação e Documentação. O objetivo é automatizar a captação de informações de e-mails, limpá-las e consolidá-las para inserção direta no Salesforce, eliminando a dependência manual e otimizando o tempo da equipe.",
+    "escopo": "O escopo do projeto inclui: 1. Imersão no Contexto: Kick-off, definição de pontos focais, elaboração de Canvas de Escopo e cronograma, com início mediante fornecimento de acessos (Outlook e Salesforce). 2. Construção da Automação: Entendimento da estrutura de e-mail e processo, criação de 'trigger' para capturar texto, limpeza e consolidação de informações, e desenvolvimento de fluxo automático. 3. Integração com o Salesforce: Conexão com a plataforma, mapeamento de campos e validação de funcionamento e recepção de dados. 4. Validação e Documentação: Validação da solução com a equipe da Valmet, documentação passo a passo do projeto e apresentação final.",
+    "tecnologias": "As tecnologias envolvidas na solução incluem o Salesforce, para integração e gerenciamento de dados, e ferramentas de automação de processos para a criação de triggers e o desenvolvimento de um fluxo automático de captação e tratamento de informações. Será necessário acesso ao Outlook para a leitura dos e-mails.",
+    "cronograma": "O projeto está estruturado para ser concluído em aproximadamente 6 semanas, distribuídas da seguinte forma: 1 semana para Imersão no Contexto (nas Semanas 1 e 2), 2 semanas para Construção da Automação (nas Semanas 3 e 4), e 1 semana para Integração com o Salesforce (nas Semanas 5 e 6). A etapa de Validação e Documentação ocorrerá de forma contínua e no encerramento do projeto.",
+    "orcamento": "O investimento total para este projeto é de R$13.200,00 (treze mil e duzentos reais), que será pago em 3 parcelas de R$4.400,00."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "cliente": "Grupo Yala",
+  "setor": "E-commerce / Marketplace Intelligence",
+  "tipo_projeto": "Evolução e Modernização de Plataforma de Dados e BI",
+  "servicos": [
+    "Engenharia de Dados",
+    "Otimização de ETL",
+    "Integração de Dados",
+    "Modelagem de Dados",
+    "Automação de Dados",
+    "Business Intelligence (BI)",
+    "Documentação Técnica"
+  ],
+  "tecnologias": [
+    "Power BI"
+  ],
+  "resumo": "A proposta visa a evolução da plataforma de dados do Grupo Yala, desenvolvida anteriormente pela Poli Júnior, para superar limitações de eficiência, histórico e cobertura de indicadores. O projeto focará na otimização de extrações de dados para torná-las mais rápidas e frequentes, na implementação de um armazenamento incremental para construir um histórico analítico robusto, e na automação da coleta de KPIs estratégicos da página inicial do Mercado Livre. O objetivo é garantir dados mais atualizados, confiáveis e completos, integrados ao Power BI, para aprimorar a agilidade analítica e a tomada de decisões no marketplace.",
+  "secoes": {
+    "problema": "O Grupo Yala conta com uma base de dados estruturada (Poli Júnior v1) que consolidou informações de importações, estoque, vendas e desempenho em marketplace, viabilizando análises em Power BI. No entanto, a solução atual, concebida como primeira versão operacional, apresenta limitações: extrações excessivamente longas (8-11 horas) inviabilizam atualizações frequentes; a sobrescrita de arquivos impede a formação de um histórico acumulado, dificultando análises evolutivas; e a ausência de captura estruturada de KPIs da página inicial do Mercado Livre (vendas, visitas, conversão, ticket médio) restringe a visão de performance e a agilidade analítica.",
+    "solucao": "A proposta da Poli Júnior consiste na evolução técnica e operacional da solução existente, visando maior eficiência, escalabilidade e valor analítico. A solução prevê a otimização das extrações de dados, substituindo a lógica de 90 dias por extrações mais leves e frequentes. Em paralelo, será implementada uma lógica de armazenamento incremental para eliminar sobrescritas e formar uma base histórica contínua. Por fim, o escopo será ampliado com a automação da extração dos KPIs estratégicos da página inicial do Mercado Livre, integrando esses dados à base existente e às visualizações em Power BI.",
+    "escopo": "O projeto compreende a otimização dos códigos de extração existentes, com foco em desempenho e eficiência, incluindo a substituição de lógicas de extrações longas por recorrentes de menos dias e a implementação de armazenamento incremental para o histórico. Inclui também o mapeamento e desenvolvimento da automação para captura estruturada de KPIs estratégicos da página inicial do Mercado Livre (como vendas, visitas, conversão, ticket médio), integrando-os à base histórica existente. As entregas serão validadas e documentadas tecnicamente para garantir transparência, governança e autonomia do Grupo Yala.",
+    "tecnologias": "Power BI",
+    "cronograma": "O projeto tem uma duração total estimada de 4 semanas, dividido em três etapas: Etapa 1 - Ajustes nos Códigos de Extração (1 semana); Etapa 2 - Extração da Página Inicial do Mercado Livre (1 semana); e Etapa 3 - Validação e Documentação Final (2 semanas). Serão realizados reports semanais de alinhamento com os stakeholders e a equipe.",
+    "orcamento": "Não especificado no texto da proposta."
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A CLI, uma referência no setor de logística, enfrenta um desafio crítico na alocação de seus recursos humanos, onde uma parte significativa dos funcionários está dedicada a tarefas manuais e repetitivas, impedindo o aproveitamento pleno do potencial da equipe em ações estratégicas. A realidade é pautada em manualidade, gerando processos morosos com retrabalhos constantes e uma alta dependência de um único programador de manutenção, que dedica cerca de 70% de seu tempo útil em atividades braçais. Adicionalmente, há uma baixa qualidade e veracidade de dados, o que prejudica análises e visualizações mais aprofundadas."
+  },
+  {
+    "section": "solucao",
+    "text": "A solução proposta abrange dois escopos principais: Engenharia de Dados e Ciência de Dados. Na Engenharia de Dados, serão construídos sistemas de coleta de dados automatizada (documentos, websites, APIs, bancos de dados como CRM e ERP) e desenvolvidos pipelines de ETL/ELT em cloud para análises ágeis, além da automação de tarefas e fluxos de trabalho manuais com Python e Power Automate. No escopo de Ciência de Dados, serão realizadas análises descritivas para resumir e organizar informações (tendências, dispersão, visualizações) e análises diagnósticas para identificar causas subjacentes de padrões e explorar relações de causa-e-efeito, permitindo a identificação de oportunidades de melhoria e decisão estratégica."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto está dividido em dois escopos detalhados:\n\n**ESCOPO 1: Engenharia de Dados**\n- **Extração**: Construção de coleta de dados de forma automatizada de documentos, websites, APIs e bancos de dados (CRM, ERP). Desenvolvimento de pipelines de ETL/ELT em cloud, permitindo análises mais ágeis, maior capacidade analítica e redução de retrabalho e erro humano.\n- **Automação**: Automação de tarefas e fluxos de trabalho manuais por meio de ferramentas como Python e Power Automate, visando reduzir o tempo gasto, eliminar erros e aumentar a produtividade. Inclui automações de transformações e manipulações de dados em cloud para um ciclo automatizado completo.\n\n**ESCOPO 2: Ciência de Dados**\n- **Descritiva**: Análise estatística dos dados para resumir e organizar informações, incluindo análise de tendências centrais, medidas de dispersão e apresentação visual através de gráficos, histogramas e tabelas para facilitar a identificação de padrões de negócio.\n- **Diagnóstica**: Identificação das causas subjacentes de padrões ou tendências observadas nos dados, investigando relações de causa-e-efeito entre variáveis e explorando fatores que influenciam os resultados, visando identificar oportunidades de melhoria e subsidiar decisões estratégicas."
+  },
+  {
+    "section": "tecnologias",
+    "text": "As tecnologias a serem utilizadas incluem Python e Power Automate para automação de tarefas e desenvolvimento de scripts. Ambientes de Cloud serão empregados para o desenvolvimento de pipelines de ETL/ELT e automações de transformações e manipulações de dados. Serão integrados dados de diversas fontes, como documentos, websites, APIs e bancos de dados (CRM, ERP)."
+  },
+  {
+    "section": "cronograma",
+    "text": "O projeto terá uma duração total de 12 semanas. Durante este período, a equipe da Poli Júnior realizará, no mínimo, uma reunião semanal de uma hora com o cliente para apresentação de reports, discussão do andamento e definição de metas para a semana seguinte. Ao final do projeto, será entregue uma apresentação sintetizando todo o estudo realizado à equipe pertinente. A equipe da Poli Júnior não trabalhará durante as semanas de prova da Escola Politécnica."
+  },
+  {
+    "section": "orcamento",
+    "text": "O investimento total para o projeto é de R$ 43.200,00, que pode ser pago em 5 parcelas de R$ 8.640,00. As formas de pagamento aceitas são Cartão, Boleto ou Transferência. O prazo para pagamento é de 30 dias após a Data de Emissão da Nota Fiscal (30DDL)."
+  }
+]

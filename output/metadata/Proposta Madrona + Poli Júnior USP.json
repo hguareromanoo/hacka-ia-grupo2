@@ -1,0 +1,31 @@
+{
+  "cliente": "Madrona Advogados",
+  "setor": "Jurídico",
+  "tipo_projeto": "Automação de Formatação e Padronização de Documentos",
+  "servicos": [
+    "Mapeamento de Fluxos de Trabalho",
+    "Análise de Padrões Documentais",
+    "Desenvolvimento de Scripts de Automação",
+    "Desenvolvimento de Interface de Input de Documentos",
+    "Integração de Sistemas",
+    "Testes e Validação",
+    "Documentação Técnica",
+    "Elaboração de Guia de Uso"
+  ],
+  "tecnologias": [
+    "Microsoft Word",
+    "Power Automate",
+    "Power Apps",
+    "Ecossistema Microsoft",
+    "Imanage"
+  ],
+  "resumo": "A proposta visa resolver o problema de formatação manual de documentos jurídicos no escritório Madrona, que consome tempo de advogados e gera inconsistências. Será desenvolvida uma automação utilizando Power Automate e Power Apps para aplicar automaticamente o padrão estrutural e visual do Madrona em 5 tipos de documentos Word, integrando a solução ao ambiente Microsoft existente e ao Imanage.",
+  "secoes": {
+    "problema": "O Madrona, apesar de ter um ambiente tecnológico avançado com soluções como Copilot e Saga para geração de conteúdo jurídico, ainda depende de esforço manual significativo na etapa final de formatação e padronização visual de documentos. Essa atividade, puramente operacional, consome tempo qualificado dos advogados, gera retrabalho em documentos extensos e aumenta o risco de inconsistências visuais e estruturais nas entregas aos clientes. Tentativas anteriores de resolver o problema não tiveram sucesso.",
+    "solucao": "A solução consiste no desenvolvimento de uma automação para formatar 5 documentos Word, aplicando automaticamente o padrão estrutural e visual do Madrona. O foco não é IA generativa, mas sim a execução de regras determinísticas de formatação (estilos, hierarquias, sumários, espaçamentos, fontes, timbrado, tabelas). A automação será baseada em 5 modelos oficiais e regras formais do escritório e será integrada ao ecossistema Microsoft (Power Automate, Power Apps, Imanage) para ser facilmente utilizada pelos advogados.",
+    "escopo": "O projeto desenvolverá um motor de padronização automática para 5 tipos de documentos Word, aplicando estilos, estruturação de títulos, padronização de fontes, espaçamentos, margens, sumário automático, organização de tabelas e adequação ao timbrado oficial. Será criada uma interface simples em Power Apps para upload de documentos e download final integrado ao Imanage. A solução será implementada e integrada ao ambiente Microsoft já utilizado pelo Madrona.",
+    "tecnologias": "As tecnologias centrais para o desenvolvimento da automação serão Microsoft Power Automate (para os scripts de automação) e Microsoft Power Apps (para a interface de input dos documentos). A solução atuará diretamente em documentos Microsoft Word e será integrada ao ecossistema Microsoft existente no cliente, incluindo conexão com o Imanage.",
+    "cronograma": "O projeto está dividido em 5 etapas com uma duração total estimada de 11 semanas:\n- Etapa 1: Imersão no Contexto (1 Semana)\n- Etapa 2: Entendimento dos Padrões de Documento (2 Semanas)\n- Etapa 3: Desenvolvimento do Script de Automação (3 Semanas)\n- Etapa 4: Interface de Input dos Documentos (3 Semanas)\n- Etapa 5: Validação e Documentação Final (2 Semanas)",
+    "orcamento": "As condições comerciais e o orçamento financeiro específico não foram detalhados no texto fornecido. No entanto, a proposta menciona uma equipe de 2 Consultores de Dados (por 9 semanas) e 1 Validador Técnico (representante de Customer Success)."
+  }
+}

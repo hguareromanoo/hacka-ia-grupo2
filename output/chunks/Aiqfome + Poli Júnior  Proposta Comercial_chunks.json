@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Aiqfome, um aplicativo de delivery com forte atuação em cidades do interior, necessita de um planejamento comercial robusto, mas seu time de Dados é enxuto, limitando o aprimoramento de modelos críticos. O processo de projeções e desdobramento de metas existente é manual, depende de conhecimento concentrado, e sua assertividade é incerta, levando a ajustes posteriores e reduzindo a confiabilidade. Há uma carência de uma interface para as áreas de negócio visualizarem premissas e simularem cenários. Além disso, a solução atual está focada principalmente em GMV/pedidos e não contempla outras metas relevantes (clientes ativos, lojas ativas, reativados/recorrentes, investimento de marketing) com a granularidade desejada."
+  },
+  {
+    "section": "solucao",
+    "text": "A Poli Júnior propõe desenvolver um modelo preditivo que, além de GMV e pedidos, incorpore metas prioritárias como clientes ativos, lojas ativas, clientes reativados/recorrentes e variáveis de investimento em marketing e cupons, com granularidade por dia e por cidade. A solução inclui etapas de imersão e entendimento das variáveis no BigQuery, seleção e engenharia de features, testes e validação de modelos para elevar a assertividade e reduzir a necessidade de ajustes manuais. Como complemento, será entregue uma interface em Streamlit para que as áreas de negócio possam visualizar resultados, entender premissas e simular cenários de forma simples, garantindo transparência e maior autonomia no uso das projeções."
+  },
+  {
+    "section": "escopo",
+    "text": "O escopo do projeto abrange: 1) Imersão no contexto e entendimento das metas e processos da Aiqfome. 2) Conexão e acesso estável às bases de dados no BigQuery. 3) Estudo estatístico aprofundado dos dados para identificar padrões e sazonalidade. 4) Engenharia e seleção de features para otimizar a capacidade preditiva. 5) Confecção de dois modelos: um de clusterização para segmentar cidades/usuários e um de previsão para projetar metas (GMV, pedidos, clientes ativos, lojas ativas, reativados/recorrentes, investimento em marketing e cupons) por dia e por cidade. 6) Tuning e otimização dos modelos. 7) Confecção de uma interface em Streamlit para visualização e simulação de cenários. 8) Validação e documentação completa da solução."
+  },
+  {
+    "section": "tecnologias",
+    "text": "A solução utilizará o ambiente de dados da Aiqfome no BigQuery (Google Cloud Platform - GCP) para acesso e tratamento dos dados. Para o desenvolvimento dos modelos preditivos, serão aplicadas técnicas de Machine Learning, incluindo algoritmos para clusterização e previsão. A interface de visualização para as áreas de negócio será desenvolvida utilizando a ferramenta Streamlit."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma proposto é dividido em 8 fases. As durações explícitas incluem: Fase 1 (Entendimento do Negócio e Contexto) - 1 Semana; Fase 2 (Conexão dos Dados) - 1 Semana; Fase 3 (Estudo Estatístico dos Dados) - 3 Semanas; Fase 4 (Engenharia de Features) - 2 Semanas; Fase 5 (Confecção do Modelo) - 3 Semanas; e Fase 6 (Tuning dos Modelos e Estudo dos Resultados) - 2 Semanas. As durações das Fases 7 (Confecção da Interface) e 8 (Validação e Documentação) não foram detalhadas no texto fornecido, mas são etapas integrantes da abordagem. O total das fases com duração explícita é de 12 semanas."
+  },
+  {
+    "section": "orcamento",
+    "text": "As condições comerciais e o orçamento detalhado da proposta não foram especificados no texto fornecido."
+  }
+]

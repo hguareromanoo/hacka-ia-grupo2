@@ -1,0 +1,29 @@
+{
+  "cliente": "Heineken",
+  "setor": "Cervejeiro",
+  "tipo_projeto": "Otimização de Eficiência Operacional e Sustentabilidade (IA/Analytics)",
+  "servicos": [
+    "Consultoria em Analytics e Inteligência Artificial",
+    "Imersão e Mapeamento de Processos Operacionais",
+    "Análise Exploratória de Dados",
+    "Modelagem Preditiva (Machine Learning)",
+    "Engenharia e Tratamento de Variáveis",
+    "Validação e Ajuste de Modelos (Tuning)"
+  ],
+  "tecnologias": [
+    "Inteligência Artificial (IA)",
+    "Machine Learning (ML)",
+    "Modelagem Preditiva (Regressão Linear, Random Forest, XGBoost, Redes Neurais/LSTM)",
+    "Análise de Dados",
+    "Cloud Computing (Azure)"
+  ],
+  "resumo": "A Poli Júnior propõe à Heineken o desenvolvimento de uma solução avançada de Analytics e Inteligência Artificial para otimizar o consumo de água, energia elétrica e vapor térmico em sua fábrica de Ponta Grossa. O projeto visa transformar a gestão de recursos de reativa para preditiva e proativa, utilizando modelos de IA para gerar recomendações inteligentes que orientem decisões operacionais, reduzam desperdícios e custos, e aumentem a eficiência e sustentabilidade. A solução será estruturada para ser escalável e replicável para outras unidades do grupo Heineken, com etapas que incluem imersão no contexto, análise exploratória de dados, definição e desenvolvimento de modelos preditivos, e validação rigorosa.",
+  "secoes": {
+    "problema": "A Heineken opera com alta intensidade no uso de recursos naturais (água, energia, vapor) e sua gestão de consumo é predominantemente reativa e baseada em conhecimento empírico. Isso gera ausência de previsibilidade operacional, consumo acima do ótimo técnico, decisões produtivas desconectadas do impacto em recursos e subaproveitamento de oportunidades ESG. As implicações financeiras são custos operacionais elevados devido a desperdícios, e impactos competitivos pela operação abaixo do potencial ótimo e menor eficiência.",
+    "solucao": "A Poli Júnior propõe estruturar uma abordagem avançada de Analytics e Inteligência Artificial. A solução incluirá um modelo de IA capaz de sugerir cenários produtivos que reduzam o consumo de água, energia elétrica e vapor na fábrica de Ponta Grossa, respeitando as restrições operacionais. O objetivo é orientar decisões operacionais por meio de recomendações inteligentes, além de garantir que a solução seja escalável e replicável para outras fábricas do grupo, promovendo consistência, governança e geração de valor em larga escala.",
+    "escopo": "O projeto será desenvolvido em etapas sequenciais: 1) Imersão no Contexto, para compreender processos, dinâmicas operacionais e restrições da fábrica; 2) Análise Exploratória, para identificar padrões, desvios e oportunidades de otimização nos dados históricos de consumo; 3) Determinação de Modelos e Métricas, para definir as abordagens de modelagem preditiva e as métricas de avaliação; 4) Seleção e Tratamento de Variáveis, para identificar e preparar os drivers críticos de consumo; 5) Testes de Modelos e Tuning, para validar, ajustar e selecionar os modelos de maior performance, garantindo acurácia e robustez. Os entregáveis incluirão análises, modelos preditivos e recomendações.",
+    "tecnologias": "A solução empregará abordagens de Analytics e Inteligência Artificial, utilizando técnicas de Machine Learning como Regressão Linear, Random Forest, XGBoost, Redes Neurais e LSTM para modelagem preditiva. Haverá uma forte ênfase na análise exploratória de dados, tratamento e engenharia de variáveis. A infraestrutura e gerenciamento de dados podem envolver a plataforma Azure, conforme mencionado no recebimento de conta e documentos.",
+    "cronograma": "Não especificado detalhadamente na proposta, mas o projeto será dividido em cinco etapas principais e sequenciais: Imersão no Contexto, Análise Exploratória, Determinação de Modelos e Métricas, Seleção e Tratamento de Variáveis, e Testes de Modelos e Tuning.",
+    "orcamento": "Não especificado na proposta."
+  }
+}

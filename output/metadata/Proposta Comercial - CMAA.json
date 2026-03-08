@@ -1,0 +1,31 @@
+{
+  "cliente": "CMAA",
+  "setor": "Energia",
+  "tipo_projeto": "Automação de Processos e Gestão de Conhecimento com IA",
+  "servicos": [
+    "Desenvolvimento de Bot para Microsoft Teams",
+    "Transcrição de Áudio com Inteligência Artificial (diarização e dicionário customizado)",
+    "Geração de Atas Executivas (resumos, decisões, action items) com IA Generativa",
+    "Integração com Ecossistema Microsoft (Teams, Azure)",
+    "Engenharia de Prompt para Azure OpenAI",
+    "Setup e Governança de Ambiente Azure",
+    "Consultoria em Arquitetura de Soluções",
+    "Validação e Documentação Técnica"
+  ],
+  "tecnologias": [
+    "Microsoft Teams",
+    "Azure (Azure Key Vault, Application Insights, Azure AI Speech, Azure Communication Services (ACS SDK), Azure Functions, Azure Table Storage, Azure Blob Storage, Azure OpenAI)",
+    "Python",
+    "Graph API",
+    "Event Grid"
+  ],
+  "resumo": "A Poli Júnior propõe à CMAA o desenvolvimento de uma solução de Inteligência Artificial, integrada ao Microsoft Teams e Azure, para automatizar a captura e a estruturação do conhecimento gerado em reuniões. O projeto visa criar um bot copiloto que transcreve áudios de reuniões, gera atas executivas com resumos, decisões e action items, e as envia de forma personalizada ao solicitante, garantindo eficiência operacional, compliance e segurança dentro do ecossistema Microsoft já existente.",
+  "secoes": {
+    "problema": "A CMAA, referência no setor de energia, possui lacunas na padronização, captura e consolidação do conhecimento gerado em reuniões estratégicas, especialmente nas etapas de definição e especificação de projetos. Informações críticas são discutidas de forma distribuída sem registro estruturado, aumentando o risco de perda de dados, desalinhamentos e retrabalho. Há também baixa eficiência operacional na documentação manual e uma necessidade clara de adotar soluções de IA que conciliem performance, compliance e segurança, integradas ao ecossistema Microsoft já licenciado.",
+    "solucao": "A Poli Júnior propõe o desenvolvimento de um bot copiloto de Inteligência Artificial, integrado ao Microsoft Teams e Azure, para automatizar a captura e a estruturação do conhecimento gerado em reuniões. A solução abrange desde a imersão e desenho da arquitetura, setup de um ambiente seguro no Azure, integração do bot no Teams para ingressar em chamadas e capturar dados, processamento de áudio com transcrição (Azure AI Speech e diarização), até a geração de atas executivas (resumos, decisões, action items) utilizando Azure OpenAI e envio dessas atas aos solicitantes, com validação e documentação final.",
+    "escopo": "O escopo do projeto inclui as seguintes etapas: 1) Imersão no Contexto para alinhamento de expectativas, definição da arquitetura e padronização do modelo de ata; 2) Setup da Azure para estruturar um ambiente seguro e escalável; 3) Integração da Aplicação no Teams para permitir a operação do bot e captura de dados; 4) Processamento de Áudio e Transcrição utilizando Azure AI Speech; 5) Geração de Atas e Envio 1:1 ao solicitante usando Azure OpenAI; 6) Validação e Documentação Final, com testes e ajustes. O modelo de atuação é de escopo fechado.",
+    "tecnologias": "As tecnologias envolvidas na solução incluem Microsoft Teams para integração e operação do bot, a plataforma Azure com serviços como Key Vault (gestão de credenciais), Application Insights (observabilidade), Azure AI Speech (conversão de áudio em texto e diarização), Azure Communication Services (ACS SDK para o bot runner), Azure Functions (automação), Azure Table Storage (controle de estado), Azure Blob Storage (armazenamento de áudio), Azure OpenAI (IA generativa para atas), Graph API (integração com Teams), e Event Grid (gatilhos de eventos). O desenvolvimento será realizado em Python.",
+    "cronograma": "A abordagem geral do projeto prevê o desenvolvimento e as entregas ao longo de um período de 8 a 16 semanas. Não há um cronograma detalhado por etapa na proposta apresentada.",
+    "orcamento": "O orçamento não está detalhado na proposta comercial fornecida. A proposta menciona a preocupação com custo por parte da CMAA, mas não apresenta valores ou estrutura de preços para o projeto."
+  }
+}

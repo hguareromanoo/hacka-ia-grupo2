@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Hertz Farmacêutica, em crescimento e operando em ambiente regulado pela ANVISA, gerencia estudos de estabilidade (centenas de produtos/lotes por até dois anos) majoritariamente via planilhas Excel. Este modelo causa 'bugs', riscos regulatórios elevados (falhas em prazos, inconsistências), baixa confiabilidade operacional, ineficiência e sobrecarga do time técnico, além de dificultar a validação formal do sistema e poder invalidar estudos completos por falhas em retiradas de amostras."
+  },
+  {
+    "section": "solucao",
+    "text": "Desenvolvimento de uma solução centralizada, automatizada e validável, projetada para o contexto regulatório farmacêutico da Hertz. A solução substituirá o Excel por uma arquitetura de dados estruturada, organizando estudos, automatizando programações de retirada de amostras, gerando alertas inteligentes e oferecendo visualização clara. O desenvolvimento considerará requisitos da ANVISA (integridade, rastreabilidade e validação), buscando maior segurança regulatória, redução de riscos operacionais, ganho de eficiência e uma base escalável para futuras expansões."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto será executado em 5 etapas: 1. Imersão no Contexto (1 semana) para levantamento de requisitos e mapeamento de fluxos. 2. Desenvolvimento do Script de Automação (2 semanas) para estruturação da base de dados e lógica de alertas. 3. Interface para Input de Novos Dados (2 semanas) para cadastro padronizado de estudos. 4. Desenvolvimento da Dashboard Interativa (2 semanas) para visibilidade gerencial. 5. Validação e Documentação Final (1 semana) para conformidade regulatória e handover. As entregas incluem um sistema automatizado de gestão de estudos de estabilidade."
+  },
+  {
+    "section": "tecnologias",
+    "text": "A proposta foca no desenvolvimento de uma 'solução sob medida' e uma 'arquitetura de dados estruturada'. Não são especificadas linguagens de programação ou softwares comerciais, mas a solução envolverá: uma base de dados centralizada, scripts de automação, uma interface (formulário) para input de dados e dashboards interativos para visualização e análise."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma total estimado para o projeto é de 8 semanas, distribuídas da seguinte forma: Etapa 1 (Imersão no Contexto) - 1 semana; Etapa 2 (Desenvolvimento do Script de Automação) - 2 semanas; Etapa 3 (Interface para Input de Novos Dados) - 2 semanas; Etapa 4 (Desenvolvimento da Dashboard Interativa) - 2 semanas; Etapa 5 (Validação e Documentação Final) - 1 semana."
+  },
+  {
+    "section": "orcamento",
+    "text": "As informações sobre o orçamento não foram detalhadas no texto fornecido, sendo apenas mencionadas como parte de uma seção 'Condições Comerciais' na agenda da proposta."
+  }
+]

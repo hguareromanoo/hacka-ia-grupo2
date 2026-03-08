@@ -1,0 +1,37 @@
+{
+  "cliente": "Rede Vistorias",
+  "setor": "Imobiliário / Vistorias",
+  "tipo_projeto": "Desenvolvimento de Modelo de Visão Computacional / IA Proprietária",
+  "servicos": [
+    "Desenvolvimento de Modelo de Visão Computacional Multimodal",
+    "Extração e Tratamento de Dados (Imagens)",
+    "Anotação e Classificação de Imagens",
+    "Treinamento e Fine-tuning de Modelos de IA",
+    "Implantação de Modelo e Interface (MVP)",
+    "Análise de Requisitos e Definição de Ferramentas",
+    "Estruturação de Base de Dados para Treinamento de IA",
+    "Desenvolvimento de Rotina Automática de Retreino do Modelo",
+    "Desenvolvimento de Dashboard de Acompanhamento em Tempo Real"
+  ],
+  "tecnologias": [
+    "Visão Computacional",
+    "Inteligência Artificial (IA) Multimodal",
+    "Machine Learning",
+    "Python",
+    "OpenCV",
+    "Google Cloud Platform (GCP)",
+    "Modelos de Detecção de Objetos (YOLO, Detectron2, GroundingDino - como opções)",
+    "Ferramentas de Anotação de Imagens (Label Studio, Roboflow Annotate, MakeSense.ai - como opções)",
+    "Formato COCO (para anotações)",
+    "Armazenamento em Nuvem (S3)"
+  ],
+  "resumo": "A Rede Vistorias, uma franqueadora nacional e internacional de vistorias imobiliárias com mais de 20.000 vistorias/mês, busca otimizar suas operações. Atualmente, seu copiloto de IA utiliza modelos genéricos com 60-70% de assertividade, exigindo validação humana e limitando a adoção. A proposta é desenvolver um modelo proprietário de visão computacional multimodal, treinado com a vasta base de dados histórica da Rede Vistorias (110 TB), focado em identificar dependências e itens construtivos em imagens. O objetivo é aumentar a assertividade para aproximadamente 90%, reduzir contestações jurídicas e custos associados, aumentar a produtividade, padronizar vistorias e criar bases para novos produtos e receitas, como autovistorias e oferta do modelo como serviço para terceiros.",
+  "secoes": {
+    "problema": "A Rede Vistorias opera cerca de 20.000 vistorias por mês, utilizando um copiloto de IA com modelos públicos que atingem 60-70% de assertividade. Essa assertividade baixa exige validação humana frequente, gerando inconsistências, retrabalho e riscos jurídicos em um setor de alta responsabilidade. A baixa personalização dos modelos genéricos impede que a IA 'leia' o olhar do vistoriador, limitando a adoção do copiloto a apenas 20% das vistorias. Além disso, a vasta base de dados fotográficos proprietária da empresa (110 TB) está subaproveitada como diferencial competitivo, resultando em riscos financeiros e perda de escala operacional.",
+    "solucao": "A solução proposta é o desenvolvimento de um modelo proprietário de visão computacional multimodal, treinado especificamente com os dados históricos e padrões da Rede Vistorias. Este modelo será focado em identificar dependências (cômodos), reconhecer itens construtivos (portas, maçanetas, louças, acabamentos) e gerar automaticamente textos descritivos padronizados, reduzindo a necessidade de correções manuais. O objetivo é atingir uma assertividade de 90-95% e aumentar a adoção da IA para 50-70% das vistorias. Além dos ganhos operacionais diretos, a solução criará a base para novos produtos, como autovistorias, soluções para locação de curta temporada e a possibilidade de ofertar o modelo como serviço a terceiros.",
+    "escopo": "O projeto será dividido em três módulos principais: \n1. **Módulo 1 - Modelo de Identificação e Classificação de Imóveis:** Desenvolvimento de um modelo de visão computacional para detectar e classificar objetos em imagens. Há duas versões propostas: Versão A (Identificação de Objetos) e Versão B (Identificação de Objetos + Caracterização por Cor, Material e Estado de Conservação). As etapas incluem imersão, extração e tratamento de dados, desenvolvimento do modelo, desenvolvimento da interface, deploy e fine-tuning.\n2. **Módulo 2 - Estruturação de Rotina Automática de Retreino do Modelo:** Implementação de um sistema para retreino contínuo do modelo.\n3. **Fase 3 - Dashboard de Acompanhamento em Tempo Real:** Desenvolvimento de um dashboard para monitorar o desempenho e a operação do modelo.\nO projeto prevê o desenvolvimento de um MVP para classificação de imóveis a partir de imagens.",
+    "tecnologias": "O projeto empregará tecnologias de Visão Computacional e Inteligência Artificial Multimodal, utilizando linguagens como Python e bibliotecas como OpenCV para tratamento de imagens. A infraestrutura será baseada em Google Cloud Platform (GCP). Modelos de detecção de objetos como YOLO, Detectron2 e GroundingDino serão avaliados e definidos, juntamente com ferramentas de rotulação de imagens como Label Studio, Roboflow Annotate ou MakeSense.ai. As anotações serão estruturadas no formato COCO e os dados serão extraídos de um ambiente S3.",
+    "cronograma": "O cronograma é modular, com as seguintes etapas detalhadas para o Módulo 1 (Modelo de Identificação e Classificação de Imóveis):\n*   **Etapa 1 - Imersão no Contexto:** 2 unidades de tempo (não especificado se dias/semanas).\n*   **Etapa 2 - Extração de Dados e Tratamento de Imagens:** 6 (Versão A) ou 8 (Versão B) unidades de tempo para extração/criação de amostra experimental, mais 4 (Versão A) ou 5 (Versão B) unidades para manipulação e anotação.\n*   **Etapa 3 - Desenvolvimento do Modelo:** 3 (Versão A) ou 4 (Versão B) unidades de tempo para desenvolvimento, mais 2 (Versão A) ou 3 (Versão B) unidades para MVP.\n*   **Etapa 4 - Desenvolvimento da Interface:** 1 unidade de tempo.\n*   **Etapa 5 - Deploy do Modelo e Interface:** 3 unidades de tempo para o deploy, mais 2 unidades para a interface.\n*   **Etapa 6 - Fine Tunning:** 4 unidades de tempo para fine-tuning, mais 3 unidades para a etapa final.\nOs módulos 2 e 3 não tiveram seus cronogramas detalhados no texto fornecido.",
+    "orcamento": "O documento não apresenta um orçamento detalhado para a execução do projeto. No entanto, estima um impacto financeiro positivo decorrente da implementação da solução: uma economia de R$ 900.000 por ano, baseada na redução de contestações jurídicas. Esta economia é calculada assumindo-se um aumento da assertividade para ~90% e uma adoção da IA para 50% das vistorias, evitando-se 10 contestações por mês (com custo médio de R$ 7.500 por contestação)."
+  }
+}

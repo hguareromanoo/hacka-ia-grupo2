@@ -1,0 +1,34 @@
+{
+  "cliente": "Grupo Yala",
+  "setor": "E-commerce / Varejo Online",
+  "tipo_projeto": "Expansão de Plataforma de Dados, Integração de Dados, Business Intelligence (BI), Automação de ETL",
+  "servicos": [
+    "Desenvolvimento de rotinas automatizadas de extração de dados (Shopee)",
+    "Tratamento e padronização de dados",
+    "Integração de dados à base analítica existente",
+    "Atualização e desenvolvimento de dashboards no Power BI",
+    "Modelagem de dados",
+    "Levantamento de requisitos e mapeamento de processos",
+    "Definição de KPIs",
+    "Análise de viabilidade técnica",
+    "Testes de consistência e estabilidade",
+    "Documentação técnica",
+    "Validação da solução",
+    "Consultoria em dados"
+  ],
+  "tecnologias": [
+    "Shopee (como fonte de dados/API)",
+    "Power BI (para dashboards)",
+    "Base analítica de dados (existente)",
+    "Scripts automatizados (para ETL)"
+  ],
+  "resumo": "A proposta visa expandir a plataforma de dados existente do Grupo Yala, desenvolvida em parceria com a Poli Júnior, através da integração dos dados do canal Shopee. Isso será feito por meio da criação de rotinas automatizadas para extrair, tratar e padronizar informações estratégicas da Shopee (vendas, pedidos, taxas, etc.), integrando-as à base analítica consolidada e aos dashboards em Power BI. O objetivo é proporcionar uma visão unificada e comparável da performance multicanal, eliminando análises manuais e subsidiando decisões comerciais mais precisas e eficientes.",
+  "secoes": {
+    "problema": "A plataforma de dados atual do Grupo Yala, embora consolidada para Mercado Livre, Tiny, Gett e Mercado Turbo, não inclui a Shopee, um canal estratégico. Essa lacuna impede uma visão consolidada da performance comercial, exige análises paralelas e manuais, e limita o potencial estratégico e analítico da plataforma, afetando a capacidade de tomada de decisões sobre rentabilidade por canal, performance de produtos e eficiência operacional integrada.",
+    "solucao": "Expandir a arquitetura de dados existente, incorporando a Shopee como nova fonte oficial de dados automatizados. Serão desenvolvidas rotinas para extrair dados chave da Shopee (vendas, pedidos, taxas, cancelamentos, anúncios e desempenho comercial), que serão tratados, padronizados e integrados à base histórica do Grupo Yala. Esses dados serão disponibilizados para cruzamentos com outras fontes nos dashboards Power BI, permitindo uma visão verdadeiramente consolidada e comparável entre canais de venda, elevando a maturidade analítica e suportando decisões comerciais mais precisas e melhor gestão.",
+    "escopo": "O projeto será dividido em 4 etapas, seguindo uma abordagem estruturada:\n1.  **Etapa 1 - Imersão no Contexto (1 semana):** Levantamento de processos da Shopee, mapeamento de fontes de dados (painel, APIs), definição de KPIs e regras de negócio, análise de viabilidade técnica e desenho preliminar da arquitetura. Entregável: Documento de escopo técnico validado.\n2.  **Etapa 2 - Extração das Informações na Shopee (3 semanas):** Desenvolvimento de scripts automatizados para coleta de dados da Shopee (pedidos, vendas, taxas, etc.), estruturação e padronização dos dados, implementação de rotinas de atualização e armazenamento. Entregável: Rotina automatizada de extração da Shopee em funcionamento.\n3.  **Etapa 3 - Integração das Novas Informações à Dashboard (3 semanas):** Integração dos dados tratados da Shopee à base histórica consolidada do Grupo Yala, modelagem de relacionamentos, criação e adaptação de páginas e visões no Power BI para incluir indicadores da Shopee e análises comparativas. Entregável: Dashboard atualizada com dados da Shopee integrados.\n4.  **Etapa 4 - Validação e Documentação Final (4 semanas):** Documentação técnica das rotinas de extração e da nova estrutura de dados, registro de regras de negócio, validação final da solução com o Grupo Yala (incluindo testes de uso e conferência de indicadores), e orientações para operação e manutenção. Entregável: Documentação completa do módulo Shopee e solução validada em produção.\n\n**Entregas Principais:** Automação da extração de dados da Shopee e Integração da Shopee à Base Analítica e Dashboards.",
+    "tecnologias": "A solução utilizará a Shopee como fonte de dados, acessando seu painel, relatórios e APIs para extração. Os dados serão integrados à base analítica de dados já existente do Grupo Yala. Para a visualização e análise, serão utilizados os dashboards já existentes e novos desenvolvimentos no Power BI. As rotinas de extração e tratamento serão desenvolvidas por meio de scripts automatizados.",
+    "cronograma": "O projeto terá uma duração total de 11 semanas, distribuídas da seguinte forma:\n*   **Etapa 1 - Imersão no Contexto:** 1 semana.\n*   **Etapa 2 - Extração das Informações na Shopee:** 3 semanas.\n*   **Etapa 3 - Integração das Novas Informações à Dashboard:** 3 semanas.\n*   **Etapa 4 - Validação e Documentação Final:** 4 semanas.",
+    "orcamento": "As condições comerciais detalhadas não foram fornecidas no texto. No entanto, a proposta prevê a alocação de uma equipe dedicada:\n*   1 Consultor de Dados por 11 semanas (graduando em Engenharia Politécnica da USP).\n*   1 Validador Técnico representante de Customer Success (CS), sendo um membro sênior de projetos na empresa."
+  }
+}

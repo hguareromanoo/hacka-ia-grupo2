@@ -1,0 +1,35 @@
+{
+  "cliente": "ALUFER",
+  "setor": "Não especificado no texto (empresa com alto volume de dados para operação e tomada de decisão)",
+  "tipo_projeto": "Consultoria e Implementação em Engenharia de Dados",
+  "servicos": [
+    "Consultoria especializada em Engenharia de Dados",
+    "Estruturação de Arquitetura de Dados Escalável e Governada",
+    "Extração e Coleta Automatizada de Dados (documentos, websites, APIs, bancos de dados como CRM, ERP)",
+    "Desenvolvimento de Pipelines ETL/ELT em Cloud",
+    "Construção de Infraestrutura de Dados em Cloud (Datalakes, Pipelines)",
+    "Integração Automatizada de Fontes de Dados",
+    "Modernização de Ambientes Cloud",
+    "Automação de Tarefas e Fluxos de Trabalho Manuais",
+    "Automação de Transformações e Manipulações de Dados em Cloud"
+  ],
+  "tecnologias": [
+    "Cloud Computing (Geral)",
+    "Python",
+    "Power Automate",
+    "ETL/ELT (metodologia/padrão)",
+    "Datalakes",
+    "APIs",
+    "CRM",
+    "ERP"
+  ],
+  "resumo": "A proposta da Poli Júnior para a Alufer visa solucionar a baixa maturidade em Engenharia de Dados, os processos fragmentados e manuais de extração, a falta de uma arquitetura de dados em cloud definida e a limitada automação. O projeto busca estruturar uma arquitetura de dados escalável e governada, através da automação da extração de dados, construção de infraestrutura em cloud (datalakes, pipelines) e automação de fluxos de trabalho. O objetivo é aumentar a eficiência operacional, garantir a confiabilidade dos dados e liberar o time interno da Alufer para atividades estratégicas, promovendo uma base de dados sólida e escalável para o crescimento do negócio.",
+  "secoes": {
+    "problema": "A Alufer lida com um volume crescente de dados essenciais, mas sua área de Engenharia de Dados possui baixa maturidade para sustentar esse crescimento de forma escalável e automatizada. Os processos de extração de dados são fragmentados e manuais, resultando em alto esforço operacional, baixa padronização e limitação da confiabilidade das informações. Não há uma arquitetura de cloud e integração claramente definida e centralizada, dificultando a escalabilidade e o reuso. A automação dos fluxos de dados é limitada, gerando dependência manual, riscos operacionais e desviando o time técnico de iniciativas estratégicas. Há uma necessidade evidente de consultoria especializada para acelerar a maturidade da área, reduzir riscos e aumentar a confiabilidade dos dados.",
+    "solucao": "A Poli Júnior propõe estruturar uma Arquitetura de Dados Escalável, Eficiente e Governada para a Alufer, definindo e implementando uma base de dados integrada, com processos automatizados, padronização e governança. O projeto visa sustentar o crescimento da Alufer, reduzir custos operacionais e garantir confiabilidade, segurança e compliance das informações. Adicionalmente, a solução busca redirecionar o foco dos times internos para atividades estratégicas de maior valor agregado, eliminando dependências de processos manuais e soluções ineficientes, permitindo que os profissionais atuem em análises estratégicas, gestão de risco, planejamento e geração de insights para a tomada de decisão.",
+    "escopo": "O escopo do projeto de Engenharia de Dados é dividido em três frentes principais:\n1.  **Extração:** Construção de coleta de dados automatizada de documentos, websites, APIs e bancos de dados (CRM, ERP). Desenvolvimento de pipelines de ETL/ELT em cloud para análises mais ágeis, reduzindo retrabalho e erros humanos.\n2.  **Infraestrutura e Cloud:** Construção de infraestrutura de dados em cloud (datalakes e pipelines), integração automatizada de diferentes fontes de dados para maior eficiência operacional e garantia de dados atualizados. Modernização de ambientes cloud para redução de custos e habilitação de uso de IA.\n3.  **Automação:** Automação de tarefas e fluxos de trabalho manuais utilizando ferramentas como Python e Power Automate, reduzindo tempo gasto, eliminando erros e aumentando a produtividade. Inclui automações de transformações e manipulações de dados em cloud para um ciclo completo automatizado.\nO modelo de atuação será de 'escopo aberto', com Sprints Quinzenais, reuniões internas semanais de Planning e Review, e reunião semanal de Report com a equipe da Alufer para discussões e realinhamentos.",
+    "tecnologias": "O projeto utilizará tecnologias e plataformas de **Cloud Computing** para a construção de infraestrutura (como **Datalakes** e **pipelines de dados**). Para a automação de tarefas e fluxos de trabalho, serão empregadas linguagens como **Python** e ferramentas como **Power Automate**. A metodologia de **ETL/ELT** será fundamental no desenvolvimento dos pipelines. A integração abrangerá diversas fontes de dados, incluindo **APIs** e sistemas como **CRM** e **ERP**.",
+    "cronograma": "O cronograma do projeto é estruturado em um modelo ágil de escopo aberto, com:\n*   **Sprints Quinzenais** para o desenvolvimento e entregas.\n*   **Reuniões Internas Semanais** de Planning e Review da equipe Poli Júnior.\n*   **Reunião Semanal de Report** junto à equipe da Alufer para acompanhamento, reports de estudos, definição de metas e possíveis realinhamentos de escopo.\n*   Disponibilidade de canais de comunicação (Whatsapp e e-mail) em horário comercial.\n*   Visitas presenciais bem-vindas, se houver viabilidade.\n*   Ao final do projeto, será entregue uma apresentação sintética do estudo realizado para toda a equipe pertinente.\nNão há uma data de término ou duração total fixa especificada, dada a natureza de escopo aberto.",
+    "orcamento": "Não especificado na proposta comercial."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "cliente": "Ricardo (Pesquisador de Mestrado FGV)",
+  "setor": "Finanças, Pesquisa Acadêmica",
+  "tipo_projeto": "Automação da Coleta e Consolidação de Dados",
+  "servicos": [
+    "Desenvolvimento de fluxos de extração automatizada de dados financeiros e contábeis",
+    "Extração de dados pré-IPO (CVM)",
+    "Extração de dados pós-IPO (Economatica/Fundamentus)",
+    "Extração de dados de mercado (Yahoo Finance/Google Finance)",
+    "Consolidação e padronização de dados em base estruturada (Excel)",
+    "Download automatizado de documentos PDF (Prospectos de IPO, FRE) via Selenium",
+    "Organização de repositório de documentos PDF",
+    "Análise técnica para definição de abordagem de extração (requisições diretas, scraping, automação via browser)",
+    "Validação amostral dos dados extraídos",
+    "Extração de informações de governança corporativa",
+    "Entrega de base de dados pronta para uso em software estatístico"
+  ],
+  "tecnologias": [
+    "Economatica",
+    "Fundamentus",
+    "CVM (Ficheiros DFP/FRE, Portal de documentos)",
+    "Banco Central do Brasil (Portal IF.data)",
+    "Yahoo Finance",
+    "Google Finance (API/Library)",
+    "Selenium",
+    "Excel",
+    "Software estatístico (destino final)",
+    "Requisições diretas",
+    "Web Scraping estruturado",
+    "Automação via browser"
+  ],
+  "resumo": "Proposta de parceria para automatizar a coleta, extração e consolidação de dados financeiros e contábeis pré e pós-IPO de 150-200 empresas, provenientes de diversas fontes (CVM, Economatica, Fundamentus, Yahoo Finance). O objetivo é entregar uma base de dados estruturada em Excel, pronta para uso em pesquisa de mestrado, reduzindo o esforço manual e o risco de erros.",
+  "secoes": {
+    "problema": "Ricardo, mestrando em Finanças pela FGV, necessita coletar informações financeiras e contábeis de 150-200 empresas (pré e pós-IPO) para sua dissertação. Os dados estão dispersos em fontes como Economatica, Fundamentus e CVM. A coleta é atualmente manual, consumindo mais de 30 horas, com alto risco de erro humano e impactando negativamente o cronograma acadêmico, desviando tempo da análise estatística e do desenvolvimento da tese.",
+    "solucao": "Propõe-se o desenvolvimento de uma solução estruturada para a extração automatizada de dados das fontes pré-IPO (CVM) e pós-IPO (Economatica ou Fundamentus). A solução incluirá análise técnica para determinar a melhor abordagem (requisições diretas, scraping ou automação via browser), garantindo a integridade dos dados e padronizando o output em planilhas organizadas. Além da automação, os dados serão entregues consolidados em Excel, prontos para uso estatístico, permitindo que o pesquisador foque na modelagem econométrica e validação dos resultados.",
+    "escopo": "O projeto será dividido em duas fases principais:\n\n**Fase 1 - Extração dos Sites (2 semanas):**\n- **Fundamentus:** Desenvolvimento de mecanismo para coleta de métricas financeiras pós-IPO (ex: Ativo Total, Lucro Líquido, EBIT), com organização temporal e consolidação em planilha estruturada.\n- **CVM:** Extração de informações de governança (membros do conselho) de Ficheiros FRE e dados financeiros de bancos (Lucro Líquido, Ativo Total, ROE, ROA) do Portal IF.data. Também extração de informações financeiras pré-IPO de prospectos.\n- **Yahoo Finance / Google Finance:** Coleta de dados de mercado (preço de fecho da ação, número total de ações, ticker, setor).\n- **Entregas:** Mecanismos automatizados para coleta e consolidação de dados pós-IPO (Fundamentus) e pré-IPO (CVM) em planilhas Excel estruturadas e validadas amostralmente.\n\n**Fase 2 - Extração dos PDFs (4 semanas):**\n- **Etapa 1 - Download dos PDFs em Selenium:** Mapeamento automatizado e download estruturado de Prospectos de IPO e Formulários de Referência (FRE) da CVM, organizando-os em um repositório por empresa e ano.\n- **Etapa 2 - Entendimento dos Padrões de PDFs:** (Nota: A descrição fornecida no documento para esta etapa é idêntica à da Etapa 1, sugerindo um erro de redação no original. O objetivo implícito seria analisar os padrões dos PDFs para extração).\n- **Etapa 3 - Extração dos PDFs:** Transformar documentos não estruturados em base quantitativa utilizável (descrição incompleta no texto fornecido).\n\nA equipe do projeto será composta por 1 Consultor de Dados e 1 Validador Técnico. Serão realizados reports semanais e alinhamentos constantes com o cliente.",
+    "tecnologias": "As tecnologias e plataformas a serem utilizadas incluem plataformas de dados financeiros e regulatórios como Economatica, Fundamentus, CVM (incluindo Ficheiros DFP/FRE e o Portal de documentos), o Portal IF.data do Banco Central do Brasil, Yahoo Finance e Google Finance (via API/Library). Para a automação, será empregada a ferramenta Selenium para navegação e download em portais web. Os métodos de extração envolverão requisições diretas, web scraping estruturado e automação via browser. Os dados serão entregues em planilhas Excel estruturadas para posterior uso em software estatístico.",
+    "cronograma": "O cronograma estimado para o projeto é:\n- Fase 1 - Extração dos Sites: 2 semanas.\n- Fase 2 - Extração dos PDFs: 4 semanas.\nTotalizando um mínimo de 6 semanas.",
+    "orcamento": "A proposta menciona a seção 'Condições Comerciais', mas não detalha valores, custos ou um orçamento específico no texto fornecido."
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Bonin, uma empresa de engenharia consultiva, enfrenta desafios na adoção estratégica de IA e automação, sofrendo com a falta de clareza estratégica, processos internos manuais e riscos de segurança e governança no uso de IA. Eles buscam um diagnóstico para identificar ganhos operacionais e alinhar a estratégia de IA ao crescimento."
+  },
+  {
+    "section": "solucao",
+    "text": "A solução proposta visa estruturar a estratégia de IA e automação da Bonin através de engenharia de dados (extração automatizada, infraestrutura cloud, datalakes, ETL/ELT) e desenvolvimento de Inteligência Artificial (agentes copilotos baseados em IA Generativa). Isso proporcionará clareza estratégica na aplicação de IA, eficiência operacional, redução de custos e um ambiente de dados moderno, seguro e governado, além de ganhos em produtividade e agilidade."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto abrange um diagnóstico aprofundado dos processos da Bonin para identificar oportunidades de IA e automação. Inclui a implementação de soluções de Engenharia de Dados (extração, ETL/ELT, infraestrutura cloud, datalakes) e Inteligência Artificial (agentes copilotos com IA Generativa). O modelo de atuação é de escopo aberto e flexível, permitindo a priorização e realinhamento de frentes ao longo da execução."
+  },
+  {
+    "section": "tecnologias",
+    "text": "O projeto utilizará tecnologias de Inteligência Artificial (especialmente IA Generativa), Automação de Processos, Cloud Computing, ferramentas para ETL/ELT, Datalakes, APIs e integração com Bancos de Dados (CRM, ERP) para construir a infraestrutura e as soluções de IA."
+  },
+  {
+    "section": "cronograma",
+    "text": "O projeto será executado em sprints quinzenais, com reuniões internas semanais de planning e review da equipe da Poli Júnior. Haverá reuniões semanais de report com a equipe da Bonin para alinhamentos e discussões de escopo. Acompanhamento contínuo via grupos de comunicação e visitas presenciais (se viável), culminando em uma apresentação final dos resultados."
+  },
+  {
+    "section": "orcamento",
+    "text": "Não especificado na proposta."
+  }
+]

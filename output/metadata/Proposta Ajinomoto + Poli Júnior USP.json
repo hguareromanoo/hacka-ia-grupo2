@@ -1,0 +1,39 @@
+{
+  "cliente": "Ajinomoto",
+  "setor": "Industrial / Manufatura (Otimização de Processos)",
+  "tipo_projeto": "Desenvolvimento de Modelo Preditivo e Gêmeos Digitais para Otimização Térmica",
+  "servicos": [
+    "Desenvolvimento de Gêmeos Digitais para trocadores de calor",
+    "Modelagem térmica e análise de eficiência",
+    "Cálculo de consumo energético (ideal vs. real)",
+    "Geração de ferramenta de apoio à decisão para manutenção e otimização operacional",
+    "Desenvolvimento e calibração de modelos preditivos (estatísticos/matemáticos) de eficiência térmica e consumo energético",
+    "Análise de dados históricos e variáveis operacionais (temperaturas, vazões, pressões, abertura de válvulas, regime de operação)",
+    "Tratamento de dados (consistência de séries temporais, ruídos, falhas de sensor, dados faltantes)",
+    "Análise exploratória de dados e engenharia de features",
+    "Identificação de padrões de degradação e consumo excessivo de vapor",
+    "Seleção, teste e tuning de algoritmos de Machine Learning",
+    "Implementação do modelo em ambiente produtivo do cliente",
+    "Análise de resultados, quantificação de ganhos e documentação de insights e recomendações"
+  ],
+  "tecnologias": [
+    "Gêmeos Digitais",
+    "Modelagem Físico-Matemática",
+    "Machine Learning (Regressão multivariada, Modelos baseados em árvore, Modelos híbridos físico-estatísticos)",
+    "Análise Exploratória de Dados (EDA)",
+    "Engenharia de Features",
+    "Análise de Séries Temporais",
+    "Métricas de Avaliação de Modelos (MAPE, RMSE, R²)",
+    "Validação Cruzada",
+    "Tuning de Algoritmos e Hiperparâmetros"
+  ],
+  "resumo": "A proposta visa desenvolver um modelo preditivo de eficiência térmica e consumo energético para os trocadores de calor da Ajinomoto em Limeira. O projeto utilizará dados históricos e operacionais para criar um gêmeo digital que identifique degradação de performance, preveja necessidades de manutenção e otimize o consumo de vapor, resultando em redução de custos, aumento da confiabilidade operacional e apoio à decisão baseada em dados. O projeto está estruturado em 7 etapas, com duração total de 13 semanas.",
+  "secoes": {
+    "problema": "A unidade industrial da Ajinomoto opera com elevada complexidade e múltiplos trocadores de calor com instrumentação parcial. As intervenções de manutenção são majoritariamente reativas ou baseadas em tempo, sem um modelo estruturado para monitoramento contínuo da eficiência térmica, consumo energético ou saturação operacional. Isso resulta em problemas como consumo excessivo de vapor devido a ineficiências não identificadas precocemente, operação com válvulas saturadas sem atingir a temperatura alvo e manutenções não baseadas na condição real do equipamento.",
+    "solucao": "Será desenvolvido um modelo preditivo de eficiência térmica e consumo energético para os trocadores de calor da planta, utilizando dados históricos e variáveis operacionais críticas. A solução estimará a performance ideal versus real, identificará degradação progressiva, preverá perda de eficiência e antecipará necessidades de intervenção, transformando dados operacionais em inteligência preditiva para reduzir o consumo energético e aumentar a confiabilidade operacional.",
+    "escopo": "O projeto será executado em 7 etapas: 1) Imersão no Contexto (entendimento técnico-operacional e mapeamento de variáveis); 2) Tratamento dos Dados (limpeza, consistência, identificação de regimes operacionais); 3) Análise Exploratória e Engenharia de Features (cálculo de eficiência, identificação de padrões de degradação); 4) Seleção de Modelos e Métricas de Avaliação (escolha do modelo mais adequado); 5) Teste de Modelos e Tuning de Algoritmos (calibração e otimização da performance); 6) Implementação no Ambiente Ajinomoto (estruturação em ambiente produtivo e conexão com BD); e 7) Análise de Resultados e Documentação de Insights (quantificação de ganhos, recomendações e roadmap). O foco são os trocadores de calor prioritários da planta.",
+    "tecnologias": "A metodologia empregará modelagem físico-matemática e estatística, incluindo técnicas de Machine Learning como regressão multivariada, modelos baseados em árvore e modelos híbridos físico-estatísticos. Haverá intensa análise de séries temporais, engenharia de features, e validação por meio de métricas como MAPE, RMSE e R². O conceito central é a criação de Gêmeos Digitais para os ativos térmicos, suportado por tuning de algoritmos.",
+    "cronograma": "O projeto tem uma duração total estimada de 13 semanas, divididas nas seguintes etapas:\n- Etapa 1 - Imersão no Contexto: 1 Semana\n- Etapa 2 - Tratamento dos Dados: 2 Semanas\n- Etapa 3 - Análise Exploratória e Engenharia de Features: 3 Semanas\n- Etapa 4 - Seleção de Modelos e Métricas de Avaliação: 2 Semanas\n- Etapa 5 - Teste de Modelos e Tuning de Algoritmos: 2 Semanas\n- Etapa 6 - Implementação no Ambiente Ajinomoto: 1 Semana\n- Etapa 7 - Análise de Resultados e Documentação de Insights: 2 Semanas",
+    "orcamento": "Não especificado na proposta (menciona 'Condições Comerciais' mas não detalha valores)."
+  }
+}

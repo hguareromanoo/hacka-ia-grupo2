@@ -1,0 +1,93 @@
+{
+  "guia_tecnico_solucoes_ndados_poli_junior": {
+    "solucoes": {
+      "engenharia_de_dados": {
+        "nome": "Engenharia de Dados",
+        "definicao": "Solução voltada para a construção de pipelines de dados, focando em automação, armazenamento, governança e processos de ETL para eliminar trabalho manual e garantir dados estruturados para análise.",
+        "objetivo": "Organizar, integrar e automatizar fluxos de dados provenientes de diferentes fontes, garantindo qualidade, disponibilidade e confiabilidade da informação.",
+        "como_funciona": "Implementação de fluxos automatizados que conectam diversas fontes de dados a destinos em ambiente cloud, garantindo a integridade, padronização e organização da informação.",
+        "mapeamento_tecnico": {
+          "infraestrutura": "Identificar o provedor de cloud utilizado, como GCP, Azure ou AWS.",
+          "fontes_de_dados": "Mapear sistemas de origem como ERPs, CRMs, bancos de dados locais, APIs ou arquivos estruturados.",
+          "metodo_de_extracao": "Definir se a captura será realizada via API, integração direta com banco de dados, webscraping ou ingestão de arquivos.",
+          "frequencia_de_atualizacao": "Determinar se a atualização ocorrerá em batch programado ou em streaming em tempo real.",
+          "camadas_de_dados": "Estruturar o pipeline em camadas como dados brutos, dados tratados e dados prontos para análise.",
+          "volumetria": "Estimativa de tabelas, volume de registros e tamanho total dos dados.",
+          "governanca_e_seguranca": "Definir controle de acesso, rastreabilidade e políticas de privacidade para dados sensíveis."
+        },
+        "casos_de_referencia": [
+          "Santos Brasil",
+          "BRZ",
+          "Adeste",
+          "DM9"
+        ]
+      },
+      "ciencia_de_dados": {
+        "nome": "Ciência de Dados",
+        "definicao": "Aplicação de estatística e machine learning para extrair conhecimento estratégico e identificar padrões nos dados.",
+        "objetivo": "Transformar dados em insights e previsões que apoiem decisões estratégicas e operacionais.",
+        "como_funciona": "Utilização de metodologias analíticas estruturadas para explorar dados, identificar padrões, explicar fenômenos e gerar previsões de comportamento.",
+        "mapeamento_tecnico": {
+          "problema_de_negocio": "Identificar a pergunta central do projeto e os indicadores que definirão o sucesso da solução.",
+          "disponibilidade_de_dados": "Mapear fontes de dados, acessos necessários e histórico disponível.",
+          "contexto_analitico": "Identificar necessidades específicas como segmentação de clientes, análise de redes, associação de produtos ou análise de comportamento.",
+          "natureza_dos_dados": "Avaliar volume histórico, qualidade dos dados e presença de séries temporais ou dependência temporal.",
+          "estrategia_de_modelagem": "Definir se o modelo será supervisionado ou não supervisionado e qual abordagem analítica será utilizada."
+        },
+        "casos_de_referencia": [
+          "Brasanitas",
+          "Nespresso",
+          "Dengo"
+        ]
+      },
+      "inteligencia_artificial": {
+        "nome": "Inteligência Artificial",
+        "definicao": "Uso de tecnologias avançadas para simular capacidades cognitivas humanas e automatizar processos complexos por meio de modelos de linguagem ou visão computacional.",
+        "objetivo": "Automatizar tarefas cognitivas, acelerar análise de informações e criar sistemas inteligentes de interação e classificação.",
+        "como_funciona": "Desenvolvimento de sistemas inteligentes baseados em modelos de linguagem, recuperação de informação ou reconhecimento de imagens integrados a bases de conhecimento.",
+        "mapeamento_tecnico": {
+          "ambiente_de_execucao": "Definir se a solução será executada em cloud ou infraestrutura local.",
+          "base_de_conhecimento": "Mapear documentos, bases de dados ou conteúdos que serão utilizados para alimentar o sistema inteligente.",
+          "finalidade_da_solucao": "Definir se a aplicação será um assistente conversacional, copiloto interno, sistema de automação ou classificação de imagens.",
+          "interface_de_acesso": "Definir como o usuário interagirá com a solução, como aplicações web, mensageria ou sistemas internos.",
+          "logica_de_processamento": "Definir como a IA se conectará a sistemas externos ou bancos de dados para realizar consultas ou cálculos.",
+          "componentes_tecnologicos": "Mapear necessidade de embeddings, bancos vetoriais, fine tuning ou serviços de inferência."
+        },
+        "casos_de_referencia": [
+          "Galeria",
+          "Convert",
+          "iFood"
+        ]
+      },
+      "inteligencia_de_negocio": {
+        "nome": "Inteligência de Negócio",
+        "definicao": "Visualização estratégica de dados por meio de dashboards e relatórios interativos para apoiar decisões rápidas e informadas.",
+        "objetivo": "Transformar dados em indicadores visuais claros que permitam acompanhar desempenho e identificar oportunidades.",
+        "como_funciona": "Construção de painéis interativos conectados a bases de dados que permitem exploração dinâmica de métricas e análises comparativas.",
+        "mapeamento_tecnico": {
+          "ferramenta_de_visualizacao": "Identificar a plataforma de visualização que será utilizada.",
+          "indicadores_de_negocio": "Definir os principais KPIs e métricas relevantes para tomada de decisão.",
+          "integracao_de_dados": "Mapear se os dashboards serão alimentados manualmente ou por pipelines automatizados.",
+          "interatividade_e_analise": "Definir necessidade de filtros, comparações temporais, drill down e diferentes visões analíticas."
+        },
+        "casos_de_referencia": [
+          "Arezzo",
+          "Berry Good",
+          "Erbe Incorporadora"
+        ]
+      },
+      "data_science_as_a_service": {
+        "nome": "Data Science as a Service",
+        "definicao": "Modelo de prestação de serviço analítico contínuo baseado na alocação de especialistas para apoiar diferentes demandas de dados.",
+        "objetivo": "Oferecer suporte analítico flexível para empresas que possuem múltiplas demandas de dados sem escopo fixo de projeto.",
+        "como_funciona": "Alocação de analistas especializados para atuar continuamente na resolução de problemas, análises e desenvolvimento de soluções de dados.",
+        "mapeamento_tecnico": {
+          "carga_horaria": "Definir volume de horas semanais ou mensais necessárias.",
+          "mapeamento_de_demandas": "Identificar problemas iniciais e oportunidades de análise.",
+          "priorizacao_de_tarefas": "Organizar e agrupar demandas operacionais ou exploratórias que surgem ao longo da execução."
+        },
+        "casos_de_referencia": []
+      }
+    }
+  }
+}

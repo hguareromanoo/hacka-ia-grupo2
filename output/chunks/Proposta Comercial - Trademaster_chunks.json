@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Trademaster, apesar de operar no centro da cadeia de crédito B2B e possuir dados ricos, enfrenta limitações na transformação desses dados em valor estratégico. A exploração é pontual, manual e pouco escalável, sem uma camada estruturada para análise exploratória e visualização de insights, o que dificulta a mensuração do potencial de crescimento. O time de dados, ainda em estruturação e com pouca experiência, dedica a maior parte do esforço à organização e saneamento de bases, limitando a capacidade para análises estratégicas complexas e impedindo a evolução do dado para um produto analítico monetizável."
+  },
+  {
+    "section": "solucao",
+    "text": "A solução recomendada pela Poli Júnior foca em duas frentes principais: Identificação do Potencial de Crescimento da Carteira e Redução da Dependência Analítica do Time de Dados. Isso será alcançado através de um projeto dividido em etapas que incluem imersão no contexto, análise exploratória (identificação de cross-sell e up-sell), análise preditiva (modelos de potencial de compra e pedido ótimo, integração com motor de crédito para ofertas personalizadas), conexão e modelagem de dados no BigQuery, confecção de dashboards interativos no Looker e, por fim, validação e documentação. O objetivo é criar uma camada analítica padronizada que gere insights acionáveis e liberte o time interno para focar em aprendizado e evolução."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto será dividido em 6 etapas: \n1. **Imersão no Contexto:** Alinhamentos iniciais, estruturação do cronograma, Kick-Off, solicitação de acessos à GCP e Looker, e recebimento de informações tratadas (Gold Layer). \n2. **Análise Exploratória:** Análise de mix por PDV, identificação de oportunidades de cross-sell e up-sell, priorização de PDVs com maior potencial de expansão e geração de insights para times comerciais. \n3. **Análise Preditiva:** Desenvolvimento de modelos preditivos para estimativa de potencial de compra por PDV, construção da lógica de pedido ótimo, integração com motor de crédito e geração de ofertas de crédito personalizadas. \n4. **Conexão de Dados com a Dashboard:** Estruturação do pipeline de dados na GCP, modelagem de tabelas no BigQuery, definição de métricas e dimensões, conexão do Looker ao BigQuery. \n5. **Confecção da Dashboard:** Desenvolvimento de dashboards analíticos no Looker com visualizações de oportunidade (geográfica, potencial por PDV, mix ideal, utilização e recomendação de crédito), filtros dinâmicos e ajustes de layout/usabilidade. \n6. **Validação e Documentação:** Execução de testes, validação com a equipe da Trademaster, documentação do projeto e apresentação final. O acompanhamento incluirá reuniões semanais, comunicação via WhatsApp/email e possíveis visitas presenciais. A equipe será composta por Gerente de Projetos, Coordenador/Validador e um Par ou Trio de Analistas."
+  },
+  {
+    "section": "tecnologias",
+    "text": "As principais tecnologias a serem utilizadas são: Google Cloud Platform (GCP) para infraestrutura e pipeline de dados, Google BigQuery para modelagem e armazenamento de dados analíticos, e Google Looker para a confecção e visualização dos dashboards interativos."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma total varia dependendo da equipe de analistas:\n- **Com 2 Analistas:**\n  - Etapa 1 (Imersão): 1 Semana\n  - Etapa 2 (Análise Exploratória): 6 Semanas\n  - Etapa 3 (Análise Preditiva): 4 Semanas\n  - Etapa 4 (Conexão de Dados): 1 Semana\n  - Etapa 5 (Confecção da Dashboard): 2 Semanas\n  - Etapa 6 (Validação e Documentação): 2 Semanas\n  - **Total: 16 Semanas**\n- **Com 3 Analistas:**\n  - Etapa 1 (Imersão): 1 Semana\n  - Etapa 2 (Análise Exploratória): 4 Semanas\n  - Etapa 3 (Análise Preditiva): 3 Semanas\n  - Etapa 4 (Conexão de Dados): 1 Semana\n  - Etapa 5 (Confecção da Dashboard): 2 Semanas\n  - Etapa 6 (Validação e Documentação): 1 Semana\n  - **Total: 12 Semanas**"
+  },
+  {
+    "section": "orcamento",
+    "text": "Não especificado na proposta."
+  }
+]

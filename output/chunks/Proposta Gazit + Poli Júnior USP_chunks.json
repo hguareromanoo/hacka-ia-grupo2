@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "O processo de Compras + Contas a Pagar da Gazit, embora bem mapeado e utilizando SAP, é predominantemente manual na execução diária, envolvendo a conferência de 1.200 a 1.500 notas fiscais, contratos e PDFs por mês. Isso resulta em alto esforço operacional de profissionais seniores, risco operacional e de compliance devido à dependência de validações humanas, baixa escalabilidade do modelo atual e limitação da equipe para atuar em atividades estratégicas."
+  },
+  {
+    "section": "solucao",
+    "text": "A proposta é evoluir o processo de Contas a Pagar da Gazit de um modelo manual para um modelo automatizado e assistido por IA. A solução combina Gestão de Processos, Automação e Inteligência Artificial para atuar diretamente na leitura de documentos, validações obrigatórias, checagens de conformidade e pré-análise para aprovação. O objetivo é reduzir drasticamente o trabalho manual, mantendo governança e rastreabilidade, e direcionar a equipe para a análise de exceções e decisões de maior valor. A proposta inclui a identificação de oportunidades e a implementação técnica completa."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto abrange um diagnóstico completo, redesenho e automação do processo de Compras + Contas a Pagar, com foco inicial em um case piloto e implantação integrada ao SAP e ao fluxo operacional existente. As etapas detalhadas incluem: Imersão no Contexto, Entendimento das Regras de Contas a Pagar, Estruturação dos Dados (SAP, PDFs e outros), Implementação de OCR para extração de informações de PDFs, Geração de Embeddings e Indexação Vetorial para busca semântica, Confecção de um Agente de IA com raciocínio orientado a evidências e 'tools' conectadas, Desenvolvimento de uma Interface e Dashboard para acesso da IA, Orquestração de todo o fluxo e Documentação/Validação Final."
+  },
+  {
+    "section": "tecnologias",
+    "text": "A solução proposta para a Gazit utilizará Inteligência Artificial (IA) para validações e pré-análises, combinada com OCR (Optical Character Recognition) para a extração de dados de documentos não estruturados (PDFs). Para a IA, serão empregadas técnicas de Embeddings e Indexação Vetorial para permitir busca semântica e contextual em documentos. Um Agente de IA será desenvolvido com 'tools' que o conectarão a fontes de dados estruturados (SAP) e não estruturados. A solução será integrada ao sistema SAP existente e terá uma Interface e Dashboard intuitivos para o acesso e interação dos usuários com a IA."
+  },
+  {
+    "section": "cronograma",
+    "text": "O projeto está estruturado em 9 etapas com a seguinte duração estimada:\n1.  Imersão no Contexto: 1 Semana\n2.  Entendimento das Regras de Contas a Pagar: 1 Semana\n3.  Estruturação dos dados: 2 Semanas\n4.  OCR (extração dos pdfs): 3 Semanas\n5.  Embeddings e Indexação Vetorial: 2 Semanas\n6.  Confecção do agente: 3 Semanas\n7.  Interface e Dashboard para acesso da IA: 4 Semanas\n8.  Orquestração: 2 Semanas\n9.  Documentação e Validação Final: 1 Semana\nA duração total estimada para o projeto é de 19 semanas."
+  },
+  {
+    "section": "orcamento",
+    "text": "O documento não detalha o orçamento. A seção 'Condições Comerciais' é mencionada na agenda, indicando que as informações financeiras seriam apresentadas em uma parte posterior da proposta não fornecida."
+  }
+]

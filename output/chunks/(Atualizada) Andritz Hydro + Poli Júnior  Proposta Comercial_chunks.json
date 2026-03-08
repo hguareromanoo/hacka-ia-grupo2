@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Andritz Hydro busca expandir sua atuação internacional em mercados de transmissão e subestações, impulsionada por energias renováveis. No entanto, o acompanhamento de informações externas para priorizar países é manual, pontual e fragmentado, com dados dispersos em múltiplas fontes, idiomas e formatos. Isso limita a escala, consistência e atualização contínua, aumentando o risco de perder timing de mercado e tornando as decisões de expansão incertas e caras."
+  },
+  {
+    "section": "solucao",
+    "text": "A Poli Júnior propõe um piloto de inteligência de mercado para 3 países, focando na estruturação e automação da captura de informações de fontes oficiais (reguladores, operadores, ministérios e entidades de planejamento/pesquisa). A solução contempla a extração de publicações relevantes e o desenvolvimento de uma camada de gestão conversacional com IA Low-Code, que permitirá aos usuários fazer perguntas em linguagem natural e receber respostas baseadas nas fontes coletadas, com referências e rastreabilidade."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto piloto focará em 3 países: Brasil, Estados Unidos e Colômbia. Inclui a imersão para entendimento do contexto da Andritz, a extração automatizada de dados de fontes oficiais dos principais stakeholders, o desenvolvimento de um agente conversacional com IA Low-Code para interagir com a base de dados, e a validação e documentação final do sistema. Os entregáveis principais são um Diretório Global de Stakeholders e Fontes Oficiais e um Radar Automatizado de Monitoramento e Inteligência de Mercado."
+  },
+  {
+    "section": "tecnologias",
+    "text": "A solução utilizará 'Dados & IA', com a construção de algoritmos de extração por busca semântica no Azure Functions. Os dados serão consolidados na camada central da Microsoft Azure. Para a interação do usuário, será desenvolvida uma camada de gestão conversacional com IA Low-Code, permitindo consultas em linguagem natural e garantindo a qualidade das respostas com guardrails."
+  },
+  {
+    "section": "cronograma",
+    "text": "O projeto tem uma duração total estimada de 10 semanas, divididas em 4 fases principais: Fase 1 - Imersão no contexto (1 semana); Fase 2 - Extração dos dados (aproximadamente 5 semanas), focada nos países Brasil, EUA e Colômbia; Fase 3 - Desenvolvimento do agente conversacional (aproximadamente 3 semanas); e Fase 6 - Validação e Documentação Final (1 semana)."
+  },
+  {
+    "section": "orcamento",
+    "text": "Não especificado na proposta fornecida."
+  }
+]

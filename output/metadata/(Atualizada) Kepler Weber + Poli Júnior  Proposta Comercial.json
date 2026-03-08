@@ -1,0 +1,29 @@
+{
+  "cliente": "Kepler Weber",
+  "setor": "Agronegócio / Armazenagem Agrícola",
+  "tipo_projeto": "Análise de Dados e IA para Manutenção Preditiva",
+  "servicos": [
+    "Estruturação de Dados Não Estruturados (Texto)",
+    "Processamento de Linguagem Natural (NLP)",
+    "Modelagem de IA para Extração de Informações",
+    "Análise Exploratória de Dados (EDA)",
+    "Geração de Insights de Manutenção",
+    "Automação de Pipelines de Dados",
+    "Documentação de Soluções Técnicas"
+  ],
+  "tecnologias": [
+    "Inteligência Artificial (IA)",
+    "Large Language Models (LLM)",
+    "SAP (como fonte de dados)",
+    "Scripts de Extração e Processamento de Dados"
+  ],
+  "resumo": "A Poli Júnior propõe uma parceria com a Kepler Weber para estruturar automaticamente os apontamentos textuais de ordens de manutenção (SAP) utilizando Inteligência Artificial. O objetivo é transformar esses registros em dados padronizados e gerar insights que permitam antecipar riscos de falha, otimizar a manutenção, reduzir paradas e custos operacionais, focando inicialmente nos 5 principais grupos de máquinas de Classe A.",
+  "secoes": {
+    "problema": "A Kepler Weber possui um vasto histórico de ordens de manutenção (SAP) com apontamentos textuais de técnicos e operadores, que são a principal fonte para entender falhas e soluções. As análises atuais são manuais, reativas e dependem de interpretação humana. Há uma falta de previsibilidade estruturada para estimar riscos de falha, recorrência e evolução de problemas antes da parada funcional, especialmente em máquinas Classe A, que são críticas. A natureza não estruturada dos textos dificulta a consolidação do conhecimento e a tomada de decisões proativas, resultando em impacto direto em custos, continuidade operacional e perda de oportunidades de antecipação (planejamento de troca, estoque de peças, etc.).",
+    "solucao": "A Poli Júnior propõe desenvolver um projeto focado nos 5 principais grupos de máquinas de Classe A. A solução consiste em utilizar Inteligência Artificial (IA) para padronizar e estruturar automaticamente os apontamentos textuais das ordens de manutenção. Com esses campos estruturados, integrados aos dados existentes do SAP, será realizada uma análise exploratória para identificar padrões de recorrência, concentração de causas/componentes, eventos críticos e diferenças de comportamento entre os grupos de máquinas. Isso permitirá gerar insights e recomendações práticas para a Kepler Weber, possibilitando antecipar falhas, planejar intervenções com mais precisão, aprimorar o planejamento e a padronização da manutenção, e otimizar a gestão de estoques e análises de falha.",
+    "escopo": "O escopo do projeto abrange a estruturação e análise do histórico de ordens de manutenção para os 5 principais grupos de máquinas de Classe A da Kepler Weber, desde 2015. O projeto está dividido em módulos, sendo o principal o 'Módulo 1: Inteligência Artificial para Estruturação de Apontamentos Técnicos'. Este módulo inclui fases como: Entendimento do negócio e contexto, Definição do Padrão de Estruturação, Implementação de Pipeline de Extração com IA (utilizando LLM/script), Execução em lote para todo o histórico Classe A e Geração do dataset final estruturado, e Validação e documentação final. O 'Módulo 2: Análise Exploratória e Geração de Insights em Manutenção' utilizará os dados estruturados do primeiro módulo.",
+    "tecnologias": "As tecnologias e métodos propostos incluem Inteligência Artificial (IA) para padronizar e estruturar os apontamentos textuais, utilizando Large Language Models (LLM) ou scripts para processamento de linguagem. O SAP é a fonte de dados para o histórico de ordens de manutenção. Serão implementados pipelines de dados para a extração, normalização, correção e mapeamento das informações, construindo uma tabela estruturada e versionada.",
+    "cronograma": "O cronograma estimado para o Módulo 1 (Inteligência Artificial para Estruturação de Apontamentos Técnicos) é de 12 semanas, distribuídas da seguinte forma: Fase 1 (Entendimento do Negócio e Contexto) - 1 semana; Fase 2 (Definição do Padrão de Estruturação) - 4 semanas; Fase 3 (Pipeline de Extração com IA) - 4 semanas; Fase 4 (Execução em Lote e Dataset Final) - 2 semanas; Fase 5 (Validação e Documentação Final) - 1 semana. A proposta foi apresentada em 23 de fevereiro de 2026.",
+    "orcamento": "O orçamento detalhado não foi fornecido na proposta apresentada, embora haja uma seção 'Condições Comerciais' mencionada na agenda."
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Cronos Logistics opera em um mercado de comércio exterior nichado, com escassez de profissionais qualificados e alta concorrência. O processo de triagem e análise de candidatos é majoritariamente manual, resultando em alto tempo de triagem, risco de perda de bons candidatos e sobrecarga operacional do RH, que não consegue atuar estrategicamente. As informações existentes, embora estruturadas, não são consolidadas nem analisadas de forma automatizada, limitando a agilidade e a inteligência no uso dos dados."
+  },
+  {
+    "section": "solucao",
+    "text": "A proposta é estruturar uma solução de dados para o recrutamento da Cronos Logistics, transformando perfis analisados manualmente em inteligência acionável. Será criada uma base de dados organizada e padronizada. Sobre esta base, serão desenvolvidas camadas de análise para identificar padrões de perfil e critérios de aderência às vagas. A inteligência será disponibilizada através de um dashboard analítico gerencial e relatórios automáticos por vaga. Adicionalmente, será criada uma interface simples para o RH registrar os requisitos de novas oportunidades, permitindo que o sistema realize a análise automática e entregue uma priorização estruturada dos candidatos mais aderentes."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto será dividido em 6 etapas: 1) Imersão no Contexto (entendimento do processo de RH e mapeamento de dados). 2) Limpeza e Tratamento das Bases (padronização, tratamento de duplicidades e organização dos dados). 3) Análise Exploratória (estudo de perfis de candidatos e identificação de padrões). 4) Desenvolvimento da Dashboard (criação de painéis interativos com indicadores e visões analíticas). 5) Criação da Interface para Input de Dados (desenvolvimento de interface para cadastro de vagas e acionamento da análise automática). 6) Validação e Documentação Final (revisão, ajustes, documentação técnica/funcional e treinamento da equipe). As entregas principais incluem uma Plataforma Analítica de Candidatos (Base Estruturada + Dashboard Gerencial), Relatórios de Classificação e Priorização Automática por Vaga, e uma Interface de Input para o RH."
+  },
+  {
+    "section": "tecnologias",
+    "text": "O projeto utilizará tecnologias de Análise de Dados e Machine Learning para desenvolver o modelo de classificação de perfis. A estruturação da base de dados implicará o uso de sistemas de Banco de Dados. A visualização da inteligência gerencial será feita por meio de ferramentas de Business Intelligence (para o dashboard), e a interação do RH será viabilizada por meio do Desenvolvimento de Interface para o input de vagas."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma total previsto para o projeto é de 11 semanas, distribuídas da seguinte forma: Etapa 1 - Imersão no Contexto (1 Semana); Etapa 2 - Limpeza e Tratamento das Bases (1 Semana); Etapa 3 - Análise Exploratória (3 Semanas); Etapa 4 - Desenvolvimento da Dashboard (3 Semanas); Etapa 5 - Criação da Interface para Input de Dados (2 Semanas); Etapa 6 - Validação e Documentação Final (1 Semana)."
+  },
+  {
+    "section": "orcamento",
+    "text": "Não especificado na proposta fornecida."
+  }
+]

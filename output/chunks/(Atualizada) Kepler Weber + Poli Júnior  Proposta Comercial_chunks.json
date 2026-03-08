@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Kepler Weber possui um vasto histórico de ordens de manutenção (SAP) com apontamentos textuais de técnicos e operadores, que são a principal fonte para entender falhas e soluções. As análises atuais são manuais, reativas e dependem de interpretação humana. Há uma falta de previsibilidade estruturada para estimar riscos de falha, recorrência e evolução de problemas antes da parada funcional, especialmente em máquinas Classe A, que são críticas. A natureza não estruturada dos textos dificulta a consolidação do conhecimento e a tomada de decisões proativas, resultando em impacto direto em custos, continuidade operacional e perda de oportunidades de antecipação (planejamento de troca, estoque de peças, etc.)."
+  },
+  {
+    "section": "solucao",
+    "text": "A Poli Júnior propõe desenvolver um projeto focado nos 5 principais grupos de máquinas de Classe A. A solução consiste em utilizar Inteligência Artificial (IA) para padronizar e estruturar automaticamente os apontamentos textuais das ordens de manutenção. Com esses campos estruturados, integrados aos dados existentes do SAP, será realizada uma análise exploratória para identificar padrões de recorrência, concentração de causas/componentes, eventos críticos e diferenças de comportamento entre os grupos de máquinas. Isso permitirá gerar insights e recomendações práticas para a Kepler Weber, possibilitando antecipar falhas, planejar intervenções com mais precisão, aprimorar o planejamento e a padronização da manutenção, e otimizar a gestão de estoques e análises de falha."
+  },
+  {
+    "section": "escopo",
+    "text": "O escopo do projeto abrange a estruturação e análise do histórico de ordens de manutenção para os 5 principais grupos de máquinas de Classe A da Kepler Weber, desde 2015. O projeto está dividido em módulos, sendo o principal o 'Módulo 1: Inteligência Artificial para Estruturação de Apontamentos Técnicos'. Este módulo inclui fases como: Entendimento do negócio e contexto, Definição do Padrão de Estruturação, Implementação de Pipeline de Extração com IA (utilizando LLM/script), Execução em lote para todo o histórico Classe A e Geração do dataset final estruturado, e Validação e documentação final. O 'Módulo 2: Análise Exploratória e Geração de Insights em Manutenção' utilizará os dados estruturados do primeiro módulo."
+  },
+  {
+    "section": "tecnologias",
+    "text": "As tecnologias e métodos propostos incluem Inteligência Artificial (IA) para padronizar e estruturar os apontamentos textuais, utilizando Large Language Models (LLM) ou scripts para processamento de linguagem. O SAP é a fonte de dados para o histórico de ordens de manutenção. Serão implementados pipelines de dados para a extração, normalização, correção e mapeamento das informações, construindo uma tabela estruturada e versionada."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma estimado para o Módulo 1 (Inteligência Artificial para Estruturação de Apontamentos Técnicos) é de 12 semanas, distribuídas da seguinte forma: Fase 1 (Entendimento do Negócio e Contexto) - 1 semana; Fase 2 (Definição do Padrão de Estruturação) - 4 semanas; Fase 3 (Pipeline de Extração com IA) - 4 semanas; Fase 4 (Execução em Lote e Dataset Final) - 2 semanas; Fase 5 (Validação e Documentação Final) - 1 semana. A proposta foi apresentada em 23 de fevereiro de 2026."
+  },
+  {
+    "section": "orcamento",
+    "text": "O orçamento detalhado não foi fornecido na proposta apresentada, embora haja uma seção 'Condições Comerciais' mencionada na agenda."
+  }
+]

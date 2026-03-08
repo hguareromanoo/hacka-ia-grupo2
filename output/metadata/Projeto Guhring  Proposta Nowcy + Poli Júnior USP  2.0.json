@@ -1,0 +1,30 @@
+{
+  "cliente": "Nowcy",
+  "setor": "Não especificado (Tecnologia/Serviços para clientes finais)",
+  "tipo_projeto": "Desenvolvimento de Portal de Governança de Acesso e Otimização de Custos de Licenciamento",
+  "servicos": [
+    "Otimização de acesso a dashboards Power BI",
+    "Implementação de portal de dashboards (Power Apps)",
+    "Controle de permissões e governança de acesso",
+    "Integração com Power BI e Azure AD (Entra ID)",
+    "Mapeamento e diagnóstico do cenário atual",
+    "Desenvolvimento de landing page/portal",
+    "Validação e testes funcionais",
+    "Elaboração de documentação técnica e operacional"
+  ],
+  "tecnologias": [
+    "Power BI",
+    "Power Apps",
+    "Azure AD (Entra ID)",
+    "SharePoint List"
+  ],
+  "resumo": "A proposta visa resolver problemas de alto custo de licenciamento e governança manual no acesso a dashboards Power BI de um cliente da Nowcy. A solução é a implementação de um Portal Corporativo de Dashboards em Power Apps, com autenticação via Azure AD e controle de acesso por perfil, para democratizar o acesso aos dados, reduzir custos e otimizar a gestão de permissões.",
+  "secoes": {
+    "problema": "O cliente da Nowcy enfrenta um cenário de uso crescente de dashboards Power BI por equipes internas e externas. O modelo atual de acesso depende de licenças individuais de Power BI e processos manuais de concessão de permissões via Entra ID, limitando o acesso à informação devido a: alto custo recorrente de licenças (R$ 800-R$ 1.000/mês), escalabilidade limitada (cada novo usuário aumenta o custo), e processo manual e ineficiente de governança. Isso consome tempo técnico e impede o uso estratégico dos dados.",
+    "solucao": "A solução proposta é a construção de um Portal Corporativo de Dashboards em Power Apps, fundamentado em: autenticação corporativa via Azure AD, controle de acesso por perfil de usuário, integração com SharePoint List para gestão dinâmica de permissões, incorporação segura de dashboards Power BI existentes e um modelo escalável para relatórios futuros. O objetivo é transicionar para um modelo de acesso controlado via aplicação corporativa, resultando em: acesso ampliado sem aumento proporcional de custo, redução do tempo técnico em gestão de acessos, estrutura preparada para escalar o uso de dados e governança centralizada e auditável.",
+    "escopo": "O projeto será dividido em 4 etapas:\n1.  **Imersão no Contexto (1 Semana):** Levantamento detalhado do cenário, mapeamento de dashboards, regras RLS, integrações (Entra ID, SharePoint Lists), perfis de usuários e alinhamento com stakeholders. Entregável: Documento de diagnóstico.\n2.  **Desenvolvimento da Landing Page (3 Semanas):** Criação de portal em Power Apps com autenticação Azure AD, lógica de permissões por usuário/perfil e experiência de navegação. Entregável: Portal corporativo funcional em Power Apps.\n3.  **Integração com Dashboards (2 Semanas):** Incorporação segura dos dashboards Power BI existentes no portal, configuração de links embed, validação de RLS e padronização para futuros dashboards. Entregável: Dashboards integrados com governança replicável.\n4.  **Validação e Documentação Final (1 Semana):** Execução de testes funcionais e de segurança, ajustes e elaboração de documentação técnica e operacional. Entregável: Solução validada em produção com documentação.\n\n**Entregas Principais:** Portal Corporativo de Acesso a Dashboards (Power Apps + Azure AD) e Estrutura de Governança e Gestão de Permissões (SharePoint List integrada ao Power Apps e RLS).",
+    "tecnologias": "O projeto utilizará as seguintes tecnologias da Microsoft Power Platform e Azure: Power BI para os dashboards existentes, Power Apps para o desenvolvimento do portal corporativo, Azure Active Directory (agora Microsoft Entra ID) para autenticação corporativa e controle de acesso, e SharePoint List para gestão dinâmica de permissões.",
+    "cronograma": "O projeto terá uma duração total de 7 semanas, distribuídas da seguinte forma:\n-   Etapa 1 - Imersão no Contexto: 1 Semana\n-   Etapa 2 - Desenvolvimento da Landing Page: 3 Semanas\n-   Etapa 3 - Integração com Dashboards: 2 Semanas\n-   Etapa 4 - Validação e Documentação Final: 1 Semana",
+    "orcamento": "O valor da proposta de parceria e o orçamento do projeto não foram especificados no texto fornecido. No entanto, é mencionado que o cliente atualmente gasta entre R$ 800 e R$ 1.000 por mês com licenças de Power BI, sendo este um custo que a solução proposta visa reduzir."
+  }
+}

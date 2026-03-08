@@ -1,0 +1,32 @@
+{
+  "cliente": "EXA",
+  "setor": "Recursos Humanos (People Ops, Performance e Experiência do Colaborador)",
+  "tipo_projeto": "Desenvolvimento de Agente de IA Corporativo",
+  "servicos": [
+    "Mapeamento e otimização de processos de People Ops, Performance e DP",
+    "Consolidação e tratamento de dados do Data Lake no GCP",
+    "Criação de embeddings e indexação vetorial",
+    "Desenvolvimento de Agente de IA (consultivo)",
+    "Implementação de controle de acesso hierárquico",
+    "Desenvolvimento de interface de usuário em Streamlit",
+    "Substituição funcional de sistema legado (Q.Rocks)",
+    "Deploy do modelo de IA",
+    "Documentação e validação da solução"
+  ],
+  "tecnologias": [
+    "GCP (Google Cloud Platform)",
+    "Google Gemini (ecossistema Google de IA)",
+    "Data Lake (no GCP)",
+    "Streamlit (para interface)",
+    "Tecnologia de Embeddings e Busca Vetorial"
+  ],
+  "resumo": "Proposta de Parceria para o desenvolvimento de um agente de IA corporativo integrado ao Data Lake da EXA no GCP, com controle de acesso hierárquico, foco em People Ops, Performance e substituição funcional do Q.Rocks, operando inicialmente em modo de consulta inteligente e preparado para expansão futura.",
+  "secoes": {
+    "problema": "A EXA possui sistemas legados (ex: Q.Rocks, folha de pagamento) que são pouco amigáveis, rígidos e limitam a usabilidade, integração e inovação nos processos de People Ops, Performance e Departamento Pessoal. A equipe de DP é sobrecarregada com dúvidas operacionais repetitivas, desviando o foco de atividades estratégicas. Há um descompasso entre a sofisticação dos dados disponíveis no Data Lake e a dificuldade de acesso e uso, resultando em atrito operacional, retrabalho e baixa adoção.",
+    "solucao": "A solução proposta é o desenvolvimento de um Agente de IA Corporativo para a EXA, focado inicialmente em People Ops, Performance e na substituição funcional do Q.Rocks. Este agente atuará como um ponto único de interação, utilizando linguagem natural, controle de acesso hierárquico e integração direta com o Data Lake no GCP. Na primeira fase, o agente permitirá consultas inteligentes sobre informações de RH (férias, performance, feedbacks, etc.) e substituirá as funcionalidades do Q.Rocks com maior flexibilidade. A arquitetura será escalável para futuras expansões, incluindo ações transacionais e novos agentes especialistas, visando ganhos operacionais, redução de custos e melhoria da experiência do colaborador.",
+    "escopo": "O projeto consiste no desenvolvimento de um Agente de IA Corporativo que atua como ponto único de interação para People Ops, Performance e Experiência do Colaborador, substituindo o sistema Q.Rocks. Ele será integrado ao Data Lake da EXA no GCP, operará com controle de acesso hierárquico e será, na fase inicial, orientado a consultas inteligentes. O escopo compreende as etapas de imersão e mapeamento do contexto, consolidação e tratamento dos dados, criação de embeddings e indexação vetorial, confecção do agente, desenvolvimento da interface em Streamlit, deploy do modelo, e documentação/validação final. O agente será preparado para futuras expansões, como execução de ações transacionais.",
+    "tecnologias": "O projeto será desenvolvido utilizando o ecossistema Google, incluindo o GCP (Google Cloud Platform) para o Data Lake e infraestrutura, e a tecnologia Google Gemini para as capacidades de IA. A interface do usuário será desenvolvida em Streamlit. Serão empregadas tecnologias de embeddings e busca vetorial para permitir a compreensão de linguagem natural e respostas precisas.",
+    "cronograma": "O projeto está dividido em 7 etapas com uma duração total estimada de 15 semanas: 1 semana para Imersão no Contexto; 1 semana para Consolidação e Tratamento dos Dados; 3 semanas para Criação dos Embeddings e Indexação Vetorial; 3 semanas para Confecção do Agente; 4 semanas para Interface em Streamlit; 1 semana para Deploy do Modelo; e 2 semanas para Documentação e Validação Final.",
+    "orcamento": "Embora o custo da proposta não seja detalhado no texto fornecido (menciona 'Condições Comerciais' em outra seção), o documento projeta uma economia anual de R$ 69.120. Essa estimativa é baseada na redução de 50% das demandas repetitivas do time de DP (estimado em 4 pessoas, 30% do tempo em atividades repetitivas), liberando 96 horas mensais do time para atividades estratégicas, considerando um custo de R$ 60/hora. Os benefícios incluem redução significativa de demandas operacionais, liberação de capacidade do time de DP e substituição de ferramentas externas (Q.Rocks)."
+  }
+}

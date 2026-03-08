@@ -1,0 +1,31 @@
+{
+  "cliente": "Swap",
+  "setor": "Tecnologia Financeira",
+  "tipo_projeto": "Otimização e Estruturação de Processos de Atendimento",
+  "servicos": [
+    "Mapeamento de Processos (AS-IS e TO-BE)",
+    "Análise e Identificação de Gargalos Operacionais",
+    "Padronização de Fluxos de Atendimento",
+    "Estruturação de Bases para Automação",
+    "Consultoria de Otimização da Área de Atendimento",
+    "Documentação de Processos",
+    "Definição de Planos de Ação (5W2H)",
+    "Priorização de Melhorias (GUT, Esforço x Impacto)"
+  ],
+  "tecnologias": [
+    "Freshdesk (CRM de Atendimento)",
+    "Bizagi Modeler (Modelagem de Processos)",
+    "Figma (Diagramação/Fluxogramas)",
+    "Lucid Chart (Diagramação/Fluxogramas)",
+    "Automação (meta futura)"
+  ],
+  "resumo": "A Poli Júnior propõe uma parceria com a Swap para estruturar e otimizar a área de Atendimento, que enfrenta desafios de alto volume de solicitações manuais e descentralizadas. O projeto visa mapear os processos atuais (AS-IS) e propor um modelo otimizado (TO-BE), identificando gargalos, padronizando fluxos e estabelecendo as bases para futuras automações. O objetivo é aumentar a eficiência, clareza operacional e integração entre as áreas de Atendimento, Fraude e Jurídico, melhorando a escalabilidade e a visibilidade gerencial.",
+  "secoes": {
+    "problema": "A Swap, atuando como infraestrutura financeira, enfrenta desafios na área de Atendimento devido ao crescimento do volume de usuários e demandas regulatórias. A operação é caracterizada por alto volume de solicitações distribuídas em múltiplos canais (Reclame Aqui, Ouvidoria, Bacen/RDR, Freshdesk) de forma manual e descentralizada. Existem fluxos baseados em análise manual, cópia/colagem de respostas e classificação individual, o que dificulta a escalabilidade e eficiência. A ausência de integração entre plataformas e a subutilização do Freshdesk limitam a visibilidade gerencial e melhorias. Há dificuldade em consolidar informações, o conhecimento operacional é pulverizado, o tempo de resposta ao usuário é elevado, e há retrabalho, dificultando a implementação de soluções tecnológicas. O fluxo envolvendo fraude e jurídico também apresenta oportunidades de melhoria.",
+    "solucao": "A Poli Júnior propõe uma análise estruturada dos processos de Atendimento da Swap, focando em identificar gargalos operacionais, padronizar fluxos e estruturar bases para futuras automações. A solução inclui o mapeamento AS-IS e TO-BE dos processos, visando um modelo de gestão mais otimizado e escalável. Serão traçados planos de ação para as dores identificadas, buscando documentar e otimizar os processos para desenvolver um fluxo mais eficiente e padronizado. As recomendações serão estruturadas via matriz 5W2H e priorizadas com ferramentas como GUT e Esforço x Impacto, garantindo aderência à realidade da Swap. O objetivo é trazer clareza operacional, ganho de eficiência nas respostas e maior integração entre Atendimento, Fraude e Jurídico.",
+    "escopo": "O projeto será dividido em duas fases, com foco inicial na Fase 1 - Mapeamento Técnico, estruturada em três etapas:\n\n**Fase 1 - Mapeamento Técnico:**\n1.  **Mapeamento AS-IS:** Entrevistas com colaboradores para entender e mapear a operação atual.\n2.  **Identificação de dores e gargalos:** Análise do mapeamento para identificar e priorizar pontos de melhoria.\n3.  **Proposição de soluções e estruturação do processo otimizado:** Traçar planos de ação, documentar e otimizar processos para um fluxo eficiente e padronizado.\n\n**Detalhes das Etapas da Fase 1:**\n*   **Etapa 1 - Imersão no Contexto (Semana 1):** Kick-off, entendimento macro da jornada de demandas, estudo de documentos, construção de mapa de contexto (Atendimento, Fraude, Jurídico), agendamentos e elaboração do Canvas de Escopo e Cronograma.\n*   **Etapa 2 - Mapeamento AS-IS dos Processos (Semana 2):** Realização de até 8 entrevistas de 1 hora com responsáveis (Atendimento e Fraude), mapeamento completo da jornada (Reclame Aqui, RDR/Bacen, Ouvidoria, Freshdesk), identificação de atividades, responsáveis (RACI), canais paralelos (planilhas, Slack, e-mails), pontos de classificação manual e tratativas repetitivas. Entregável: fluxos e mapeamentos validados.\n*   **Etapa 3 - Identificação de gargalos e proposição de soluções (Semana 3):** Após o mapeamento AS-IS, serão identificados gargalos (tratamento manual, Freshdesk ineficiente, rupturas na comunicação, informações dispersas) e oportunidades de padronização. As recomendações serão estruturadas via 5W2H e priorizadas com GUT e Esforço x Impacto. Entregável: consolidado de gargalos, gaps e planos de ação priorizados.\n\n**Fase 2:** Iniciar o Desenvolvimento Iterativo de Automações (mencionado como continuação, sem detalhes neste documento).",
+    "tecnologias": "O projeto analisará o uso atual do Freshdesk, identificando ineficiências e oportunidades de melhoria em sua utilização e integração com outros canais. A Poli Júnior utilizará ferramentas como Bizagi Modeler, Figma e Lucid Chart para a construção e edição dos fluxogramas de processos. Uma das metas do projeto é estruturar bases para futuras automações, visando reduzir o tratamento manual das demandas.",
+    "cronograma": "O cronograma detalhado para a Fase 1 é de 3 semanas:\n*   **Semana 1:** Etapa 1 - Imersão no Contexto.\n*   **Semana 2:** Etapa 2 - Mapeamento AS-IS dos Processos.\n*   **Semana 3:** Etapa 3 - Identificação de gargalos e proposição de soluções.\nApós a conclusão da Fase 1, a Fase 2, focada no Desenvolvimento Iterativo de Automações, será iniciada.",
+    "orcamento": "Não especificado nesta proposta."
+  }
+}

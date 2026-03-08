@@ -1,0 +1,40 @@
+{
+  "cliente": "LiveMode",
+  "setor": "Mídia e Entretenimento / Tecnologia",
+  "tipo_projeto": "Desenvolvimento de Solução de IA Generativa",
+  "servicos": [
+    "Consultoria em IA",
+    "Análise de Dados e Contexto",
+    "Engenharia de Prompt",
+    "Desenvolvimento de Modelos de Inteligência Artificial Generativa",
+    "Construção de Bases Vetoriais",
+    "Desenvolvimento de Sistema RAG (Retrieval Augmented Generation)",
+    "Desenvolvimento de APIs e Scripts de Automação",
+    "Desenvolvimento de Interface Gráfica (UI)",
+    "Orquestração de Sistemas",
+    "Integração de APIs",
+    "Validação de Soluções",
+    "Documentação Técnica"
+  ],
+  "tecnologias": [
+    "Google Cloud Platform (GCP)",
+    "Vertex AI",
+    "GCP Workflows",
+    "Google Slides API",
+    "API de Modelo LLM (Large Language Model)",
+    "API de Geração de Imagens",
+    "Vertex AI Vector Search",
+    "Embedding Multimodal",
+    "RAG (Retrieval Augmented Generation)",
+    "Streamlit"
+  ],
+  "resumo": "A proposta para a LiveMode visa resolver o gargalo operacional na criação de apresentações, que atualmente é manual, lenta e de alto custo. A solução consiste no desenvolvimento de um agente copiloto de IA generativa personalizado, que automatizará e personalizará a criação de materiais de apresentação. Utilizando tecnologias como Google Cloud Platform (Vertex AI, Vector Search, Workflows), LLMs e modelos de geração de imagens, e uma interface em Streamlit, o projeto busca aumentar a escalabilidade e a personalização, além de reduzir custos operacionais, permitindo que a equipe de planejamento da LiveMode foque em atividades estratégicas.",
+  "secoes": {
+    "problema": "A área de planejamento da LiveMode enfrenta gargalos operacionais na criação de apresentações. A produção de materiais personalizados é manual, lenta, pouco escalável e sujeita a retrabalho, exigindo esforços para coletar informações, adaptar narrativas, ajustar layouts e adequar mensagens. A ausência de um agente copiloto especializado força a equipe a dedicar tempo excessivo a tarefas operacionais, limitando o foco em análise estratégica e tomada de decisão, resultando em um processo repetitivo e de alto custo operacional.",
+    "solucao": "A solução proposta é o desenvolvimento de um agente copiloto de inteligência artificial generativa personalizado para automatizar e personalizar a criação de apresentações. O objetivo é impulsionar a escalabilidade e a personalização da criação de materiais, substituindo processos manuais por uma solução automatizada e eficiente. Isso resultará na redução de custos operacionais, liberando a equipe da LiveMode para atividades estratégicas, em vez de tarefas repetitivas e manuais.",
+    "escopo": "O escopo do projeto inclui 6 etapas principais: 1) Imersão no Contexto (análise de apresentações, reunião de kick-off, alinhamento de canais, acesso a credenciais e bases como GCP, Vertex AI, Google Slides API, LLM API, Geração de Imagens). 2) Processamento de Contexto (montar base vetorial multimodal na Vertex AI Vector Search, vetorizar repertório existente com Embedding Multimodal, construir sistema RAG). 3) Elaboração dos Modelos de IA (utilizar LLM para gerar JSONs estruturados para Google Slides API, usar modelo de geração de imagens para elementos visuais, integrar modelos ao RAG, engenharia de prompt, validação de output). 4) Construção de Apresentações (script para Google Slides API a partir de JSON, aplicação de layouts e renderização). 5) Desenvolvimento da Interface e Orquestração de Sistemas (construir interface em Streamlit para inputs/exibição, orquestrar fluxo com GCP Workflows). 6) Validação e Documentação Final (validação com LiveMode, documentação, apresentação final). O modelo de atuação é de escopo aberto, com sprints quinzenais e reuniões semanais de report, focado em um MVP.",
+    "tecnologias": "As principais tecnologias a serem utilizadas incluem Google Cloud Platform (GCP) com Vertex AI, GCP Workflows, Vertex AI Vector Search e Embedding Multimodal. Serão integradas APIs de modelos LLM (Large Language Model) e de Geração de Imagens, além da Google Slides API. A interface será desenvolvida em Streamlit e a solução fará uso de um sistema RAG (Retrieval Augmented Generation).",
+    "cronograma": "As etapas de Elaboração dos Modelos de Inteligência Artificial, Construção de Apresentações, Desenvolvimento da Interface e Orquestração de Sistemas, e Validação e Documentação Final estão previstas para as semanas 8 a 14 do projeto. A duração total do projeto não é explicitada, mas o modelo de atuação prevê sprints quinzenais.",
+    "orcamento": ""
+  }
+}

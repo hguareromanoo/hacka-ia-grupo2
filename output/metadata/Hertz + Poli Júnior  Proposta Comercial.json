@@ -1,0 +1,30 @@
+{
+  "cliente": "Hertz",
+  "setor": "Manufatura/Industrial (melhoria de produtos, produtividade, custo, fornecedores, produção)",
+  "tipo_projeto": "Automação de Dados e Business Intelligence (BI) para Performance de Produtos",
+  "servicos": [
+    "Extração e Integração de Dados",
+    "Automação de ETL (Extraction, Transformation, Loading)",
+    "Digitalização de Coleta de Dados",
+    "Desenvolvimento de Dashboards Interativas",
+    "Visualização de Dados (Power BI)",
+    "Análise de Performance de Produtos",
+    "Padronização e Tratamento de Dados",
+    "Documentação Técnica",
+    "Consultoria em Dados"
+  ],
+  "tecnologias": [
+    "Power BI",
+    "SAP (como fonte de dados)",
+    "Excel (como fonte de dados)"
+  ],
+  "resumo": "A Poli Júnior propõe uma parceria com a Hertz para resolver o desafio de dados dispersos (SAP, planilhas, registros físicos) que dificultam a análise de performance de produtos. A solução visa automatizar a extração e consolidação desses dados em uma base única e estruturada, digitalizar coletas críticas e desenvolver dashboards interativos no Power BI. O objetivo é permitir que a Hertz monitore tendências, acelere investigações, priorize melhorias de portfólio e tome decisões mais ágeis e baseadas em dados, liberando o time de Portfólio do esforço manual de compilação.",
+  "secoes": {
+    "problema": "O time de Portfólio da Hertz enfrenta dificuldades na análise de performance de produtos devido à dispersão de dados entre SAP, planilhas e registros operacionais/físicos. Isso resulta em extrações pontuais e consolidações manuais no Excel, exigindo coleta manual para investigações e tornando as análises não padronizadas, lentas e reativas. Há baixa rastreabilidade histórica, dificultando responder perguntas essenciais sobre gestão de portfólio, qualidade (ex: produtos que mais demandaram suporte, recorrência de desvios, queda de rendimento, ganhos de produtividade/custo) e resultando em perda de eficiência do time (consumo de tempo em compilação em vez de análise de valor) e risco de decisões tardias ou baseadas em recortes incompletos.",
+    "solucao": "A Poli Júnior propõe implementar uma solução integrada para centralizar, estruturar e disponibilizar dados de Portfólio e Suporte Técnico à Produção. Esta solução conectará fontes existentes como SAP, planilhas e registros operacionais, além de digitalizar a coleta de informações críticas (intervenções, horas, lote/produto, ocorrências). A partir dessa base consolidada, serão entregues dashboards interativos com visão executiva (KPIs) e detalhamento por produto/processo, além de um mecanismo de atualização sob demanda. Isso permitirá à Hertz monitorar tendências, priorizar melhorias de portfólio (identificando produtos problemáticos, oportunidades de custo/produtividade) e acelerar investigações e respostas internas com maior agilidade e consistência, reduzindo o tempo de levantamento e retrabalho.",
+    "escopo": "O projeto será dividido em 4 fases com os seguintes entregáveis e atividades:\n1.  **Fase 1 - Entendimento do Negócio e Contexto (1 Semana):** Alinhamentos iniciais, elaboração de cronograma, obtenção de acesso às fontes de dados (SAP) e entregáveis de roadmap do projeto e planos de ação.\n2.  **Fase 2 - Extração e Conexão dos Dados (2 Semanas):** Levantamento técnico de fontes (SAP, planilhas), desenvolvimento de rotinas de extração, limpeza e padronização de dados, identificação de indicadores, com entrega de pipeline de extração/integração e base consolidada.\n3.  **Fase 3 - Desenvolvimento da Dashboard (3 Semanas):** Definição do escopo (5 páginas de KPIs e detalhamentos), construção de painéis e visuais (tendências, comparativos, distribuição, rendimento/produtividade, recortes), inserção de filtros e desenvolvimento de executável para atualização do pipeline, com entrega de Dashboard interativa.\n4.  **Fase 4 - Validação e Documentação Final (1 Semana):** Validação da solução com a Hertz, documentação do processo de construção da Dashboard e apresentação final do projeto, com entrega de documentos de explicação e documentação técnica para futuras manutenções.\nOs principais objetivos são centralizar e automatizar o acesso aos dados e acelerar decisões e capturar ganhos no portfólio.",
+    "tecnologias": "A principal tecnologia utilizada para o desenvolvimento das visualizações e dashboards interativas será o **Power BI**. As fontes de dados a serem integradas incluem o sistema **SAP** e **planilhas (Excel)**. A solução envolverá o desenvolvimento de rotinas para extração, limpeza e padronização de dados, além de um executável para automatizar o processo de atualização da base de dados.",
+    "cronograma": "O projeto terá uma duração total de 7 semanas, dividida da seguinte forma:\n*   **Fase 1: Entendimento do negócio e contexto:** 1 Semana\n*   **Fase 2: Extração e conexão dos dados:** 2 Semanas\n*   **Fase 3: Desenvolvimento da dashboard:** 3 Semanas\n*   **Fase 4: Validação e Documentação Final:** 1 Semana\nO projeto será iniciado mediante o recebimento das informações e liberações necessárias, e inclui reports semanais e coletas de satisfação.",
+    "orcamento": "Não especificado no texto fornecido. A seção 'Condições Comerciais' é mencionada na agenda, mas seu conteúdo não está presente na proposta."
+  }
+}

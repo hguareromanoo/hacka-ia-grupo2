@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A Caveo enfrenta um cenário de atendimento com alta sazonalidade, com picos expressivos (15 mil em julho, >20 mil em janeiro) em comparação com a média de 8-9 mil tickets/mês. Esses picos são impulsionados pela entrada de novos médicos com muitas dúvidas. Embora a IA já absorva 53% do atendimento, ela tem limitações por falta de estruturação da base de conhecimento e pouca integração com sistemas internos. Isso resulta em sobrecarga do time humano, aumento de filas, piora nos indicadores de tempo de primeira resposta e resolução, insatisfação do cliente, risco de churn e uma operação não escalável e custosa."
+  },
+  {
+    "section": "solucao",
+    "text": "A Poli Júnior propõe desenvolver e evoluir o Atendimento Inteligente da Caveo para absorver de forma confiável as demandas dos meses de pico, reduzindo o transbordo para o time humano e mantendo o nível de serviço estável. A solução foca em: (1) estruturar e vetorizar a base de conhecimento para elevar a capacidade da IA em responder dúvidas gerais com profundidade, (2) integrar a IA a informações internas para atender casos específicos com autonomia, e (3) priorizar as principais causas de pico para 'achatar' o volume no atendimento humano. Isso permitirá à Caveo estabilizar o atendimento e transformar o suporte em uma alavanca de produto e retenção."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto será executado em 7 fases: \n1. **Imersão no Contexto (1 semana):** Entendimento profundo dos processos atuais de atendimento e elaboração de roadmap.\n2. **Conexão dos Dados (3 semanas):** Mapeamento, desenho e implementação de integrações com fontes de dados internas.\n3. **Criação de Embeddings e Indexação Vetorial (3 semanas):** Estruturação do conhecimento da Caveo em formato vetorizado para recuperação precisa.\n4. **Criação da Pipeline de Alimentação do Agente (2 semanas):** Construção do fluxo RAG (Retrieval-Augmented Generation) para alimentar o agente com contexto em tempo real e guardrails.\n5. **Confecção do Agente (2 semanas):** Desenvolvimento do agente de Atendimento Inteligente, definindo fluxos conversacionais e calibrando a LLM.\n6. **Deploy do BOT no Sistema Interno (3 semanas):** Implantação do agente em ambiente de produção e integração com o canal de atendimento (Zendesk).\n7. **Validação e Documentação Final (1 semana):** Validação da solução com a equipe da Caveo, documentação completa do projeto e apresentação final."
+  },
+  {
+    "section": "tecnologias",
+    "text": "O projeto utilizará Inteligência Artificial (IA) com foco em Processamento de Linguagem Natural (PLN), empregando Modelos de Linguagem Grandes (LLMs) para a lógica conversacional. A estruturação do conhecimento será feita através da geração de embeddings e indexação vetorial, com a infraestrutura para embeddings compatível com Google Cloud Platform (GCP). Será implementada uma pipeline de Retrieval-Augmented Generation (RAG) para consulta contextualizada da base de conhecimento e dados internos. A solução se integrará com sistemas internos via APIs e com o canal de atendimento Zendesk para o deploy do agente."
+  },
+  {
+    "section": "cronograma",
+    "text": "O projeto tem uma duração total prevista de 15 semanas, dividida nas seguintes fases:\n- Fase 1 (Imersão): 1 semana\n- Fase 2 (Conexão dos Dados): 3 semanas\n- Fase 3 (Embeddings e Indexação Vetorial): 3 semanas\n- Fase 4 (Pipeline de Alimentação do Agente): 2 semanas\n- Fase 5 (Confecção do Agente): 2 semanas\n- Fase 6 (Deploy do BOT): 3 semanas\n- Fase 7 (Validação e Documentação Final): 1 semana\nA proposta foi apresentada em 3 de fevereiro de 2026."
+  },
+  {
+    "section": "orcamento",
+    "text": "Informações sobre orçamento não foram fornecidas no texto da proposta."
+  }
+]

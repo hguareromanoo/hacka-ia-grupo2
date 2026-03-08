@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "O programa 'Match @APA' da PwC, que conecta profissionais globalmente, enfrenta desafios significativos devido ao seu processo parcialmente manual. As inscrições são via Microsoft Forms, a organização de dados é em Excel, os matchs são gerados por dashboards em Power BI, e os agendamentos são manuais. Isso resulta em alto esforço manual, retrabalho, limitações de escalabilidade (não atendendo plenamente à demanda global), baixa assertividade nas escolhas dos matchs e restrições de cobertura que deixam participantes de fora devido a fusos horários, áreas e idiomas."
+  },
+  {
+    "section": "solucao",
+    "text": "Propõe-se a implementação de uma solução tecnológica inteligente, integrada à plataforma Microsoft Teams. Esta solução automatizará a criação de matchs, a comunicação com participantes e o envio de convites, utilizando inteligência artificial para interpretar inscrições, lidar com campos livres e aplicar regras de prioridade e fusos horários. As funcionalidades incluem processamento automatizado de inscrições, automação de agendamentos, aprendizado contínuo da IA (treinada com dados históricos) e relatórios automatizados de feedback e métricas, visando reduzir o esforço manual, aumentar a assertividade dos matchs e garantir a inclusão de todos os participantes elegíveis."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto será executado em 7 etapas sequenciais:\n1.  **Imersão no Contexto:** Avaliação técnica de planilhas Excel, workshops para mapeamento do fluxo AS-IS (Visio/Miro) e análise de formulários (Microsoft Forms).\n2.  **Conexão dos Dados e Entendimento das Regras de Negócio:** Extração e tratamento de bases históricas, normalização de dados, formalização de regras de negócio (Azure Functions/scripts Azure) e definição de critérios de matching.\n3.  **Algoritmo de Matching e Restrições:** Desenvolvimento do algoritmo central para a criação de matchs.\n4.  **Refinamento Semântico com IA (LLM):** Implementação de Large Language Models para refinamento de informações e otimização dos matchs.\n5.  **Criação dos Matches e Envio dos Invites:** Automação da geração dos matchs e do processo de envio dos convites.\n6.  **Desenvolvimento da Dashboard de Acompanhamento:** Criação de painéis para consolidação de feedbacks e métricas de participação.\n7.  **Documentação e Validação Final:** Elaboração da documentação técnica e validação completa da solução."
+  },
+  {
+    "section": "tecnologias",
+    "text": "A solução será desenvolvida para operar integrada à plataforma Microsoft Teams da PwC. Utilizará Inteligência Artificial (IA) e Large Language Models (LLM) para processamento de linguagem natural e refinamento semântico. A lógica das regras de negócio será implementada usando Azure Functions ou scripts em ambiente Azure. Ferramentas como Microsoft Visio ou Miro serão usadas para mapeamento de processos. A base de dados será alimentada por informações de Microsoft Forms, e a visualização de resultados poderá se integrar com dashboards, similar ao uso atual de Power BI."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma total estimado para o projeto é de 14 semanas, distribuídas da seguinte forma:\n-   Etapa 1 (Imersão no Contexto): 1 semana\n-   Etapa 2 (Conexão dos Dados e Entendimento das Regras de Negócio): 2 semanas\n-   Etapa 3 (Algoritmo de Matching e Restrições): 2 semanas\n-   Etapa 4 (Refinamento semântico com IA (LLM)): 2 semanas\n-   Etapa 5 (Criação dos Matches e Envio dos Invites): 3 semanas\n-   Etapa 6 (Desenvolvimento da Dashboard de Acompanhamento): 3 semanas\n-   Etapa 7 (Documentação e Validação Final): 1 semana"
+  },
+  {
+    "section": "orcamento",
+    "text": "Não especificado na proposta. A proposta detalha o Retorno do Investimento (ROI) esperado para a PwC, com uma economia estimada de R$ 102.600 por ano no cenário Brasil (3 rodadas) e potencial de mais de R$ 500.000/ano em uma escala global, resultante da redução do esforço manual e do aumento da eficiência. No entanto, o custo de desenvolvimento do projeto em si não é apresentado."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "A OXXO opera um fluxo logístico e de abastecimento altamente complexo, com múltiplos fornecedores e centenas de lojas com restrições físicas. Embora parte do fluxo seja estruturada, a operação de Customer Service e tratativas de exceções é majoritariamente manual, descentralizada e reativa. A comunicação ocorre via WhatsApp e telefone, dificultando visibilidade e tomada de decisão baseada em dados. A ausência de padronização, automação e inteligência gera alto volume de insucessos de entrega por motivos evitáveis, retrabalho operacional, dependência excessiva de tratativas manuais e falta de visibilidade preditiva, resultando em reações aos problemas já ocorridos e impactando o nível de serviço e o abastecimento das lojas."
+  },
+  {
+    "section": "solucao",
+    "text": "A proposta é uma parceria de escopo aberto para mapear, estruturar, automatizar e otimizar progressivamente o fluxo de Customer Service e recebimento de mercadorias, priorizando os maiores gargalos a cada ciclo. A solução combina engenharia de dados, automação (RPA), BI operacional e modelos analíticos/preditivos para transformar dados existentes em inteligência acionável. As entregas incluem uma plataforma analítica de visibilidade operacional unificada (consolidando dados de pedidos, faturamento, estoque, bloqueios, insucessos) e mecanismos de automação e inteligência preditiva para identificar lojas com risco de recusa, apoiar decisões de bloqueio e reduzir ajustes manuais de parâmetros. O retorno esperado é o aumento da taxa de sucesso de entregas, redução de bloqueios e ajustes manuais, menor esforço operacional e melhoria no nível de serviço e abastecimento das lojas."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto é uma parceria contínua, de escopo aberto e orientada a tempo e capacidade alocada, com foco em otimizar progressivamente o fluxo de Customer Service e recebimento. Será executado em ciclos, priorizando gargalos. O escopo do Módulo 1 ('Acompanhamento das Entregas') inclui: 1. Imersão no Contexto (levantamento de fluxo, mapeamento de dados, alinhamento de expectativas); 2. Extração de Informações do PerforMAXXI (análise técnica, integração via API, extração automatizada); 3. Consolidação de Informações (unificação em base analítica, padronização, histórico); 4. Desenvolvimento de Sistema de Alerta (definição de regras, mecanismos de disparo, parametrização de criticidade); 5. Documentação e Validação Final (documentação técnica e validação funcional da solução)."
+  },
+  {
+    "section": "tecnologias",
+    "text": "A solução proposta empregará engenharia de dados para estruturação e consolidação, Automação Robótica de Processos (RPA) para automatização de tarefas, Business Intelligence (BI) para visibilidade operacional e modelos analíticos/preditivos para inteligência acionável e antecipação de riscos. Haverá integração via API com a plataforma PerforMAXXI para extração contínua de dados de tracking logístico."
+  },
+  {
+    "section": "cronograma",
+    "text": "O projeto é de natureza contínua e será executado em ciclos. O Módulo 1, 'Acompanhamento das Entregas', possui o seguinte cronograma estimado:\n- Etapa 1 - Imersão no Contexto: 2 Semanas\n- Etapa 2 - Extração das Informações no PerforMAXXI: 1 Semana\n- Etapa 3 - Consolidação das Informações: 2 Semanas\n- Etapa 4 - Desenvolvimento do Sistema de Alerta: 2 Semanas\n- Etapa 5 - Documentação e Validação Final: 2 Semanas\nTotalizando 9 Semanas para o Módulo 1. Cronogramas para módulos subsequentes não são detalhados na proposta."
+  },
+  {
+    "section": "orcamento",
+    "text": "Não especificado na proposta. A seção 'Condições Comerciais' é mencionada na agenda, mas sem detalhes do orçamento ou modelo de precificação."
+  }
+]

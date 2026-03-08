@@ -1,0 +1,26 @@
+[
+  {
+    "section": "problema",
+    "text": "Apesar de atuar em um ambiente altamente dinâmico e orientado a dados, a área de planejamento da LiveMode tem seu potencial estratégico limitado por gargalos operacionais na criação de apresentações. Hoje, a produção de materiais personalizados depende de esforços manuais para coletar informações, adaptar narrativas, ajustar layouts e adequar mensagens a diferentes empresas, públicos e contextos, o que torna o processo lento, pouco escalável e sujeito a retrabalho. A ausência de um agente copiloto especializado faz com que o time dedique tempo excessivo a tarefas operacionais, reduzindo o foco em análise, construção de storytelling estratégico e tomada de decisão, e transformando uma atividade com alto potencial de automatização em um processo repetitivo e de alto custo operacional."
+  },
+  {
+    "section": "solucao",
+    "text": "A solução proposta é o desenvolvimento de um agente copiloto de Inteligência Artificial para a criação automatizada e personalizada de apresentações. Este agente substituirá o processo manual atual, otimizando a operação da área de planejamento da LiveMode e direcionando os funcionários para atividades estratégicas. As etapas técnicas incluem:\n1.  **Imersão no Contexto:** Entender pontos focais, estrutura e padrões das apresentações existentes, alinhar comunicação e obter acesso às credenciais (GCP, Vertex AI, GCP Workflows, API Google Slides).\n2.  **Construção do Modelo de Inteligência Artificial:** Utilizar modelo de Embedding para vetorizar o repertório de apresentações na Vertex AI Vector Search, construir sistema de RAG para captura de apresentação similar via prompt e desenvolver modelo de IA generativa na Vertex AI para gerar JSONs estruturados de input para a API do Google Slides, com engenharia de prompt.\n3.  **Desenvolvimento da Interface e Orquestração de Sistemas:** Construção de script para acessar a API do Google Slides e gerar apresentações a partir do JSON, interface em Streamlit para processar prompts e exibir saída, e orquestração do fluxo total com GCP Workflows.\n4.  **Validação e Documentação Final:** Validação da solução com a equipe da LiveMode, documentação do projeto para futuros ajustes e apresentação final."
+  },
+  {
+    "section": "escopo",
+    "text": "O projeto será conduzido em quatro etapas principais (Imersão, Modelo de IA, Interface/Orquestração, Validação/Documentação). Adota-se um modelo de escopo aberto e flexível, alinhado à estratégia de MVP (Produto Mínimo Viável) da LiveMode, que permite priorizar frentes e realizar realinhamentos ao longo da execução. A metodologia de trabalho incluirá Sprints Quinzenais, Reuniões Internas Semanais de Planning e Review, e Reuniões Semanais de Report com a equipe da LiveMode para acompanhamento e possíveis ajustes de escopo."
+  },
+  {
+    "section": "tecnologias",
+    "text": "As tecnologias a serem utilizadas incluem Google Cloud Platform (GCP), Vertex AI (para modelos de IA generativa e Vector Search), Modelos de Embedding, Retrieval Augmented Generation (RAG), API Google Slides, JSON (para estruturação de dados), Streamlit (para a interface do usuário) e GCP Workflows (para orquestração de sistemas)."
+  },
+  {
+    "section": "cronograma",
+    "text": "O cronograma estimado para o projeto abrange um total de 12 semanas. O trabalho será dividido em dois blocos principais: Semanas 1 a 7 e Semanas 8 a 12. (Observação: A proposta não detalha as atividades específicas para cada bloco, apenas a duração total)."
+  },
+  {
+    "section": "orcamento",
+    "text": "Não especificado na proposta fornecida. A seção de 'Condições Comerciais' está incompleta no texto."
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "cliente": "DGT",
+  "setor": "Tecnologia e Serviços Operacionais",
+  "tipo_projeto": "Business Intelligence e Análise de Dados",
+  "servicos": [
+    "Conexão e Extração de Dados (via API)",
+    "Tratamento e Padronização de Dados",
+    "Desenvolvimento de Dashboards (Power BI)",
+    "Implantação/Deploy de Dashboards em Nuvem (Oracle Cloud)",
+    "Estruturação de Indicadores Estratégicos (KPIs)",
+    "Documentação da Solução",
+    "Consultoria e Validação"
+  ],
+  "tecnologias": [
+    "Power BI",
+    "Oracle Cloud",
+    "APIs",
+    "SURI (sistema)",
+    "DGT Care (sistema)",
+    "Gestor RH (sistema)",
+    "Zabbix (sistema)"
+  ],
+  "resumo": "Proposta de parceria da Poli Júnior para centralizar, tratar e visualizar dados operacionais e de atendimento da DGT. O projeto visa integrar informações dos sistemas SURI, DGT Care, Gestor RH e Zabbix para eliminar o retrabalho manual com Excel, padronizar indicadores e proporcionar visibilidade contínua e em tempo real através de dashboards interativos no Power BI, implantados e acessíveis via Oracle Cloud.",
+  "secoes": {
+    "problema": "A DGT possui dados valiosos dispersos em quatro sistemas principais (SURI, DGT Care, Zabbix, Gestor RH), que não estão organizados ou apresentados de forma utilizável para acompanhamento contínuo. Isso resulta em baixa visibilidade operacional e gerencial, dependência de extrações manuais para Excel, retrabalho, perda de tempo e baixa padronização, dificultando a tomada de decisão em tempo real e a visão consolidada para a liderança. A infraestrutura existente (Oracle Cloud) é subutilizada para essa finalidade.",
+    "solucao": "A Poli Júnior propõe estruturar uma solução de dados e visualização que transforme as informações dispersas em uma visão consolidada e amigável. A solução inclui a conexão das fontes via API, tratamento e padronização dos dados, e a disponibilização de dashboards no Power BI com atualização contínua. As visualizações contemplarão páginas por sistema/tema e uma visão executiva consolidada, publicadas na Oracle Cloud (ambiente já existente) para garantir escalabilidade e acesso simples aos indicadores, permitindo monitoramento em tempo real, padronização de indicadores e redução de retrabalho.",
+    "escopo": "O projeto será executado em 4 fases: 1) Imersão e Entendimento do Contexto (entendimento de processos, alinhamentos e obtenção de acessos); 2) Extração e Conexão dos Dados (mapeamento técnico, desenvolvimento de conectores via API, tratamento e padronização dos dados para uma camada integrada); 3) Desenvolvimento da Dashboard e Deploy na Oracle (construção de dashboard personalizado no Power BI com cerca de 6 páginas, incluindo visão consolidada e filtros, e publicação na Oracle Cloud); 4) Validação com a equipe DGT e Documentação Final (garantia de confiabilidade, transparência e usabilidade da solução). Os principais objetivos são a centralização e padronização dos dados operacionais e a visibilidade em tempo real para operação e liderança.",
+    "tecnologias": "As tecnologias a serem utilizadas incluem Power BI para a criação dos dashboards, Oracle Cloud para hospedagem e acesso à solução, e APIs para a conexão e extração de dados dos sistemas-fonte. Os sistemas-fonte a serem integrados são SURI, DGT Care, Zabbix e Gestor RH.",
+    "cronograma": "O projeto terá uma duração total de 10 semanas, dividido nas seguintes fases: Fase 1 - Entendimento do Negócio e Contexto: 1 Semana; Fase 2 - Extração e Conexão dos Dados: 4 Semanas; Fase 3 - Desenvolvimento da Dashboard e Deploy na Oracle: 4 Semanas; Fase 4 - Validação e Documentação Final: 1 Semana. O início do projeto está condicionado ao recebimento das informações e liberações necessárias.",
+    "orcamento": "Não especificado na proposta."
+  }
+}

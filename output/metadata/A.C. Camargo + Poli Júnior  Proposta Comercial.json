@@ -1,0 +1,31 @@
+{
+  "cliente": "A.C. Camargo",
+  "setor": "Saúde",
+  "tipo_projeto": "Desenvolvimento de Agente de IA Generativa para Auditoria de Dados",
+  "servicos": [
+    "Consultoria e Alinhamento Estratégico",
+    "Mapeamento e Inventário de Dados",
+    "Desenvolvimento de Agente de IA Generativa (QA)",
+    "Engenharia de Prompt e Contexto",
+    "Desenvolvimento de Interface de Usuário (Streamlit)",
+    "Validação e Documentação Técnica",
+    "Automação de Consultas de Dados",
+    "Padronização de Análises de Auditoria"
+  ],
+  "tecnologias": [
+    "IA Generativa",
+    "Ollama",
+    "vLLM",
+    "Streamlit",
+    "Excel (como fonte de dados inicial)"
+  ],
+  "resumo": "A proposta visa desenvolver um projeto piloto de IA generativa para o A.C. Camargo, focando na criação de um agente de auditoria. Este agente terá a capacidade de consultar e interpretar dados essenciais, inicialmente de uma base Excel, e fornecer respostas em linguagem natural. O objetivo é automatizar o acesso à informação, padronizar análises, reduzir o retrabalho manual e liberar a equipe para atividades de maior valor analítico, transformando a capacidade analítica da equipe de auditoria.",
+  "secoes": {
+    "problema": "A rotina de auditoria atual exige a consulta e consolidação manual de informações de diversas bases e registros, resultando em um processo demorado, fragmentado e propenso a inconsistências. Existe um retrabalho recorrente na localização, filtragem e interpretação de dados essenciais (muitos consolidados em uma grande base Excel), o que consome tempo operacional, reduz o foco em análises profundas e aumenta o risco de divergências e falta de padronização nas respostas e resultados.",
+    "solucao": "A Poli Júnior propõe desenvolver um projeto piloto de IA generativa para criar um agente de auditoria focado na base de dados essencial do A.C. Camargo (inicialmente o Excel). Este agente será capaz de consultar, interpretar e fornecer respostas em linguagem natural com consistência, automatizando o acesso a informações-chave e padronizando análises recorrentes. Isso liberará a equipe de auditoria de tarefas operacionais, permitindo que se dediquem a análises críticas, identificação de desvios e recomendações estratégicas, aumentando a rastreabilidade e a agilidade das respostas.",
+    "escopo": "O projeto será estruturado em 5 fases: \n1.  **Entendimento do negócio e contexto (1 semana):** Alinhamentos, provisionamento de infraestrutura, levantamento de informações essenciais e Kick-Off.\n2.  **Mapeamento e Inventário de Dados (2 semanas):** Identificação e validação de fontes de dados, mapeamento de colunas críticas e identificação de dados para o chatbot.\n3.  **Desenvolvimento do agente QA (4 semanas):** Planejamento da arquitetura (Ollama, vLLM), engenharia de prompt e contexto, e testes contínuos.\n4.  **Desenvolvimento da Interface Streamlit (3 semanas):** Criação da interface, integração com o agente de IA, definição de UX e deploy local.\n5.  **Validação e Documentação Final (1 semana):** Validação da solução com a equipe do A.C. Camargo e entrega de documentação técnica para futuras manutenções. O foco inicial do projeto é na base padrão de dados consolidada em Excel.",
+    "tecnologias": "A solução será desenvolvida com base em IA generativa. Para o desenvolvimento do agente de Question Answering (QA), serão explorados e utilizados frameworks como Ollama e vLLM. A interface de usuário para acesso e interação com o agente será construída utilizando Streamlit, garantindo uma experiência dinâmica e intuitiva para a equipe de auditoria. A base de dados inicial para o piloto será a planilha Excel existente do cliente.",
+    "cronograma": "O projeto tem uma duração total estimada de 11 semanas, divididas nas seguintes fases:\n*   Fase 1 - Entendimento do negócio e contexto: 1 semana\n*   Fase 2 - Mapeamento e Inventário de Dados: 2 semanas\n*   Fase 3 - Desenvolvimento do agente QA: 4 semanas\n*   Fase 4 - Desenvolvimento da Interface Streamlit: 3 semanas\n*   Fase 5 - Validação e Documentação Final: 1 semana",
+    "orcamento": "As condições comerciais são mencionadas na agenda da proposta, mas os detalhes específicos sobre valores, modelos de precificação ou estrutura de custos não foram fornecidos no texto analisado."
+  }
+}
