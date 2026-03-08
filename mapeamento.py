@@ -9,7 +9,9 @@ Dependências:
 """
 
 import asyncio
+import json
 import os
+from pathlib import Path
 from typing import Any, Optional
 
 from pydantic import BaseModel, Field
@@ -65,19 +67,28 @@ class RequisitosMapeados(BaseModel):
         default_factory=list,
         description="Itens de qualificação confirmados na conversa."
     )
+    aspectos_tecnicos_nao_mapeados: list[str] = Field(
+        default_factory=list,
+        description="Aspectos técnicos obrigatórios para as soluções recomendadas que NÃO foram cobertos na transcrição (baseado no Portfólio)."
+    )
     pontos_atencao: list[str] = Field(
         default_factory=list,
-        description="Lacunas ou informações ausentes que o vendedor deve investigar."
+        description="Outras lacunas ou informações ausentes que o vendedor deve investigar."
     )
+
+
+class ServicoRecomendado(BaseModel):
+    title: str = Field(description="Nome do serviço recomendado do portfólio.")
+    desc: str = Field(description="Explicação técnica/justificativa curta de por que o serviço foi recomendado para o contexto do cliente.")
 
 
 class MapeamentoOutput(BaseModel):
     requisitos_mapeados: RequisitosMapeados
-    servicos_recomendados: list[str] = Field(
+    servicos_recomendados: list[ServicoRecomendado] = Field(
         description="Serviços do portfólio da Poli Júnior recomendados para este cliente."
     )
     justificativa_recomendacao: str = Field(
-        description="Explicação técnica de por que esses serviços foram recomendados."
+        description="Explicação geral e técnica de por que esses serviços foram recomendados."
     )
     score_qualificacao: int = Field(
         ge=0, le=10,
@@ -92,52 +103,37 @@ class MapeamentoOutput(BaseModel):
 # System prompt com portfólio da Poli Júnior
 # --------------------------------------------------------------------------- #
 
-SYSTEM_PROMPT = """
+def _load_portfolio() -> str:
+    path = Path("outros/o_que_mapear.json")
+    if not path.exists():
+        return "Dicionário de portfólio não encontrado."
+    
+    data = json.loads(path.read_text(encoding="utf-8"))
+    solucoes = data.get("guia_tecnico_solucoes_ndados_poli_junior", {}).get("solucoes", {})
+    
+    portfolio_text = "## Portfólio de Serviços e Requisitos Técnicos Mínimos\n"
+    for chave, solucao in solucoes.items():
+        portfolio_text += f"\n### {solucao.get('nome', chave)}\n"
+        portfolio_text += f"- **Definição**: {solucao.get('definicao', '')}\n"
+        portfolio_text += f"- **Objetivo**: {solucao.get('objetivo', '')}\n"
+        
+        map_tec = solucao.get('mapeamento_tecnico', {})
+        if map_tec:
+            portfolio_text += "- **O que precisa ser mapeado tecnicamente**:\n"
+            for req, desc in map_tec.items():
+                portfolio_text += f"  - {req.replace('_', ' ').title()}: {desc}\n"
+                
+    return portfolio_text
+
+PORTFOLIO_PROMPT = _load_portfolio()
+
+SYSTEM_PROMPT = f"""
 Você é um Arquiteto de Soluções Técnicas da Poli Júnior, empresa júnior de
 Engenharia de Computação especializada em Dados e Inteligência Artificial.
 
-## Portfólio de Serviços da Poli Júnior
+{PORTFOLIO_PROMPT}
 
-### 1. Engenharia de Dados
-- Pipelines ETL/ELT (Airflow, dbt, Spark)
-- Data Warehousing e modelagem dimensional (BigQuery, Redshift, Snowflake)
-- Ingestão em tempo real (Kafka, Kinesis)
-- Integração de fontes heterogêneas (APIs, bancos relacionais, flat files)
-- Quando aplicar: cliente com dados dispersos, sem centralização ou pipeline confiável.
-
-### 2. Análise de Dados & Business Intelligence
-- Dashboards interativos (Power BI, Looker, Metabase)
-- Análises exploratórias e relatórios automatizados
-- KPIs e OKRs baseados em dados
-- Quando aplicar: cliente precisa de visibilidade operacional ou estratégica.
-
-### 3. Machine Learning & Modelagem Preditiva
-- Modelos de classificação, regressão e clustering
-- Previsão de demanda, churn, LTV
-- Detecção de anomalias e fraudes
-- Quando aplicar: cliente quer prever comportamentos ou automatizar decisões.
-
-### 4. Inteligência Artificial Aplicada (GenAI & LLMs)
-- Chatbots e assistentes com RAG (LangChain, LlamaIndex)
-- Automação de documentos com LLMs (resumo, extração, classificação)
-- Fine-tuning de modelos para domínio específico
-- Agentes autônomos para fluxos de trabalho
-- Quando aplicar: cliente lida com texto/documentos ou quer automação inteligente.
-
-### 5. Ciência de Dados para Negócios
-- Segmentação de clientes (RFM, K-Means)
-- Análise de cohort e funil
-- Otimização de preços e mix de produtos
-- Experimentos A/B e inferência causal
-- Quando aplicar: cliente quer decisões de negócio orientadas a dados.
-
-### 6. Qualidade & Governança de Dados
-- Catalogação e dicionário de dados (OpenMetadata, DataHub)
-- Políticas de qualidade (Great Expectations, Soda)
-- LGPD / compliance de dados
-- Quando aplicar: cliente tem dívida técnica em dados ou preocupações regulatórias.
-
-## Checklist de Qualificação
+## Checklist Geral de Qualificação
 Um projeto bem qualificado tem todos estes itens mapeados:
 - Problema técnico claro e específico
 - Orçamento disponível ou faixa aceitável
@@ -148,101 +144,38 @@ Um projeto bem qualificado tem todos estes itens mapeados:
 - Setor e contexto da empresa compreendidos
 
 ## Instruções
-1. Analise TODA a transcrição e briefing fornecidos.
-2. Extraia as informações de qualificação, marcando o que está presente e ausente.
-3. Recomende serviços do portfólio de forma específica e técnica.
-4. Aponte lacunas de forma acionável para o vendedor.
-5. Calcule o score de qualificação (1 ponto por item do checklist preenchido).
+1. Analise TODA a transcrição e briefing fornecidos integralmente.
+2. Recomende os serviços do portfólio da Poli Júnior mais adequados.
+3. Extraia as informações de qualificação, marcando o que está presente e ausente.
+4. MUITO IMPORTANTE: Preencha 'aspectos_tecnicos_nao_mapeados' listando exatamente quais itens técnicos exigidos para as soluções que você recomendou ainda não foram descobertos ou estão vagos na transcrição.
+5. Aponte outras lacunas de forma acionável em 'pontos_atencao'.
+6. Calcule o score de qualificação (1 ponto por item do checklist preenchido).
 """
 
 
 # --------------------------------------------------------------------------- #
-# Instância do agente (criada uma vez, reutilizada entre chamadas)
+# Construtor de Contexto Integral
 # --------------------------------------------------------------------------- #
 
-_agent = Agent(
-    _make_model(),
-    output_type=MapeamentoOutput,
-    system_prompt=SYSTEM_PROMPT,
-)
-
-
-# --------------------------------------------------------------------------- #
-# Vetorização para transcrições longas (ChromaDB em memória)
-# --------------------------------------------------------------------------- #
-
-def _chunk_text(text: str, chunk_size: int = 800, overlap: int = 100) -> list[str]:
-    words = text.split()
-    chunks, i = [], 0
-    while i < len(words):
-        chunks.append(" ".join(words[i : i + chunk_size]))
-        i += chunk_size - overlap
-    return chunks
-
-
-def _build_context(
+def _build_full_context(
     transcriptions: list[str],
     notes: list[str],
     briefing: str,
-    max_chars: int = 8000,
 ) -> str:
     """
-    Para textos curtos: concatena diretamente.
-    Para textos longos: usa ChromaDB em memória para recuperar os chunks
-    mais relevantes às perguntas de qualificação.
+    Constrói a string completa de contexto para o modelo (Gemini tem 1M+ tokens).
+    Substitui a antiga vetorização em memória (ChromaDB) por texto pleno,
+    garantindo que o modelo não perca detalhes fatiados.
     """
-    all_text = " ".join(transcriptions) + " " + " ".join(notes) + " " + briefing
-    chunks = _chunk_text(all_text)
-
-    # Texto curto: retorna direto
-    if len(chunks) <= 5:
-        parts = []
-        if briefing:
-            parts.append(f"## Briefing do Vendedor\n{briefing}")
-        if notes:
-            parts.append("## Notas\n" + "\n".join(notes))
-        if transcriptions:
-            parts.append("## Transcrições\n" + "\n---\n".join(transcriptions))
-        full = "\n\n".join(parts)
-        return full[:max_chars]
-
-    # Texto longo: vetoriza e recupera por relevância
-    try:
-        import chromadb
-        from chromadb.utils import embedding_functions
-
-        questions = [
-            "Qual é o problema técnico ou necessidade de dados do cliente?",
-            "Qual é o orçamento disponível para o projeto?",
-            "Qual é o prazo desejado pelo cliente?",
-            "Quais tecnologias o cliente já utiliza?",
-            "Qual é o volume ou complexidade dos dados?",
-            "Qual é o setor de atuação da empresa?",
-            "Qual é o nível de maturidade de dados da empresa?",
-        ]
-
-        ef = embedding_functions.DefaultEmbeddingFunction()
-        client = chromadb.Client()
-        collection = client.get_or_create_collection(
-            name="mapeamento_temp", embedding_function=ef
-        )
-        collection.add(
-            documents=chunks,
-            ids=[f"c{i}" for i in range(len(chunks))],
-        )
-
-        retrieved: set[str] = set()
-        for q in questions:
-            results = collection.query(query_texts=[q], n_results=3)
-            for doc_list in results["documents"]:
-                retrieved.update(doc_list)
-
-        client.delete_collection("mapeamento_temp")
-        return "\n\n---\n\n".join(retrieved)
-
-    except ImportError:
-        # ChromaDB não instalado: trunca e retorna
-        return all_text[:max_chars]
+    parts = []
+    if briefing:
+        parts.append(f"## Briefing do Vendedor\n{briefing}")
+    if notes:
+        parts.append("## Notas\n" + "\n".join(notes))
+    if transcriptions:
+        parts.append("## Transcrições\n" + "\n---\n".join(transcriptions))
+        
+    return "\n\n".join(parts)
 
 
 # --------------------------------------------------------------------------- #
@@ -258,7 +191,7 @@ class PipelineState(BaseModel):
 
     # Outputs (preenchidos pelo nó mapeamento)
     technical_requirements_mapped: dict[str, Any] = Field(default_factory=dict)
-    recommended_services: list[str] = Field(default_factory=list)
+    recommended_services: list[dict[str, str]] = Field(default_factory=list)
     mapeamento_completo: Optional[MapeamentoOutput] = None
 
 
@@ -269,8 +202,16 @@ class PipelineState(BaseModel):
 async def mapeamento(state: PipelineState) -> dict[str, Any]:
     """
     Nó de mapeamento do pipeline. Retorna dict de atualização do estado.
+    Instancia o agente de forma *Lazy* para garantir variáveis de ambiente limpas.
     """
-    contexto = _build_context(
+    # 1. Instanciar o modelo sob demanda (evita quebrar na inicialização global)
+    agent = Agent(
+        _make_model(),
+        output_type=MapeamentoOutput,
+        system_prompt=SYSTEM_PROMPT,
+    )
+
+    contexto = _build_full_context(
         transcriptions=state.drive_transcriptions,
         notes=state.notes,
         briefing=state.briefing,
@@ -282,22 +223,50 @@ Analise o material abaixo e preencha o schema de mapeamento completo.
 {contexto}
 
 ## Texto Adicional Extraído
-{state.extracted_text[:2000] or "Não disponível."}
+{state.extracted_text or "Não disponível."}
 
 Com base nessas informações:
 - Extraia todos os requisitos técnicos e de negócio.
 - Recomende os serviços do portfólio da Poli Júnior mais adequados.
+- Liste detalhadamente os aspectos técnicos desses serviços exigidos pelo portfólio que não foram mapeados na conversa em 'aspectos_tecnicos_nao_mapeados'.
 - Aponte lacunas de qualificação e sugira o próximo passo para o vendedor.
 """
 
-    result = await _agent.run(query)
-    output: MapeamentoOutput = result.output
+    try:
+        result = await agent.run(query)
+        output: MapeamentoOutput = result.output
 
-    return {
-        "technical_requirements_mapped": output.requisitos_mapeados.model_dump(),
-        "recommended_services": output.servicos_recomendados,
-        "mapeamento_completo": output,
-    }
+        return {
+            "technical_requirements_mapped": output.requisitos_mapeados.model_dump(),
+            "recommended_services": [s.model_dump() for s in output.servicos_recomendados],
+            "mapeamento_completo": output,
+        }
+    except Exception as e:
+        print(f"⚠️ Erro no processamento do mapeamento: {e}")
+        # Fallback seguro para não estourar o Pipeline inteiro no LangGraph
+        empty_req = RequisitosMapeados(
+            problema_tecnico="Erro na avaliação.",
+            orcamento="Desconhecido",
+            prazo="Desconhecido",
+            setor_empresa="Desconhecido",
+            tech_stack_atual="Desconhecido",
+            volume_dados="Desconhecido",
+            maturidade_dados="Desconhecido",
+            pontos_atencao=[f"Falha na API: {str(e)}"]
+        )
+        empty_output = MapeamentoOutput(
+            requisitos_mapeados=empty_req,
+            servicos_recomendados=[],
+            justificativa_recomendacao="Não foi possível gerar recomendação devido ao erro no processamento.",
+            score_qualificacao=0,
+            proximo_passo_sugerido="Revisar a conexão com a API do Gemini."
+        )
+        
+        return {
+            "technical_requirements_mapped": empty_req.model_dump(),
+            "recommended_services": [],
+            "mapeamento_completo": empty_output,
+        }
 
 
 # --------------------------------------------------------------------------- #
@@ -316,8 +285,9 @@ def formata_para_ui(output: MapeamentoOutput) -> dict[str, Any]:
         "📊 Volume de Dados": req.volume_dados,
         "📈 Maturidade de Dados": req.maturidade_dados,
         "✅ Já Mapeado": req.ja_mapeado,
+        "🚨 Aspectos Técnicos Faltantes": req.aspectos_tecnicos_nao_mapeados,
         "⚠️ Pontos de Atenção": req.pontos_atencao,
-        "🛠️ Serviços Recomendados": output.servicos_recomendados,
+        "🛠️ Serviços Recomendados": [s.title for s in output.servicos_recomendados],
         "💡 Justificativa": output.justificativa_recomendacao,
         "➡️ Próximo Passo": output.proximo_passo_sugerido,
     }
