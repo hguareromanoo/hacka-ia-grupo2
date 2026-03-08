@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+.git/
+.env
+.pytest_cache/
+minio_data/
+chroma_data/
+*.db
+*.sqlite3
+data/
+downloads/
+temp-uploads/

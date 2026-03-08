@@ -28,14 +28,17 @@ services:
         exit 0; 
       "
 
-  chromadb:
-    image: chromadb/chroma:latest
-    container_name: hacka_chromadb
+  app:
+    build: .
+    container_name: hacka_app
     ports:
-      - "8000:8000"
+      - "8501:8501"
     volumes:
-      - ./chroma_data:/chroma/chroma # Single persistent store for all collections
-    command: [ "--host", "0.0.0.0", "--port", "8000" ]
+      - .:/app
+    depends_on:
+      - minio-init
+    env_file:
+      - .env
     restart: unless-stopped
 
 volumes:
