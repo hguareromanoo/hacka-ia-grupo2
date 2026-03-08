@@ -240,7 +240,7 @@ def empty_enriched_minutes() -> Dict[str, Any]:
             "inteligencia_negocios": "",
             "inteligencia_artificial": "",
         },
-        "lacunas_de_escopo": [],
+        "a_discutir": [],
         "proximos_passos": [],
         "observacoes": [],
     }
@@ -299,8 +299,8 @@ Produzir material que permita à equipe de projetos da Poli Júnior:
 - Identificar o que ainda falta perguntar para dimensionar a proposta
 - Conectar o caso aos 4 pilares do portfólio (Engenharia de Dados, Ciência de Dados, BI, IA)
 
-CHECKLIST DE QUALIFICAÇÃO — LACUNAS DE ESCOPO:
-Para cada item abaixo, avalie se foi abordado. Se NÃO foi, inclua em "lacunas_de_escopo".
+CHECKLIST DE QUALIFICAÇÃO — A DISCUTIR:
+Para cada item abaixo, avalie se foi abordado. Se NÃO foi, inclua em "a_discutir".
 Use raciocínio contextual — não basta a palavra aparecer, o tema precisa ter sido discutido.
 
 {checklist_block}
@@ -319,7 +319,7 @@ INSTRUÇÕES DE PREENCHIMENTO:
 - "diagnostico_preliminar.confirmado": fatos que impactam escopo e proposta diretamente.
 - "diagnostico_preliminar.hipoteses_a_validar": o que parece provável mas não foi confirmado.
 - "oportunidades_poli_junior": sintetize o encaixe em cada pilar. Vazio se não se aplicar.
-- "lacunas_de_escopo": resultado da checklist + outras lacunas que você identificar.
+- "a_discutir": resultado da checklist + outras lacunas que você identificar.
 - "proximos_passos": ações concretas com responsável implícito.
 
 METADADOS:
@@ -551,8 +551,8 @@ def render_enriched_minutes_markdown(data: Dict[str, Any]) -> str:
         md.append(valor if valor else "*Não identificado.*")
         md.append("")
 
-    md.append("## 7. ⚠️ Lacunas de Escopo")
-    md.append(bullets(data.get("lacunas_de_escopo", [])))
+    md.append("## 7. ⚠️ A Discutir")
+    md.append(bullets(data.get("a_discutir", [])))
     md.append("")
 
     md.append("## 8. 📌 Próximos Passos")
