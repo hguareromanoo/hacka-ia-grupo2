@@ -86,3 +86,14 @@ def get_deal_notes(deal_id):
     """Fetch all notes for a deal."""
     data = _get("notes", params={"deal_id": deal_id})
     return data if data else []
+
+def add_deal_note(deal_id, content):
+    """Adds a new note to a specific deal."""
+    params = {'api_token': PIPEDRIVE_API_KEY}
+    payload = {
+        "deal_id": deal_id,
+        "content": content
+    }
+    response = requests.post(f"{BASE_URL}/notes", params=params, json=payload)
+    response.raise_for_status()
+    return response.json().get('data')

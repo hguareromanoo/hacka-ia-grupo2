@@ -8,11 +8,16 @@ import os
 # Page config
 st.set_page_config(page_title="Projercial Intelligence", layout="wide", page_icon="logo-branco.png")
 
-# Read logo as base64 for HTML embedding
+# Read logos as base64 for HTML embedding
 logo_b64 = ""
 if os.path.exists("logo-branco.png"):
     with open("logo-branco.png", "rb") as f:
         logo_b64 = base64.b64encode(f.read()).decode()
+
+logo_capacete_b64 = ""
+if os.path.exists("capacete-pj.png"):
+    with open("capacete-pj.png", "rb") as f:
+        logo_capacete_b64 = base64.b64encode(f.read()).decode()
 
 # Global CSS for branding
 st.markdown("""
@@ -43,12 +48,34 @@ font-family: 'Space Grotesk', sans-serif !important;
         line-height: 1 !important;
         border: none !important;
     }
+    
+    /* Loading Animation */
+    @keyframes spin {
+        100% { transform: rotate(360deg); }
+    }
+    .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 60vh;
+        text-align: center;
+    }
+    .spinning-logo {
+        height: 100px;
+        animation: spin 3s linear infinite;
+        margin-bottom: 20px;
+    }
 </style>
 """, unsafe_allow_html=True)
 
 # Initialize Session State
 if 'selected_deal' not in st.session_state:
     st.session_state.selected_deal = None
+if 'is_processing' not in st.session_state:
+    st.session_state.is_processing = False
+if 'processing_status' not in st.session_state:
+    st.session_state.processing_status = "Iniciando processamento..."
 
 # Custom field keys mapped to names
 FIELD_LINK_DRIVE = 'ede9bf995bb2d7e50ea8ffbfd24cb56e72232ff0'
@@ -79,14 +106,14 @@ def parse_html_to_markdown(raw_html):
     """Converts Pipedrive HTML notes into clean markdown."""
     if not raw_html:
         return ""
-    text = raw_html.replace('\\n', ' ')
+    text = raw_html.replace('\n', ' ')
     # Convert strong/bold
     text = re.sub(r'<(b|strong)[^>]*>', '**', text)
     text = re.sub(r'</(b|strong)>', '**', text)
     # Convert breaks and paragraphs
-    text = re.sub(r'<br\\s*/?>', '\\n', text)
-    text = re.sub(r'</p>', '\\n\\n', text)
-    text = re.sub(r'</div>', '\\n', text)
+    text = re.sub(r'<br\s*/?>', '\n', text)
+    text = re.sub(r'</p>', '\n\n', text)
+    text = re.sub(r'</div>', '\n', text)
     # Strip remaining tags
     text = re.sub(r'<[^>]+>', '', text)
     return html.unescape(text).strip()
@@ -105,13 +132,162 @@ def render_global_header():
     """
     st.markdown(header_html, unsafe_allow_html=True)
 
+def render_loading_box():
+    """Renders the inline loading box with the rotating helmet."""
+    img_tag = f'<img src="data:image/png;base64,{logo_capacete_b64}" class="spinning-logo" />' if logo_capacete_b64 else '⏳'
+    
+    st.markdown(f"""
+        <div class="loading-container" style="height: auto; padding-top: 20px; padding-bottom: 20px;">
+            {img_tag}
+            <h3 style="color: #e2e8f0; font-weight: 300; margin-top: 10px;">Processando...</h3>
+        </div>
+    """, unsafe_allow_html=True)
+    
+    # Return placeholder for the subtitle status
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        return st.empty()
+
+def render_dynamic_sources():
+    st.subheader("Informações Adicionais")
+    st.caption("adicione informações relevantes, como a ficha de demanda, um briefing sobre o escopo ou sobre o card, áudios, links ou drives relevantes.")
+    if "sources" not in st.session_state:
+        st.session_state.sources = []
+        
+    for i, source in enumerate(st.session_state.sources):
+        with st.container(border=True):
+            col1, col2 = st.columns([9, 1])
+            with col1:
+                source_type = st.selectbox(
+                    "Tipo de Fonte", 
+                    options=["Link Drive", "Link Website", "Texto", "Arquivo (Áudio/PDF/Vídeo)"],
+                    key=f"source_type_{i}",
+                    index=["Link Drive", "Link Website", "Texto", "Arquivo (Áudio/PDF/Vídeo)"].index(source.get("type", "Arquivo (Áudio/PDF/Vídeo)")) if source.get("type", "Arquivo (Áudio/PDF/Vídeo)") in ["Link Drive", "Link Website", "Texto", "Arquivo (Áudio/PDF/Vídeo)"] else 3
+                )
+                st.session_state.sources[i]["type"] = source_type
+                
+                if source_type == "Arquivo (Áudio/PDF/Vídeo)":
+                    file = st.file_uploader("Anexar arquivo", key=f"source_file_{i}", accept_multiple_files=False)
+                    st.session_state.sources[i]["file"] = file
+                elif source_type == "Link Drive" or source_type == "Link Website":
+                    link = st.text_input("Cole o link aqui", key=f"source_link_{i}", value=source.get("link", ""))
+                    st.session_state.sources[i]["link"] = link
+                else:
+                    text = st.text_area("Cole a transcrição ou texto", key=f"source_text_{i}", value=source.get("text", ""))
+                    st.session_state.sources[i]["text"] = text
+            with col2:
+                st.write("")
+                st.write("")
+                if st.button("🗑️", key=f"remove_source_{i}"):
+                    st.session_state.sources.pop(i)
+                    st.rerun()
+
+    if st.button("➕ Adicionar Fonte", use_container_width=True):
+        st.session_state.sources.append({"type": "Arquivo (Áudio/PDF/Vídeo)"})
+        st.rerun()
+
+def process_dynamic_sources():
+    from pipeline import process_upload
+    if 'processed_files' not in st.session_state:
+        st.session_state.processed_files = {}
+
+    extracted_texts = []
+    drive_link = None
+    uploaded_files_names = []
+    needs_processing = False
+    files_to_process = []
+    
+    for s in st.session_state.sources:
+        if s["type"] == "Arquivo (Áudio/PDF/Vídeo)" and s.get("file"):
+            files_to_process.append(s["file"])
+            uploaded_files_names.append(s["file"].name)
+            if s["file"].name not in st.session_state.processed_files:
+                needs_processing = True
+        elif s["type"] in ["Link Drive", "Link Website"] and s.get("link"):
+            extracted_texts.append(f"[Link Adicional {s['type']}]: {s.get('link')}")
+        elif s["type"] == "Texto" and s.get("text"):
+            extracted_texts.append(s.get("text"))
+            
+    if files_to_process:
+        if needs_processing:
+            with st.spinner("Processando arquivos locais (Isso pode demorar)..."):
+                extracted_file_text = process_upload(files_to_process, st.session_state.processed_files)
+                extracted_texts.append(extracted_file_text)
+        else:
+            extracted_file_text = process_upload(files_to_process, st.session_state.processed_files)
+            extracted_texts.append(extracted_file_text)
+            
+    return "\\n\\n".join(extracted_texts), uploaded_files_names
+
 def render_page_1():
     render_global_header()
     
-    with st.spinner("Carregando Dados Iniciais..."):
+    with st.spinner("Carregando Dados..."):
         load_data()
         
     users = st.session_state.users
+    user_options = list(users.values())
+
+    input_mode = st.radio("Modo de Inserção", ["Buscador Pipedrive", "Inserção Manual"], horizontal=True, key="input_mode")
+    st.write("")
+
+    if input_mode == "Inserção Manual":
+        st.subheader("Dados do Negócio")
+        col1, col2 = st.columns(2)
+        with col1:
+            org_name = st.text_input("Empresa")
+            person_name = st.text_input("Nome do Contato")
+            owner_name = st.selectbox("Owner", options=user_options, index=None, placeholder="Selecione o Owner")
+        with col2:
+            org_setor_name = st.selectbox("Setor", options=list(MAPPING_SETOR.values()), index=None, placeholder="Selecione o Setor")
+            person_position = st.text_input("Cargo do Contato")
+            
+        st.divider()
+        st.subheader("Ata da Reunião (Requisitos e Anotações)")
+        manual_ata = st.text_area("Descreva os tópicos discutidos ou cole a ata aqui.", height=150)
+        
+        st.divider()
+        st.subheader("Transcrição")
+        transcricao_type = st.radio("Como deseja enviar a transcrição oficial?", ["Colar Texto", "Link do Drive"], horizontal=True)
+        manual_drive_link = "N/A"
+        manual_transcricao = ""
+        
+        if transcricao_type == "Colar Texto":
+            manual_transcricao = st.text_area("Cole a transcrição da gravação aqui", height=200)
+        else:
+            manual_drive_link = st.text_input("Cole o Link do Drive contendo o Áudio/Vídeo", placeholder="https://drive.google.com/...")
+            
+        st.divider()
+        render_dynamic_sources()
+        st.divider()
+        
+        if st.button("Enriquecer Ata", use_container_width=True, type="primary"):
+            extracted_text, up_files = process_dynamic_sources()
+            
+            # Combine the explicit text pieces into final payload blocks
+            # - additional_info (extracted_text) goes into briefing parameter for the AI to consider it 'Adicional'
+            # - transcricao explicitly goes to extracted_text
+            # - ata goes into 'notes' (mocks Pipedrive Deal Notes structure)
+            notes_mock = []
+            if manual_ata:
+                notes_mock.append({"content": manual_ata, "add_time": "Agora (Manual)"})
+                
+            payload = {
+                "org_name": org_name or "N/A",
+                "org_setor": org_setor_name or "N/A",
+                "person_name": person_name or "N/A",
+                "owner_name": owner_name or "N/A",
+                "person_position": person_position or "N/A",
+                "drive_link": manual_drive_link if manual_drive_link else "N/A",
+                "briefing": extracted_text,
+                "notes": notes_mock,
+                "uploaded_file_name": up_files,
+                "extracted_text": manual_transcricao,
+                "is_manual_transcription": True if (not manual_drive_link or manual_drive_link == "N/A") else False
+            }
+            handle_enrich_ata(payload)
+        return
+
 
     # Custom CSS for the Search UI
     st.markdown("""
@@ -219,8 +395,51 @@ def render_page_1():
                     st.markdown("<hr style='margin: 0px;'>", unsafe_allow_html=True)
 
 def handle_enrich_ata(payload):
-    st.success("JSON para enriquecer:")
-    st.json(payload)
+    import asyncio
+    from graph_skeleton import build_graph
+    
+    # Mount the visual loading box immediately under the button
+    status_placeholder = render_loading_box()
+    status_placeholder.markdown("<p style='text-align: center; color: #94a3b8; font-size: 1.1rem;'>Iniciando processamento...</p>", unsafe_allow_html=True)
+    
+    app_graph = build_graph()
+    
+    node_messages = {
+        "get_context": "Coletando contexto histórico da organização...",
+        "process_media_at_drive": "Extraíndo e transcrevendo mídias de contexto...",
+        "enrich_notes": "Analisando contexto e gerando ata enriquecida...",
+        "mapeamento": "Mapeando requisitos do escopo...",
+        "get_similar_propostas": "Buscando propostas em casos análogos do histórico...",
+        "format_response": "Formatando resultados finais..."
+    }
+    
+    # Wrap astream iteration purely internally without state rerun hijacks
+    async def _stream_execution():
+        final_state = None
+        try:
+            async for event in app_graph.astream(payload):
+                for node_name, state_update in event.items():
+                    if node_name in node_messages:
+                        val = node_messages[node_name]
+                        status_placeholder.markdown(f"<p style='text-align: center; color: #94a3b8; font-size: 1.1rem;'>{val}</p>", unsafe_allow_html=True)
+                    if node_name == "format_response":
+                        final_state = state_update
+            
+            if final_state:
+                st.session_state.enrich_result = final_state.get("final_response", {})
+            else:
+                # Fallback if streaming breaks
+                final_state = await app_graph.ainvoke(payload)
+                st.session_state.enrich_result = final_state.get("final_response", {})
+        except Exception as e:
+            st.error(f"Erro ao executar pipeline: {e}")
+            
+    # Run loop synchronously inline
+    asyncio.run(_stream_execution())
+    
+    # Once loop completes successfully, we rerun to trigger render_page_3 automatically
+    if st.session_state.get("enrich_result"):
+        st.rerun()
 
 def render_page_2():
     render_global_header()
@@ -301,39 +520,131 @@ def render_page_2():
         else:
             st.write("Link não disponível.")
             
-    st.subheader("Briefing e Detalhes")
-    briefing_text = st.text_area("Insira o briefing e nuances do vendedor")
-    uploaded_file = st.file_uploader("Anexar arquivo (áudio/vídeo)")
+    render_dynamic_sources()
     
     st.divider()
-    
+
     if st.button("Enriquecer Ata", use_container_width=True, type="primary"):
-        # Process the file before payload assembly
-        extracted_text = ""
-        if uploaded_file:
-            from pipeline import process_upload
-            with st.spinner(f"Processando arquivo: {uploaded_file.name} (Isso pode demorar alguns minutos)..."):
-                try:
-                    extracted_text = process_upload(uploaded_file)
-                    st.success(f"Arquivo '{uploaded_file.name}' processado com sucesso!")
-                except Exception as e:
-                    st.error(f"Erro ao processar arquivo: {e}")
-            
+        extracted_text, up_files = process_dynamic_sources()
+        final_drive_link = drive_link if drive_link and drive_link != "N/A" else "N/A"
+
         payload = {
             "org_name": org_name,
             "org_setor": org_setor,
             "person_name": person_name,
             "owner_name": owner_name,
             "person_position": person_position,
-            "drive_link": drive_link,
-            "briefing": briefing_text,
+            "drive_link": final_drive_link,
+            "briefing": extracted_text,  # Additional info maps to briefing
             "notes": notes_data,
-            "uploaded_file_name": uploaded_file.name if uploaded_file else None,
-            "extracted_text": extracted_text
+            "uploaded_file_name": up_files,
+            "extracted_text": "", # explicit transcription is manual only. For Pipedrive, the system pulls drive_link transcriptions inside the node.
+            "is_manual_transcription": True if final_drive_link == "N/A" else False
         }
         handle_enrich_ata(payload)
 
-if st.session_state.selected_deal is None:
+def render_page_3():
+    render_global_header()
+    
+    result = st.session_state.get("enrich_result", {})
+    deal = st.session_state.get("selected_deal", {})
+    
+    if st.button("⬅ Voltar"):
+        st.session_state.enrich_result = None
+        st.rerun()
+        
+    st.header("Resultados do Enriquecimento")
+    st.divider()
+    
+    # 1. Enriched Note (Code block for easy copy)
+    st.subheader("Ata Enriquecida")
+    enriched_ata = result.get("enriched_ata", "Nenhuma ata gerada.")
+    st.code(enriched_ata, language="markdown")
+    
+    st.divider()
+    
+    # 2. Mapeamento
+    st.subheader("Mapeamento (Requisitos e Serviços)")
+    mapeamento_dict = result.get("mapeamento", {})
+    services_list = result.get("recommended_services", [])
+    
+    col_req, col_serv = st.columns(2)
+    with col_req:
+        st.markdown("**Requisitos Mapeados**")
+        with st.container(border=True):
+            for k, v in mapeamento_dict.items():
+                if isinstance(v, list):
+                    st.write(f"**{k.replace('_', ' ').capitalize()}**:")
+                    for item in v:
+                        st.write(f"- {item}")
+                else:
+                    st.write(f"**{k.replace('_', ' ').capitalize()}**: {v}")
+                    
+    with col_serv:
+        st.markdown("**Serviços Recomendados**")
+        for serv in services_list:
+            with st.container(border=True):
+                st.write(f"**{serv.get('title', 'Serviço')}**")
+                st.write(serv.get('desc', ''))
+
+    st.divider()
+
+    # 3. Propostas Similares
+    st.subheader("Propostas Similares")
+    propostas = result.get("similar_proposals", [])
+    if not propostas:
+        st.info("Nenhuma proposta similar encontrada.")
+    else:
+        for prop in propostas:
+            with st.container(border=True):
+                st.markdown(f"#### {prop.get('title', 'Sem Título')}")
+                st.write(f"**Portfólios:** {prop.get('portfoliums', 'N/A')}")
+                st.write(f"**Problema:** {prop.get('problem', 'N/A')}")
+                st.write(f"**Solução:** {prop.get('solution', 'N/A')}")
+                st.write(f"**Dimensionamento:** {prop.get('dimensioning', 'N/A')}")
+                if prop.get('link'):
+                    st.markdown(f"[Visualizar PDF/Markdown]({prop['link']})")
+
+    st.divider()
+    
+    # Export Button to Pipedrive
+    if st.button("Enviar para Pipedrive", use_container_width=True, type="primary"):
+        deal_id = deal.get("id")
+        if not deal_id:
+            st.error("ID do card não encontrado.")
+            return
+            
+        with st.spinner("Enviando notas para o Pipedrive..."):
+            try:
+                # Compile Enriched Ata
+                api.add_deal_note(deal_id, f"<h1>Ata Enriquecida pela IA</h1><br/><pre>{enriched_ata}</pre>")
+                
+                # Compile Mapeamento
+                map_html = "<h1>Mapeamento (IA)</h1><br/><ul>"
+                for k, v in mapeamento_dict.items():
+                    map_html += f"<li><b>{k.replace('_', ' ').capitalize()}</b>: {v}</li>"
+                map_html += "</ul><br/><b>Serviços recomendados:</b><ul>"
+                for serv in services_list:
+                    map_html += f"<li>{serv.get('title')} - {serv.get('desc')}</li>"
+                map_html += "</ul>"
+                api.add_deal_note(deal_id, map_html)
+                
+                # Compile Propostas Similares
+                prop_html = "<h1>Propostas Similares Encontradas (IA)</h1><br/>"
+                for prop in propostas:
+                    prop_html += f"<h3>{prop.get('title')}</h3>"
+                    prop_html += f"<ul><li><b>Problema:</b> {prop.get('problem')}</li>"
+                    prop_html += f"<li><b>Solução:</b> {prop.get('solution')}</li>"
+                    prop_html += f"<li><b>Link:</b> <a href='{prop.get('link')}'>Ver Proposta</a></li></ul><hr/>"
+                api.add_deal_note(deal_id, prop_html)
+                
+                st.success("Tudo enviado para o Pipedrive com sucesso!")
+            except Exception as e:
+                st.error(f"Erro ao exportar para o Pipedrive: {e}")
+
+if st.session_state.get("enrich_result"):
+    render_page_3()
+elif st.session_state.get("selected_deal") is None:
     render_page_1()
 else:
     render_page_2()

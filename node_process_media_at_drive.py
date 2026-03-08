@@ -109,8 +109,13 @@ def process_media_at_drive(state: dict) -> dict:
     drive_link = state.get("drive_link")
     print(f"-> [process_media_at_drive] Querying private drive link {drive_link}...")
     
-    if not drive_link:
-        return {"drive_transcriptions": ["No drive_link provided."]}
+    if state.get("is_manual_transcription", False):
+        print("-> [process_media_at_drive] Skipping extraction (Manual transcription text directly provided).")
+        return {"drive_transcriptions": []}
+    
+    if not drive_link or str(drive_link).lower() == "n/a":
+        return {"drive_transcriptions": ["Nenhum link do Drive foi fornecido na inserção."]}
+        
         
     extracted_transcriptions = []
     

@@ -116,47 +116,68 @@ def process_pdf(file_path: str) -> str:
     markdown_output = document.export_to_markdown()
     return markdown_output
 
-def process_upload(uploaded_file) -> str:
+def process_upload(uploaded_files, processed_cache=None) -> str:
     """
-    Main router function. takes a streamlit UploadedFile.
+    Main router function. takes a list of streamlit UploadedFiles.
     1. Saves locally temporarily.
     2. Uploads to MinIO.
     3. Branches to AssemblyAI or Docling depending on file type.
-    4. Returns extracted text/markdown.
+    4. Returns extracted text/markdown formatted with XML tags.
     """
-    if uploaded_file is None:
+    if not uploaded_files:
         return ""
     
-    # 1. Save locally
-    filename = uploaded_file.name
-    temp_local_path = f"./{filename}"
+    if not isinstance(uploaded_files, list):
+        uploaded_files = [uploaded_files]
+        
+    if processed_cache is None:
+        processed_cache = {}
+        
+    combined_texts = []
     
-    with open(temp_local_path, "wb") as f:
-        f.write(uploaded_file.getbuffer())
+    for i, uploaded_file in enumerate(uploaded_files, start=1):
+        filename = uploaded_file.name
         
-    extracted_text = ""
-    
-    try:
-        # 2. Upload to Minio (for storage/tracking)
-        minio_url = upload_to_minio(temp_local_path, filename)
-        
-        # 3. Route based on extension / mime type
-        ext = os.path.splitext(filename)[1].lower()
-        
-        audio_extensions = ['.mp3', '.m4a', '.wav', '.ogg', '.flac', '.mp4', '.mkv', '.avi', '.mov']
-        pdf_extensions = ['.pdf']
-        
-        if ext in audio_extensions:
-            # AssemblyAI can process local files directly, which avoids MinIO localhost networking issues.
-            extracted_text = process_audio(temp_local_path)
-        elif ext in pdf_extensions:
-            extracted_text = process_pdf(temp_local_path)
+        # Check cache
+        if filename in processed_cache:
+            extracted_text = processed_cache[filename]
         else:
-            extracted_text = f"Unsupported file type: {ext}. Upload PDF or Audio."
+            # 1. Save locally
+            temp_local_path = f"./{filename}"
+            with open(temp_local_path, "wb") as f:
+                f.write(uploaded_file.getbuffer())
+                
+            extracted_text = ""
+            try:
+                # 2. Upload to Minio (for storage/tracking)
+                minio_url = upload_to_minio(temp_local_path, filename)
+                
+                # 3. Route based on extension / mime type
+                ext = os.path.splitext(filename)[1].lower()
+                audio_extensions = ['.mp3', '.m4a', '.wav', '.ogg', '.flac', '.mp4', '.mkv', '.avi', '.mov']
+                pdf_extensions = ['.pdf']
+                
+                if ext in audio_extensions:
+                    extracted_text = process_audio(temp_local_path)
+                elif ext in pdf_extensions:
+                    extracted_text = process_pdf(temp_local_path)
+                else:
+                    extracted_text = f"Unsupported file type: {ext}. Upload PDF or Audio."
+            except Exception as e:
+                extracted_text = f"Error processing file: {e}"
+            finally:
+                # 4. Cleanup local file to prevent clutter
+                cleanup_local_file(temp_local_path)
             
-    finally:
-        # 4. Cleanup local file to prevent clutter
-        cleanup_local_file(temp_local_path)
+            # Save to cache
+            processed_cache[filename] = extracted_text
+
+        # 5. Format to XML tags
+        ext_clean = os.path.splitext(filename)[1].lower().replace('.', '')
+        tipo = ext_clean.upper() if ext_clean else "ARQUIVO"
         
-    return extracted_text
+        formatted_entry = f"<input{i}>\n# {tipo}\n{extracted_text}\n</input{i}>"
+        combined_texts.append(formatted_entry)
+        
+    return "\n".join(combined_texts)
 

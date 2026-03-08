@@ -21,6 +21,7 @@ class PipelineState(TypedDict):
     notes: list
     uploaded_file_name: Optional[str]
     extracted_text: str
+    is_manual_transcription: bool
 
     # --- Intermediate Processing Outputs ---
     company_context: str
@@ -42,21 +43,13 @@ class PipelineState(TypedDict):
 # 2. Node Definitions (Skeletons)
 # ==========================================
 
-# def get_context(state: PipelineState) -> dict:
-    # """
-    # Deep Research to fetch data from the internet about the position, company, 
-    # and industry in the context of the portfolio of Poli Júnior.
-    # """
-    # print(f"-> [get_context] Executing for {state['org_name']}...")
-    
-    # # TODO: Implement pydantic_ai Agent workflow here.
-    # out_context = "Mocked Context Summary: The company operates in tech..."
-    
-    # return {"company_context": out_context}
+from node_enriched import enrich_notes as real_enrich_notes
 
+# ==========================================
+# 2. Node Definitions (Skeletons)
+# ==========================================
 
-
-
+from node_get_context import get_context
 
 def enrich_notes(state: PipelineState) -> dict:
     """
@@ -64,11 +57,7 @@ def enrich_notes(state: PipelineState) -> dict:
     Response in a template of enriched ata.
     """
     print("-> [enrich_notes] Augmenting notes with context & transcriptions...")
-    
-    # TODO: Use pydantic_ai to synthesize and template the ata.
-    out_ata = "# Enriched Ata\n\nBased on the call..."
-    
-    return {"enriched_ata": out_ata}
+    return real_enrich_notes(state)
 
 
 def mapeamento(state: PipelineState) -> dict:
@@ -79,9 +68,16 @@ def mapeamento(state: PipelineState) -> dict:
     """
     print("-> [mapeamento] Evaluating requisites and portfolio matching...")
     
-    # TODO: RAG/Vectorization over transcriptions & notes. Queries for specific questions.
-    mapped_reqs = {"budget": "Unknown", "timeline": "Urgent"}
-    services = ["Service A", "Service B"]
+    # Mocked results for now
+    mapped_reqs = {
+        "budget": "Unknown", 
+        "timeline": "Urgent",
+        "pain_points": ["Sistema legado travando", "Falta de escalabilidade para Black Friday"]
+    }
+    services = [
+        {"title": "Pipeline de Dados Escalável", "desc": "Construção de infraestrutura em nuvem na AWS."},
+        {"title": "Automação RPA", "desc": "Scripts para substituir trabalho manual nas planilhas."}
+    ]
     
     return {
         "technical_requirements_mapped": mapped_reqs,
@@ -95,8 +91,25 @@ def get_similar_propostas(state: PipelineState) -> dict:
     """
     print("-> [get_similar_propostas] Searching vector DB for similar deals...")
     
-    # TODO: Embed the enriched_ata and query the Propostas Vector DB.
-    propostas = [{"title": "Past Deal X", "relevance": "95%", "link": "https..."}]
+    # Mocked propostas for now
+    propostas = [
+        {
+            "title": "Projeto Alpha - Logística Eficiente", 
+            "portfoliums": "Engenharia de Dados",
+            "problem": "Sistemas travando durante picos de vendas.",
+            "solution": "Datalake e processamento em lote diário, retirando carga do ERP.",
+            "dimensioning": "3 meses, 4 consultores.",
+            "link": "https://api.minio.localhost/propostas/projeto_alpha.pdf"
+        },
+        {
+            "title": "Acelerador de Roteamento Beta", 
+            "portfoliums": "Ciência de Dados, BI",
+            "problem": "Falta de visibilidade na última milha.",
+            "solution": "Dashboards em tempo real integrados com modelo de otimização heurística.",
+            "dimensioning": "2 meses, 2 consultores.",
+            "link": "https://api.minio.localhost/propostas/acelerador_beta.pdf"
+        }
+    ]
     
     return {"similar_proposals": propostas}
 
@@ -105,10 +118,10 @@ def format_response(state: PipelineState) -> dict:
     """Formats the LangGraph State into the final payload consumed by the frontend."""
     return {
         "final_response": {
-            "enriched_ata": state.get("enriched_ata"),
-            "mapeamento": state.get("technical_requirements_mapped"),
-            "recommended_services": state.get("recommended_services"),
-            "similar_proposals": state.get("similar_proposals"),
+            "enriched_ata": state.get("enriched_ata", ""),
+            "mapeamento": state.get("technical_requirements_mapped", {}),
+            "recommended_services": state.get("recommended_services", []),
+            "similar_proposals": state.get("similar_proposals", []),
         }
     }
 
