@@ -67,10 +67,6 @@ class RequisitosMapeados(BaseModel):
         default_factory=list,
         description="Itens de qualificação confirmados na conversa."
     )
-    aspectos_tecnicos_nao_mapeados: list[str] = Field(
-        default_factory=list,
-        description="Aspectos técnicos obrigatórios para as soluções recomendadas que NÃO foram cobertos na transcrição (baseado no Portfólio)."
-    )
     pontos_atencao: list[str] = Field(
         default_factory=list,
         description="Outras lacunas ou informações ausentes que o vendedor deve investigar."
@@ -80,6 +76,10 @@ class RequisitosMapeados(BaseModel):
 class ServicoRecomendado(BaseModel):
     title: str = Field(description="Nome do serviço recomendado do portfólio.")
     desc: str = Field(description="Explicação técnica/justificativa curta de por que o serviço foi recomendado para o contexto do cliente.")
+    falta_mapear: list[str] = Field(
+        default_factory=list,
+        description="Aspectos técnicos obrigatórios ESPECÍFICOS para a implantação deste serviço que NÃO foram levantados na reunião."
+    )
 
 
 class MapeamentoOutput(BaseModel):

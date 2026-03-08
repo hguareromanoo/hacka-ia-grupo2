@@ -30,7 +30,7 @@ class PipelineState(TypedDict):
     # --- Enrichment and Mapping ---
     enriched_ata: str
     technical_requirements_mapped: dict  # Or string depending on Pydantic schema
-    recommended_services: List[str]      # From mapeamento
+    recommended_services: List[dict]      # From mapeamento
     
     # --- Retrieval ---
     similar_proposals: List[dict]        # Links and context of similar past proposals
@@ -60,56 +60,52 @@ def enrich_notes(state: PipelineState) -> dict:
     return real_enrich_notes(state)
 
 
-def mapeamento(state: PipelineState) -> dict:
-    """
-    Map the matching portfolium of the card/deal. Check if the requisites of 
-    technical mapping are in the transcription/notes_data, etc.
-    Idea: use vectorization in the transcription and make queries for each mapping question.
-    """
+async def mapeamento(state: PipelineState) -> dict:
+    from mapeamento import mapeamento as real_mapeamento, PipelineState as MapeamentoState
     print("-> [mapeamento] Evaluating requisites and portfolio matching...")
     
-    # Mocked results for now
-    mapped_reqs = {
-        "budget": "Unknown", 
-        "timeline": "Urgent",
-        "pain_points": ["Sistema legado travando", "Falta de escalabilidade para Black Friday"]
-    }
-    services = [
-        {"title": "Pipeline de Dados Escalável", "desc": "Construção de infraestrutura em nuvem na AWS."},
-        {"title": "Automação RPA", "desc": "Scripts para substituir trabalho manual nas planilhas."}
-    ]
+    notes_list = state.get("notes", [])
+    str_notes = [n.get("content", "") for n in notes_list if isinstance(n, dict)] if notes_list else []
+    
+    map_state = MapeamentoState(
+        briefing=state.get("briefing", ""),
+        notes=str_notes,
+        extracted_text=state.get("extracted_text", ""),
+        drive_transcriptions=state.get("drive_transcriptions", [])
+    )
+    
+    result = await real_mapeamento(map_state)
     
     return {
-        "technical_requirements_mapped": mapped_reqs,
-        "recommended_services": services
+        "technical_requirements_mapped": result["technical_requirements_mapped"],
+        "recommended_services": result["recommended_services"]
     }
 
 
-def get_similar_propostas(state: PipelineState) -> dict:
-    """
-    RAG pipeline to get the most relevant propostas.
-    """
+async def get_similar_propostas(state: PipelineState) -> dict:
+    from get_similar_propostas import indexar_reuniao_atual, buscar_na_reuniao, buscar_propostas_similares
     print("-> [get_similar_propostas] Searching vector DB for similar deals...")
     
-    # Mocked propostas for now
-    propostas = [
-        {
-            "title": "Projeto Alpha - Logística Eficiente", 
-            "portfoliums": "Engenharia de Dados",
-            "problem": "Sistemas travando durante picos de vendas.",
-            "solution": "Datalake e processamento em lote diário, retirando carga do ERP.",
-            "dimensioning": "3 meses, 4 consultores.",
-            "link": "https://api.minio.localhost/propostas/projeto_alpha.pdf"
-        },
-        {
-            "title": "Acelerador de Roteamento Beta", 
-            "portfoliums": "Ciência de Dados, BI",
-            "problem": "Falta de visibilidade na última milha.",
-            "solution": "Dashboards em tempo real integrados com modelo de otimização heurística.",
-            "dimensioning": "2 meses, 2 consultores.",
-            "link": "https://api.minio.localhost/propostas/acelerador_beta.pdf"
-        }
-    ]
+    notes_list = state.get("notes", [])
+    str_notes = [n.get("content", "") for n in notes_list if isinstance(n, dict)] if notes_list else []
+    
+    # Garantir que textos estejam disponíveis
+    todas_transcricoes = state.get("drive_transcriptions", [])
+    if state.get("extracted_text"):
+        todas_transcricoes.append(state.get("extracted_text", ""))
+        
+    indexar_reuniao_atual(
+        transcricoes=todas_transcricoes,
+        notes=str_notes,
+        briefing=state.get("briefing", "")
+    )
+    
+    # Busca um trecho relevante da reunião usando o próprio briefing como base,
+    # se não houver briefing, usaremos uma query genérica
+    query = state.get("briefing", "") or "desafio em dados e integrações"
+    trecho_relevante = buscar_na_reuniao(query)
+    
+    propostas = buscar_propostas_similares(trecho_relevante, top_k=3)
     
     return {"similar_proposals": propostas}
 

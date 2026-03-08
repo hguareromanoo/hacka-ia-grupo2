@@ -22,12 +22,6 @@ if os.path.exists("capacete-pj.png"):
 # Global CSS for branding
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
-
-    html, body, [class*="css"] {
-font-family: 'Space Grotesk', sans-serif !important;
-}
-
 
     /* Clean Apple-ish header */
     .clean-header {
@@ -65,6 +59,63 @@ font-family: 'Space Grotesk', sans-serif !important;
         height: 100px;
         animation: spin 3s linear infinite;
         margin-bottom: 20px;
+    }
+    
+    /* Custom Styling for Grid Results - Apple Sleek Dark Mode */
+    .metric-card-black {
+        background-color: transparent;
+        border: 1px solid #27272a;
+        padding: 24px;
+        border-radius: 16px;
+        height: 100%;
+        color: #e2e8f0;
+    }
+    .metric-card-blue {
+        background-color: transparent;
+        border: 1px solid #1e3a8a;
+        padding: 24px;
+        border-radius: 16px;
+        height: 100%;
+        color: #e2e8f0;
+    }
+    .metric-card-purple {
+        background-color: transparent;
+        border: 1px solid #581c87;
+        padding: 24px;
+        border-radius: 16px;
+        color: #e2e8f0;
+    }
+    .metric-card-yellow {
+        background-color: transparent;
+        border: 1px solid #854d0e;
+        padding: 24px;
+        border-radius: 16px;
+        height: 100%;
+        color: #e2e8f0;
+    }
+    .unmapped-item-card {
+        background-color: #0d0d14;
+        border: 1px solid #27272a;
+        padding: 16px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+        color: #e2e8f0;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .unmapped-item-card:hover {
+        background-color: #1a1a24;
+        transform: translateY(-1px);
+    }
+    
+    /* Clean Expanders matching Apple feel */
+    .streamlit-expanderHeader {
+        background-color: transparent !important;
+        border-bottom: 1px solid #27272a !important;
+        font-weight: 500 !important;
+        color: #e2e8f0 !important;
+        font-size: 1.15rem !important;
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -556,57 +607,131 @@ def render_page_3():
     st.header("Resultados do Enriquecimento")
     st.divider()
     
-    # 1. Enriched Note (Code block for easy copy)
-    st.subheader("Ata Enriquecida")
+    # --- Enriched Ata (Top Expander) ---
     enriched_ata = result.get("enriched_ata", "Nenhuma ata gerada.")
-    st.code(enriched_ata, language="markdown")
     
-    st.divider()
+    with st.expander("📝 Ata Enriquecida Completa", expanded=False):
+        # Render direct markdown to respect the beauty of the text
+        st.markdown(enriched_ata)
+        st.write("")
+        
+        # Provide a discrete copy button via expander containing the raw formatted code
+        with st.expander("Copiar Texto Original (Markdown)", expanded=False):
+            st.code(enriched_ata, language="markdown")
+            
+    st.write("")
+    st.write("")
     
-    # 2. Mapeamento
-    st.subheader("Mapeamento (Requisitos e Serviços)")
+    # --- Section 1: Problem & Key Insights ---
     mapeamento_dict = result.get("mapeamento", {})
+    
+    st.markdown("### Contexto e Desafio")
+    col_prob, col_insights = st.columns(2)
+    
+    with col_prob:
+        st.markdown(f"""
+        <div class="metric-card-black">
+            <h4 style="margin-top:0;">🔍 Problema Técnico</h4>
+            <p>{mapeamento_dict.get('problema_tecnico', 'Não informado')}</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+    with col_insights:
+        ja_mapeado = mapeamento_dict.get('ja_mapeado', [])
+        map_html = "".join([f"<li>✅ {item}</li>" for item in ja_mapeado]) if ja_mapeado else "<li>Nenhuma informação confirmada.</li>"
+        
+        st.markdown(f"""
+        <div class="metric-card-black">
+            <h4 style="margin-top:0;">🎯 Key Insights (Já Mapeados)</h4>
+            <ul style="padding-left: 20px; line-height: 1.6;">
+                {map_html}
+            </ul>
+        </div>
+        """, unsafe_allow_html=True)
+        
+    st.write("")
+    st.write("")
+    
+    # --- Section 2 & 3: Recommended Services & Missing Aspects (Merged) ---
+    st.markdown("### Serviços Recomendados")
     services_list = result.get("recommended_services", [])
     
-    col_req, col_serv = st.columns(2)
-    with col_req:
-        st.markdown("**Requisitos Mapeados**")
-        with st.container(border=True):
-            for k, v in mapeamento_dict.items():
-                if isinstance(v, list):
-                    st.write(f"**{k.replace('_', ' ').capitalize()}**:")
-                    for item in v:
-                        st.write(f"- {item}")
-                else:
-                    st.write(f"**{k.replace('_', ' ').capitalize()}**: {v}")
-                    
-    with col_serv:
-        st.markdown("**Serviços Recomendados**")
-        for serv in services_list:
-            with st.container(border=True):
-                st.write(f"**{serv.get('title', 'Serviço')}**")
-                st.write(serv.get('desc', ''))
-
-    st.divider()
-
-    # 3. Propostas Similares
-    st.subheader("Propostas Similares")
-    propostas = result.get("similar_proposals", [])
-    if not propostas:
-        st.info("Nenhuma proposta similar encontrada.")
+    if services_list:
+        for i, serv in enumerate(services_list):
+            st.markdown(f"""
+            <div class="metric-card-blue" style="margin-bottom: 16px;">
+                <h4 style="margin-top:0; color: #60a5fa; font-weight: 500; letter-spacing: -0.01em;">🚀 {serv.get('title', 'Serviço')}</h4>
+                <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 0;">{serv.get('desc', '')}</p>
+            </div>
+            """, unsafe_allow_html=True)
+            
+            # Access "falta_mapear" directly from the service object
+            falta_mapear = serv.get('falta_mapear', [])
+            if falta_mapear:
+                with st.expander(f"🚨 O que falta mapear para este serviço?", expanded=False):
+                    for item in falta_mapear:
+                        st.markdown(f"- {item}")
     else:
-        for prop in propostas:
-            with st.container(border=True):
-                st.markdown(f"#### {prop.get('title', 'Sem Título')}")
+        st.info("Nenhum serviço recomendado identificado.")
+        
+    st.write("")
+    st.write("")
+
+    # --- Section 4: Pontos de Atenção & Other Points ---
+    col_attn, col_outros = st.columns(2)
+    
+    with col_attn:
+        pontos_atencao = mapeamento_dict.get('pontos_atencao', [])
+        attn_html = "".join([f"<li>{item}</li>" for item in pontos_atencao]) if pontos_atencao else "<li>Nenhum ponto de atenção identificado.</li>"
+        
+        st.markdown(f"""
+        <div class="metric-card-yellow">
+            <h4 style="margin-top:0; color: #facc15;">⚠️ Pontos de Atenção</h4>
+            <ul style="padding-left: 20px; line-height: 1.6;">
+                {attn_html}
+            </ul>
+        </div>
+        """, unsafe_allow_html=True)
+        
+    with col_outros:
+        st.markdown(f"""
+        <div class="metric-card-black">
+            <h4 style="margin-top:0; margin-bottom:16px; font-weight: 500;">📋 Outros Detalhes</h4>
+            <ul style="padding-left: 20px; line-height: 1.8; color: #e2e8f0; margin: 0;">
+                <li><span style="color:#94a3b8;">Orçamento:</span> <b>{mapeamento_dict.get('orcamento', 'N/A')}</b></li>
+                <li><span style="color:#94a3b8;">Prazo:</span> <b>{mapeamento_dict.get('prazo', 'N/A')}</b></li>
+                <li><span style="color:#94a3b8;">Setor:</span> <b>{mapeamento_dict.get('setor_empresa', 'N/A')}</b></li>
+                <li><span style="color:#94a3b8;">Volume de Dados:</span> <b>{mapeamento_dict.get('volume_dados', 'N/A')}</b></li>
+                <li><span style="color:#94a3b8;">Maturidade:</span> <b>{mapeamento_dict.get('maturidade_dados', 'N/A')}</b></li>
+                <li><span style="color:#94a3b8;">Tech Stack:</span> <b>{mapeamento_dict.get('tech_stack_atual', 'N/A')}</b></li>
+            </ul>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.write("")
+    st.write("")
+
+    # --- Section 5: Similar Proposals ---
+    st.markdown("### Casos Análogos / Propostas Similares")
+    propostas = result.get("similar_proposals", [])
+    
+    if not propostas:
+        st.info("Nenhuma proposta similar encontrada no banco histórico.")
+    else:
+        # Renderize one item per row inside an expander (expands to full line width)
+        st.write("")
+        for prop in propostas[:3]:
+            with st.expander(f"📄 {prop.get('title', 'Sem Título')}", expanded=False):
                 st.write(f"**Portfólios:** {prop.get('portfoliums', 'N/A')}")
                 st.write(f"**Problema:** {prop.get('problem', 'N/A')}")
                 st.write(f"**Solução:** {prop.get('solution', 'N/A')}")
                 st.write(f"**Dimensionamento:** {prop.get('dimensioning', 'N/A')}")
                 if prop.get('link'):
-                    st.markdown(f"[Visualizar PDF/Markdown]({prop['link']})")
+                    st.markdown(f"[↗ Visualizar Proposta Original]({prop['link']})")
 
     st.divider()
     
+
     # Export Button to Pipedrive
     if st.button("Enviar para Pipedrive", use_container_width=True, type="primary"):
         deal_id = deal.get("id")
@@ -626,6 +751,12 @@ def render_page_3():
                 map_html += "</ul><br/><b>Serviços recomendados:</b><ul>"
                 for serv in services_list:
                     map_html += f"<li>{serv.get('title')} - {serv.get('desc')}</li>"
+                    falta_mapear = serv.get('falta_mapear', [])
+                    if falta_mapear:
+                        map_html += "<ul>"
+                        for item in falta_mapear:
+                            map_html += f"<li>Falta Mapear: {item}</li>"
+                        map_html += "</ul>"
                 map_html += "</ul>"
                 api.add_deal_note(deal_id, map_html)
                 

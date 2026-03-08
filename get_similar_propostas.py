@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 """
 get_similar_propostas.py
 
@@ -283,12 +283,24 @@ def buscar_propostas_similares(texto_reuniao: str, top_k: int = 3) -> list[dict[
         if cliente in ja_vistos:
             continue
         ja_vistos.add(cliente)
+        
+        tipo_projeto = r.payload.get("tipo_projeto", "")
+        servicos = r.payload.get("servicos", [])
+        secoes = r.payload.get("secoes", {})
 
         propostas.append({
+            "title": f"{cliente} - {tipo_projeto}" if tipo_projeto else cliente,
+            "portfoliums": ", ".join(servicos) if servicos else "Não especificado",
+            "problem": secoes.get("problema", "Não especificado"),
+            "solution": secoes.get("solucao", "Não especificado"),
+            "dimensioning": f"Cronograma: {secoes.get('cronograma', 'N/A')} | Orçamento: {secoes.get('orcamento', 'N/A')}",
+            "link": f"https://drive.google.com/drive/search?q={cliente}", # Fallback/generic link as placeholder
+            
+            # Mantendo as antigas
             "cliente":            cliente,
             "setor":              r.payload.get("setor", ""),
-            "tipo_projeto":       r.payload.get("tipo_projeto", ""),
-            "servicos":           r.payload.get("servicos", []),
+            "tipo_projeto":       tipo_projeto,
+            "servicos":           servicos,
             "resumo":             r.payload.get("resumo", ""),
             "trecho_relevante":   r.payload.get("chunk_texto", ""),
             "score_similaridade": round(r.score, 3),
@@ -314,58 +326,4 @@ if __name__ == "__main__":
     similares = buscar_propostas_similares("pipeline de dados para empresa de varejo")
     for p in similares:
         print(f"  • {p['cliente']} (score: {p['score_similaridade']})")
-=======
-import os
-from pathlib import Path
-from docling.document_converter import DocumentConverter
 
-PDF_FOLDER = "Propostas"
-OUTPUT_FOLDER = "markdown"
-
-# cria pasta de saída se não existir
-os.makedirs(OUTPUT_FOLDER, exist_ok=True)
-
-
-class PDFMarkdownConverter:
-
-    def __init__(self):
-        print("Inicializando DocumentConverter...")
-        self.converter = DocumentConverter()
-
-    def convert_pdf(self, pdf_path):
-        """Converte um PDF para markdown"""
-
-        print(f"Convertendo: {pdf_path.name}")
-
-        result = self.converter.convert(str(pdf_path))
-
-        markdown = result.document.export_to_markdown()
-
-        output_file = Path(OUTPUT_FOLDER) / f"{pdf_path.stem}.md"
-
-        with open(output_file, "w", encoding="utf-8") as f:
-            f.write(markdown)
-
-        print(f"✔ Salvo: {output_file.name}")
-
-
-def run_pipeline():
-
-    pdf_folder = Path(PDF_FOLDER)
-
-    pdf_files = list(pdf_folder.glob("*.pdf"))
-
-    print(f"\nEncontrados {len(pdf_files)} PDFs\n")
-
-    converter = PDFMarkdownConverter()
-
-    for pdf in pdf_files:
-        try:
-            converter.convert_pdf(pdf)
-        except Exception as e:
-            print(f"Erro em {pdf.name}: {e}")
-
-
-if __name__ == "__main__":
-    run_pipeline()
->>>>>>> a9f1afe (Interface final feita, conectada ao get_contet e enrich_notes.)

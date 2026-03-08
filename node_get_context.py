@@ -7,7 +7,7 @@ load_dotenv()
 from pydantic import BaseModel, Field
 from typing import Optional
 from pydantic_ai import Agent, RunContext
-from tavily import AsyncTavilyClient
+from tavily import TavilyClient
 
 # ==========================================
 # 1. Schemas de Saída (Pydantic)
@@ -76,15 +76,18 @@ Sempre relacione suas descobertas aos 4 pilares de expertise do Núcleo de Dados
 # 3. Ferramenta de Busca (Tavily)
 # ==========================================
 @research_agent.tool
-async def search_web(ctx: RunContext, query: str) -> str:
+def search_web(ctx: RunContext, query: str) -> str:
     """
     Pesquisa na internet por informações atualizadas sobre empresas, mercados, tendências e cargos.
     O agente deve usar essa ferramenta para embasar sua pesquisa antes de gerar o resultado.
     """
     print(f"  [Agent Tool] Pesquisando na web: '{query}'")
     try:
-        client = AsyncTavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
-        response = await client.search(query=query, search_depth="advanced", max_results=3)
+        client = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
+        
+        # Uso puramente síncrono para evitar conflitos de Event Loop no Streamlit/LangGraph
+        response = client.search(query=query, search_depth="advanced", max_results=3)
+            
         results = [f"Fonte: {res['url']}\nConteúdo: {res['content']}" for res in response['results']]
         return "\n\n---\n\n".join(results)
     except Exception as e:
